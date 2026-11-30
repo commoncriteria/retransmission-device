@@ -106,7 +106,6 @@ output/retransmission-device-release-linkable.html: Electrotechnical
 output/retransmission-device-release-linkable.html: Encap
 output/retransmission-device-release-linkable.html: EtherType
 output/retransmission-device-release-linkable.html: FFC
-output/retransmission-device-release-linkable.html: FYTP
 output/retransmission-device-release-linkable.html: Fi
 output/retransmission-device-release-linkable.html: Fibre
 output/retransmission-device-release-linkable.html: FixedInfo
@@ -140,7 +139,6 @@ output/retransmission-device-release-linkable.html: MACSEC
 output/retransmission-device-release-linkable.html: MACs
 output/retransmission-device-release-linkable.html: MACsec
 output/retransmission-device-release-linkable.html: MFE
-output/retransmission-device-release-linkable.html: MFGADM
 output/retransmission-device-release-linkable.html: MGF1
 output/retransmission-device-release-linkable.html: MGMT
 output/retransmission-device-release-linkable.html: MPDUs
@@ -175,7 +173,6 @@ output/retransmission-device-release-linkable.html: RSASSA
 output/retransmission-device-release-linkable.html: RSK
 output/retransmission-device-release-linkable.html: SATNET
 output/retransmission-device-release-linkable.html: SCPS
-output/retransmission-device-release-linkable.html: SDO
 output/retransmission-device-release-linkable.html: SDOs
 output/retransmission-device-release-linkable.html: SFM
 output/retransmission-device-release-linkable.html: SFP
@@ -205,11 +202,13 @@ output/retransmission-device-release-linkable.html: VXLAN
 output/retransmission-device-release-linkable.html: VarKey
 output/retransmission-device-release-linkable.html: VarTxt
 output/retransmission-device-release-linkable.html: WIDEBAND
+output/retransmission-device-release-linkable.html: WPA3
 output/retransmission-device-release-linkable.html: Wi
 output/retransmission-device-release-linkable.html: Winternitz
 output/retransmission-device-release-linkable.html: XCU
 output/retransmission-device-release-linkable.html: XMSS
 output/retransmission-device-release-linkable.html: XTP
+output/retransmission-device-release-linkable.html: addtion
 output/retransmission-device-release-linkable.html: alives
 output/retransmission-device-release-linkable.html: behaviour
 output/retransmission-device-release-linkable.html: cPPs
@@ -334,7 +333,6 @@ output/retransmission-device-release.html: Electrotechnical
 output/retransmission-device-release.html: Encap
 output/retransmission-device-release.html: EtherType
 output/retransmission-device-release.html: FFC
-output/retransmission-device-release.html: FYTP
 output/retransmission-device-release.html: Fi
 output/retransmission-device-release.html: Fibre
 output/retransmission-device-release.html: FixedInfo
@@ -369,7 +367,6 @@ output/retransmission-device-release.html: MACSEC
 output/retransmission-device-release.html: MACs
 output/retransmission-device-release.html: MACsec
 output/retransmission-device-release.html: MFE
-output/retransmission-device-release.html: MFGADM
 output/retransmission-device-release.html: MGF1
 output/retransmission-device-release.html: MGMT
 output/retransmission-device-release.html: MPDUs
@@ -405,7 +402,6 @@ output/retransmission-device-release.html: RSASSA
 output/retransmission-device-release.html: RSK
 output/retransmission-device-release.html: SATNET
 output/retransmission-device-release.html: SCPS
-output/retransmission-device-release.html: SDO
 output/retransmission-device-release.html: SDOs
 output/retransmission-device-release.html: SFM
 output/retransmission-device-release.html: SFP
@@ -435,11 +431,13 @@ output/retransmission-device-release.html: VXLAN
 output/retransmission-device-release.html: VarKey
 output/retransmission-device-release.html: VarTxt
 output/retransmission-device-release.html: WIDEBAND
+output/retransmission-device-release.html: WPA3
 output/retransmission-device-release.html: Wi
 output/retransmission-device-release.html: Winternitz
 output/retransmission-device-release.html: XCU
 output/retransmission-device-release.html: XMSS
 output/retransmission-device-release.html: XTP
+output/retransmission-device-release.html: addtion
 output/retransmission-device-release.html: alives
 output/retransmission-device-release.html: behaviour
 output/retransmission-device-release.html: cPPs
@@ -568,7 +566,6 @@ output/retransmission-device.html: Electrotechnical
 output/retransmission-device.html: Encap
 output/retransmission-device.html: EtherType
 output/retransmission-device.html: FFC
-output/retransmission-device.html: FYTP
 output/retransmission-device.html: Fi
 output/retransmission-device.html: Fibre
 output/retransmission-device.html: FixedInfo
@@ -603,7 +600,6 @@ output/retransmission-device.html: MACSEC
 output/retransmission-device.html: MACs
 output/retransmission-device.html: MACsec
 output/retransmission-device.html: MFE
-output/retransmission-device.html: MFGADM
 output/retransmission-device.html: MGF1
 output/retransmission-device.html: MGMT
 output/retransmission-device.html: MPDUs
@@ -639,7 +635,6 @@ output/retransmission-device.html: RSASSA
 output/retransmission-device.html: RSK
 output/retransmission-device.html: SATNET
 output/retransmission-device.html: SCPS
-output/retransmission-device.html: SDO
 output/retransmission-device.html: SDOs
 output/retransmission-device.html: SFM
 output/retransmission-device.html: SFP
@@ -669,11 +664,13 @@ output/retransmission-device.html: VXLAN
 output/retransmission-device.html: VarKey
 output/retransmission-device.html: VarTxt
 output/retransmission-device.html: WIDEBAND
+output/retransmission-device.html: WPA3
 output/retransmission-device.html: Wi
 output/retransmission-device.html: Winternitz
 output/retransmission-device.html: XCU
 output/retransmission-device.html: XMSS
 output/retransmission-device.html: XTP
+output/retransmission-device.html: addtion
 output/retransmission-device.html: alives
 output/retransmission-device.html: behaviour
 output/retransmission-device.html: cPPs

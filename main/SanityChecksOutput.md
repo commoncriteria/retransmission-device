@@ -1,5 +1,7 @@
 * Error: Detected dangling id-reference to pfed from attribute
         on/PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[2]""/f-component[2]""/depends[1]""/on[1]""
+* Error: Detected dangling id-reference to mut-auth-tls from attribute
+        on-sel/PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[1]""/depends[2]""/on-sel[1]""
 * Error: Detected dangling id-reference to ipsec from attribute
         on/PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[1]""/depends[7]""/on[1]""
 * Error: Detected dangling id-reference to pfed from attribute
@@ -8,12 +10,18 @@
         on/PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[5]""/depends[1]""/on[1]""
 * Error: Detected dangling id-reference to pfed from attribute
         on/PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[7]""/depends[1]""/on[1]""
+* Error: Detected dangling id-reference to mut-auth-tls from attribute
+        on-sel/PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[12]""/depends[3]""/on-sel[1]""
 * Error: Detected dangling id-reference to ipsec from attribute
         on/PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[14]""/depends[1]""/on[1]""
 * Error: Detected dangling id-reference to sel-ckm-2-wrap from attribute
         on-sel/PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[14]""/depends[2]""/on-sel[1]""
 * Error: Detected dangling id-reference to  from attribute
         on-sel/PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[14]""/depends[5]""/on-sel[1]""
+* Error: Detected dangling id-reference to mut-auth-tls from attribute
+        on-sel/PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[15]""/depends[3]""/on-sel[1]""
+* Error: Detected dangling id-reference to mut-auth-tls from attribute
+        on-sel/PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[16]""/depends[7]""/on-sel[1]""
 * Error: Detected dangling id-reference to pfed from attribute
         on/PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[25]""/depends[1]""/on[1]""
 * Error: Detected dangling id-reference to pfed from attribute
@@ -167,6 +175,8 @@
 * Warning: Detected an empty _p_ element./PP[1]""/sec:Introduction[1]""/sec:Use_Cases[1]""/h:p[2]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:Introduction[1]""/sec:Use_Cases[1]""/usecases[1]""/usecase[4]""/description[1]"The TOE c"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:Introduction[1]""/sec:Use_Cases[1]""/usecases[1]""/usecase[4]""/description[1]"The TOE c"/h:p[2]""
+* Warning: Detected an empty _p_ element./PP[1]""/sec:Introduction[1]""/section[2]"This sect"/h:p[1]""
+* Warning: Detected an empty _p_ element./PP[1]""/sec:Introduction[1]""/section[2]"This sect"/package-usage-list[1]""/package-usage[1]""/usage[2]""/description[1]"If WLAN i"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:Introduction[1]""/section[3]"The follo"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:Introduction[1]""/section[3]"The follo"/h:p[2]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:Introduction[1]""/section[3]"The follo"/h:p[3]""
@@ -195,11 +205,11 @@
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[2]""/f-component[2]""/f-element[1]""/aactivity[1]""/Tests[1]"The evalu"/testlist[1]""/h:p[3]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[2]""/f-component[2]""/f-element[1]""/aactivity[1]""/Tests[1]"The evalu"/testlist[1]""/h:p[4]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[2]""/f-component[2]""/f-element[1]""/aactivity[1]""/Tests[1]"The evalu"/testlist[1]""/h:p[5]""
-* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[2]""/f-component[4]""/f-element[1]""/note[1]"The ST au"/h:p[1]""
-* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[2]""/f-component[4]""/f-element[1]""/note[1]"The ST au"/h:p[2]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[2]""/f-component[4]""/f-element[1]""/aactivity[1]""/TSS[1]"The evalu"/h:p[1]""
+* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[2]""/f-component[4]""/f-element[1]""/aactivity[1]""/TSS[1]"The evalu"/h:p[2]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[2]""/f-component[5]""/f-element[2]""/note[1]"Deletion "/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[2]""/f-component[5]""/f-element[2]""/note[1]"Deletion "/h:p[2]""
+* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[2]""/f-component[5]""/f-element[2]""/aactivity[1]""/TSS[1]"The evalu"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[2]""/f-component[5]""/f-element[2]""/aactivity[1]""/Tests[1]"The evalu"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[2]""/f-component[5]""/f-element[2]""/aactivity[1]""/Tests[1]"The evalu"/testlist[1]""/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[2]""/f-component[5]""/f-element[2]""/aactivity[1]""/Tests[1]"The evalu"/testlist[1]""/h:p[2]""
@@ -281,10 +291,7 @@
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[1]""/f-element[1]""/aactivity[1]""/Tests[1]"The follo"/h:p[40]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[1]""/f-element[1]""/aactivity[1]""/Tests[1]"The follo"/h:p[41]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[1]""/f-element[1]""/aactivity[1]""/Tests[1]"The follo"/h:p[42]""
-* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[2]""/f-element[1]""/note[1]"This SFR "/h:p[1]""
-* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[2]""/f-element[1]""/note[1]"This SFR "/h:p[2]""
-* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[2]""/f-element[1]""/note[1]"This SFR "/h:p[3]""
-* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[2]""/f-element[1]""/note[1]"This SFR "/h:p[4]""
+* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[2]""/f-element[1]""/note[1]"The inten"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[2]""/f-element[1]""/aactivity[1]""/TSS[1]"The evalu"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[2]""/f-element[1]""/aactivity[1]""/TSS[1]"The evalu"/h:p[2]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[2]""/f-element[1]""/aactivity[1]""/TSS[1]"The evalu"/h:p[3]""
@@ -354,7 +361,6 @@
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[9]""/f-element[1]""/title[1]"The TSF s"/selectables[1]""/tabularize[1]""/reqtext[4]"The follo"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[9]""/f-element[1]""/title[1]"The TSF s"/selectables[1]""/tabularize[1]""/reqtext[4]"The follo"/h:p[2]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[9]""/f-element[1]""/title[1]"The TSF s"/selectables[1]""/selectable[1]""/col[4]"[AES]"/h:p[1]""
-* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[9]""/f-element[1]""/title[1]"The TSF s"/selectables[1]""/selectable[2]""/col[4]"[AES]"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[9]""/f-element[1]""/aactivity[1]""/TSS[1]"The TSS d"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[9]""/f-element[1]""/aactivity[1]""/TSS[1]"The TSS d"/h:p[2]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[9]""/f-element[1]""/aactivity[1]""/TSS[1]"The TSS d"/h:p[3]""
@@ -404,6 +410,7 @@
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[10]""/f-element[1]""/aactivity[1]""/Tests[1]"The follo"/h:p[11]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[11]""/f-element[1]""/note[1]"In accord"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[11]""/f-element[1]""/note[1]"In accord"/h:p[2]""
+* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[11]""/f-element[1]""/note[1]"In accord"/h:p[3]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[11]""/f-element[1]""/aactivity[1]""/Tests[1]"The follo"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[11]""/f-element[1]""/aactivity[1]""/Tests[1]"The follo"/h:p[2]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[11]""/f-element[1]""/aactivity[1]""/Tests[1]"The follo"/h:p[3]""
@@ -499,6 +506,7 @@
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[15]""/f-element[1]""/title[1]"The TSF s"/selectables[1]""/selectable[6]""/col[3]"Private k"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[15]""/f-element[1]""/title[1]"The TSF s"/selectables[1]""/selectable[6]""/col[4]"RFC 8391 "/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[15]""/f-element[1]""/note[1]"This SFR "/h:p[1]""
+* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[15]""/f-element[1]""/note[1]"This SFR "/h:p[2]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[15]""/f-element[1]""/aactivity[1]""/TSS[1]"The evalu"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[15]""/f-element[1]""/aactivity[1]""/TSS[1]"The evalu"/h:p[2]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[15]""/f-element[1]""/aactivity[1]""/Tests[1]"The follo"/h:p[1]""
@@ -958,9 +966,9 @@
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[9]""/f-component[29]""/f-element[3]""/aactivity[1]""/Tests[1]"The evalu"/testlist[1]""/h:p[2]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[9]""/f-component[29]""/f-element[3]""/aactivity[1]""/Tests[1]"The evalu"/testlist[1]""/h:p[3]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[9]""/f-component[29]""/f-element[3]""/aactivity[1]""/Tests[1]"The evalu"/testlist[1]""/h:p[4]""
-* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[9]""/f-component[30]""/f-element[1]""/note[1]"Non-distr"/h:p[1]""
-* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[9]""/f-component[30]""/f-element[1]""/note[1]"Non-distr"/h:p[2]""
-* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[9]""/f-component[30]""/f-element[1]""/note[1]"Non-distr"/h:p[3]""
+* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[9]""/f-component[30]""/f-element[1]""/note[1]"The TOE m"/h:p[1]""
+* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[9]""/f-component[30]""/f-element[1]""/note[1]"The TOE m"/h:p[2]""
+* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[9]""/f-component[30]""/f-element[1]""/note[1]"The TOE m"/h:p[3]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[9]""/f-component[30]""/f-element[1]""/aactivity[1]""/TSS[1]"The evalu"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[9]""/f-component[30]""/f-element[1]""/aactivity[1]""/Guidance[1]"The evalu"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[9]""/f-component[30]""/f-element[1]""/aactivity[1]""/Tests[1]"It is exp"/h:p[1]""
@@ -1054,13 +1062,10 @@
  Failed to find a reference to at-objective.
  Failed to find a reference to at-feat-based.
  Failed to find a reference to at-sel-based.
- Failed to find a reference to pkg-x509.
  Failed to find a reference to mf-unlockBanner.
  Failed to find a reference to bibCEM.
  Failed to find a reference to bibCEM.
  Failed to find a reference to bibCEM.
  Failed to find a reference to xmss-test-cases.
 * Warning: Since FDP_BRINGUP_EXT.1.2 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
-                       
-* Warning: Since FIA_PSK_EXT.1.2 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
                        
