@@ -579,7 +579,7 @@
 				<h:li>Black transport networks</h:li>
 			</h:ul>
 			
-			Each device is a separate TOE, providing inner and outer layers of encryption.<h:ol type="">
+			Each device is a separate TOE, providing inner and outer layers of encryption.<h:ol type="a">
 			<h:li>The other device is an EU-only TOE.</h:li> 
 			<h:li>The outer device is an HWS-ERD, as seen in Figure 5.</h:li>
 			</h:ol>			
@@ -655,7 +655,8 @@
 	</sec:Use_Cases>
 	
 		<section title="Package Usage" id="package-usage">
-			This section contains selections and assignments that are required when the listed Functional Packages are claimed by this PP. The usages for a package apply only when that package is claimed (see section 2). A TOE that does not use TLS or X.509 certificates for a security function (for example, a PFED-only TOE without remote administration) is not required to claim the TLS or X.509 Functional Packages. 
+			This section contains selections and assignments that are required when the listed Functional Packages are claimed by this PP. The usages for a package apply only when that package is claimed (see section 2). A TOE that does not use TLS or X.509 certificates for a security function (for example, a PFED-only TOE without remote administration) is not required to claim the TLS or X.509 Functional Packages.<h:p/>
+			PFED peer authentication uses ML-DSA-87 public keys exchanged during provisioning and is not subject to the Functional Package for X.509.
 			<package-usage-list>
 				
 				<package-usage ref="tls">
@@ -666,7 +667,11 @@
 						</config>
 					</usage>
 					<usage id="usage-tls-support-mutual-auth" title="TLS Client Claims required in FCS_TLSC_EXT.1">
-						<description>If TLS is selected as the WLAN trusted-channel implementation method, the ST author shall claim support for mutual authentication in FCS_TLSC_EXT.1.1.</description>
+						<description>If WLAN is selected in FTP_ITC.1.1, the ST author shall claim support for mutual authentication in FCS_TLSC_EXT.1.1, for
+							EAP-TLS.<h:p/>
+							Where the TLS Functional Package offers ML-KEM-1024 key exchange and ML-DSA-87 authentication, the ST author must select them, and
+							the TOE's TLS selections must be consistent with the CNSA 2.0 TLS profile.
+						</description>
 						<config>
 							<ref-id>dummy-ref-id</ref-id>
 						</config>
@@ -750,7 +755,10 @@
 					</usage>
 					<usage id="usage-x509-revocation-connections" title="Connections to CRL or OCSP Servers Required for FIA_X509_EXT.1.4">
 						<description>
-							The ST author shall not select options related to not obtaining revocation status information. Revocation information must be obtained from a network connection via a supported CRL or OCSP function; CA retrieval or local status selections shall not be chosen.
+							The ST author shall not select options related to not obtaining revocation status information. Revocation information must be
+							obtained from a network connection via a supported CRL or OCSP function; CA retrieval or local status selections shall not be
+							chosen, except as follows. For TOEs deployed without access to a CRL distribution point or OCSP responder, the ST author may select
+							"<h:i>local revocation status information</h:i>" with "<h:i>cached CRL</h:i>" in FIA_X509_EXT.1.4, where the CRL is loaded by the administrator.
 						</description>
 						<config>
 							<ref-id>dummy-ref-id</ref-id>
@@ -804,8 +812,8 @@
 			<h:ul>
 				<h:li>A CU-only TOE claims the All and CU rows.</h:li>
 				<h:li>An EU-only TOE claims the All and EU rows, and one EU trusted-channel PP-Module: MACsec, VPN Client, or WLAN Clients.</h:li>
-				<h:li>An HWS-ERD TOE claims the All, CU, EU, and HWS rows. Its EU either claims one EU trusted-channel PP-Module (MACsec, VPN 
-					Client, or WLAN Clients), or implements PFED.</h:li>
+				<h:li>An HWS-ERD TOE claims the All, CU, EU, and HWS rows. Its EU either claims one EU trusted-channel PP-Module (MACsec or VPN 
+					Client) or implements PFED.</h:li>
 				<h:li>In an HWS-ERD TOE, the identification and authentication, management, audit, update, self-test, key-storage, and
 					trusted-channel requirements in the All column apply to each of the EU and the CU that implements the function. Cryptographic
 					protection of EUD traffic applies to the EU only. The ST maps each claimed SFR to the component or components that meet
@@ -917,7 +925,7 @@
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
-					<h:td>Claimed when the protocol or option that uses it is selected: IPsec or TLS, key import, or encrypted key storage.</h:td>
+					<h:td>Claimed when the protocol or option that uses it is selected: IPsec or TLS, key import, or encrypted key storage.FCS_COP.1/SKC is claimed only for key import, encrypted key storage, or a CTR_DRBG.</h:td>
 				</h:tr>		
 				
 				<h:tr style="text-align: center">
@@ -998,7 +1006,7 @@
 					<h:td style="text-align: center">M</h:td>
 					<h:td style="text-align: center">M</h:td>
 					<h:td style="text-align: center"></h:td>
-					<h:td>EU: mandatory; every EU trusted channel (PFED, IPsec, MACsec, WLAN) uses AES-GCM or AES-CCM. CU: TLS (FTP_ITC.1.1) or
+					<h:td>EU: mandatory; every EU trusted channel (PFED, IPsec, MACsec, WLAN) uses AES-GCM-256. CU: TLS (FTP_ITC.1.1) or
 						HTTPS (FTP_TRP.1.1).</h:td>
 				</h:tr>
 				
@@ -1041,7 +1049,7 @@
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center">M</h:td>
-					<h:td>Claimed when "key encapsulation" is selected in FCS_CKM.2.1. Mandatory for PFED (ML-KEM-1024).</h:td>
+					<h:td>Claimed when "key encapsulation" is selected in FCS_CKM.2.1. Mandatory for PFED (ML-KEM-1024). Mandatory for an IPsec EU and for TLS where the TLS Functional Package offers ML-KEM-1024.</h:td>
 				</h:tr>
 				
 				<h:tr style="text-align: center">
@@ -1051,7 +1059,7 @@
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
-					<h:td>Claimed when the protocol or option that uses it is selected: IPsec or TLS, key import, or encrypted key storage.</h:td>
+					<h:td>Claimed when the protocol or option that uses it is selected: IPsec or TLS, key import, or encrypted key storage.FCS_COP.1/SKC is claimed only for key import, encrypted key storage, or a CTR_DRBG.</h:td>
 				</h:tr>
 				
 				<h:tr style="text-align: center">
@@ -1061,7 +1069,7 @@
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center">M</h:td>
-					<h:td>IPsec or TLS. Both mandatory for PFED (ML-DSA-87 peer authentication, FTP_PRO.2.2).</h:td>
+					<h:td>IPsec or TLS. Both mandatory for PFED (ML-DSA-87 peer authentication, FTP_PRO.2.2). ML-DSA-87 is required when the TOE authenticates itself to a peer under a claimed PP-Module.</h:td>
 				</h:tr>
 				
 				<h:tr style="text-align: center">
@@ -1071,7 +1079,7 @@
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center">M</h:td>
-					<h:td>Firmware and update signatures, signature-verified key import, IPsec, or TLS.</h:td>
+					<h:td>Firmware and update signatures, signature-verified key import, IPsec, or TLS. LMS, XMSS, or ML-DSA-87 is required for firmware and update signatures.</h:td>
 				</h:tr>
 				
 				<h:tr style="text-align: center">
@@ -1081,7 +1089,7 @@
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
-					<h:td>Claimed when the protocol or option that uses it is selected: IPsec or TLS, key import, or encrypted key storage.</h:td>
+					<h:td>Claimed when the protocol or option that uses it is selected: IPsec or TLS, key import, or encrypted key storage.FCS_COP.1/SKC is claimed only for key import, encrypted key storage, or a CTR_DRBG.</h:td>
 				</h:tr>
 				
 				<h:tr style="text-align: center">
@@ -1091,7 +1099,7 @@
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
-					<h:td>Claimed when the protocol or option that uses it is selected: IPsec or TLS, key import, or encrypted key storage.</h:td>
+					<h:td>Claimed when the protocol or option that uses it is selected: IPsec or TLS, key import, or encrypted key storage.FCS_COP.1/SKC is claimed only for key import, encrypted key storage, or a CTR_DRBG.</h:td>
 				</h:tr>
 				
 				<h:tr style="text-align: center">
@@ -2040,9 +2048,10 @@
 			</threat>
 			
 			<threat name="T.NETWORK_EAVESDROP">
-				<description>An attacker is positioned on a communications channel or elsewhere on the network infrastructure. Attackers may monitor and gain access to data
-					exchanged between the TOE and other endpoints, resulting in disclosure of sensitive communications. An attacker is listening to
-					communications to extract sensitive information.</description>
+				<description>An attacker is positioned on a communications channel or elsewhere on the network infrastructure. Attackers may monitor and gain
+					access to data exchanged between the TOE and other endpoints, resulting in disclosure of sensitive communications. An attacker is listening
+					to communications to extract sensitive information. An attacker may also record protected traffic now in order to decrypt it later, when a
+					cryptographically relevant quantum computer is available.</description>
 				<addressed-by>FCS_CKM.1/SKG</addressed-by><rationale>Mitigates the threat by ensuring the generation of strong keys used for trusted communications.</rationale>
 				<addressed-by>FCS_COP.1/Hash</addressed-by><rationale>Mitigates the threat by ensuring that secure hash algorithms are used for trusted communications.</rationale>
 				<addressed-by>FPT_FLS.1</addressed-by><rationale>Mitigates the threat by ensuring that a malfunctioning DRBG function cannot be used to generate potentially
@@ -2134,9 +2143,9 @@
 			
 			<threat name="T.REPLAY_ATTACK">
 				<description>An attacker on the black transport network may capture protected traffic or PFED transactions and later re-inject them in order to disrupt a session, force a state change, or cause the receiver to accept stale data.</description>
-				<addressed-by>FCS_COP.1/AEAD</addressed-by><rationale>Mitigates the threat by authenticating each packet, including its sequence number, so that a modified or replayed packet fails verification.</rationale>
 				<addressed-by>FDP_PBR_EXT.1 (impl-dep)</addressed-by><rationale>Mitigates the threat by forwarding protected frames without terminating them, so the peer endpoint's anti-replay check applies end-to-end.</rationale>
-				<addressed-by>FTP_ITC.1 (sel-based)</addressed-by><rationale>Mitigates the threat by using a trusted channel protocol that rejects replayed messages.</rationale>
+				<addressed-by>FCS_COP.1/AEAD (sel-based)</addressed-by><rationale>Mitigates the threat by authenticating each packet, including its sequence number, so that a modified or replayed packet fails verification.</rationale>
+				<addressed-by>FTP_ITC.1 (sel-based for a CU)</addressed-by><rationale>Mitigates the threat by using a trusted channel protocol that rejects replayed messages.</rationale>
 				<addressed-by>FTP_PRO.1 (sel-based)</addressed-by><rationale>Mitigates the threat by enforcing PFED protocol rules, including AES-GCM anti-replay protection, so that captured packets replayed later are rejected by the peer EU.</rationale>
 				<addressed-by>FTP_PRO.3 (sel-based)</addressed-by><rationale>Mitigates this threat by requiring protection of PFED data in transit against replay.
 				</rationale>
@@ -2657,22 +2666,16 @@
 	 		
 	 		<consistency-rationale/>
 	 		<f-element id="fau-stg-1e1">
-	 			<title>The TSF shall be able to <selectables>
-	 				<selectable>store generated audit data on the TOE itself</selectable>
+	 			<title>The TSF shall be able to store generated audit data on the [<h:i><h:b>TOE itself and</h:b></h:i><selectables>
 	 				<selectable id="transmit-external">transmit the generated audit data to an external IT entity using a trusted 
-	 					channel according to <h:b>FTP_ITC.1</h:b></selectable>
-	 				</selectables>.
+	 					channel according to FTP_ITC.1</selectable>
+	 				<selectable>no other location</selectable>
+	 				</selectables>].
 	 			</title>
 	 			<note role="application">
-	 				The ST author selects "<h:i>transmit audit data to an external...</h:i>" and selects "<h:i>an audit server</h:i>" in
-	 				FTP_ITC.1.1 in the ST if the TOE offloads
-	 				audit data to external IT entity over a network connection. Protocols used for implementing the trusted
-	 				channel must be selected in FTP_TRP.1.<h:p/>
-	 				For PFED, the intent is to ensure that PFED audit records, once generated and stored, cannot be altered or removed by unauthorized
-	 				entities.<h:p/>
-	 				For this requirement, "<h:i>protect stored audit records from...</h:i>” means that the TOE enforces access controls, storage protections, or other
-	 				TOE security mechanisms such that only authorized TOE functions or authorized administrative actions may affect stored audit records in the
-	 				ways permitted by the TOE design.
+	 				The ST author selects "<h:i>transmit the generated audit data to an external...</h:i>" and selects "<h:i>an audit server</h:i>" in
+	 				FTP_ITC.1.1 in the ST if the TOE offloads audit data to external IT entity over a network connection. Protocols used
+	 				for implementing the trusted channel must be selected in FTP_TRP.1.	 				
 	 			</note>
 	 			<aactivity level="element">
 	 				<TSS>
@@ -2685,7 +2688,9 @@
 	 						<h:li>Identifies the TOE roles, services, or internal processes that are authorized to modify, rotate, archive, export, or delete
 	 							PFED audit records.</h:li> 
 	 					</h:ul>
-	 					The evaluator shall examine the TSS to ensure it states the amount of audit data the TOE can store locally, the action the TOE takes when local audit storage is full, and the action the TOE takes when the external audit server is unreachable.
+	 					The evaluator shall examine the TSS to ensure it states the amount of audit data the TOE can store locally and the action the TOE takes
+	 					when local audit storage is full.<h:p/>
+	 					
 	 				</TSS>
 	 				<Guidance>
 	 					If "trusted channel" is selected above, the evaluator shall examine the AGD to ensure it describes how to establish the 
@@ -2748,7 +2753,11 @@
 	 			<aactivity>
 	 				<TSS>
 	 					The evaluator shall ensure that the TSS lists the locations of all logs and the access 
-	 					controls of those files such that unauthorized modification and deletion are prevented.
+	 					controls of those files such that unauthorized modification and deletion are prevented.<h:p/>
+	 					For PFED, the evaluator shall examine the TSS to determine that it describes how stored 
+	 					PFED audit records are protected from unauthorized modification and deletion, and identifies
+	 					the TOE roles, services, or internal processes that are authorized to modify, rotate, archive,
+	 					export, or delete PFED audit records.
 	 				</TSS>
 	 				<Guidance>
 	 					The evaluator shall ensure that the guidance describes the steps necessary for an authorized 
@@ -2954,7 +2963,10 @@
 		</section>
 	
 		<section title="Class FCS: Cryptographic Support" id="fcs">
-			All cryptographic algorithms in this PP are CNSA 1.0 or CNSA 2.0 compliant. CNSA 2.0 algorithms (AES-256, SHA-384 or SHA-512, ML-KEM-1024, ML-DSA-87, LMS, and XMSS) are preferred. CNSA 1.0 algorithms (RSA with a modulus of 3072 bits or more, finite-field Diffie-Hellman with 3072-bit or larger groups, and ECDH or ECDSA on P-384) are permitted during the transition to CNSA 2.0.
+			All cryptographic algorithms in this PP are CNSA 1.0 or CNSA 2.0 compliant. The TOE must support CNSA 2.0 algorithms (AES-256, SHA-384 or SHA-512,
+			ML-KEM-1024, ML-DSA-87, LMS, and XMSS) for each security function for which this PP, a claimed PP-Module, or a claimed Functional Package provides
+			one. CNSA 1.0 algorithms (RSA with a modulus of 3072 bits or more, finite-field Diffie-Hellman with 3072-bit or larger groups, and ECDH or ECDSA on
+			P-384) may be claimed in addtion during the transition to CNSA 2.0.
 		<!-- FCS_CKM_EXT.1 -->
 		<ext-comp-def fam-id="FCS_CKM_EXT" title="Cryptographic Key Management">
 			<fam-behavior>This family defines requirements for management of cryptographic keys that are not addressed by FCS_CKM in CC Part 2.
@@ -3577,14 +3589,12 @@
 					</selectables></h:i>] 
 				</title>
 				<note role="application">
-					This SFR must be included in the ST if asymmetric key generation is used by the TOE itself to support or implement PP-specified security functionality.<h:p/>
-					This SFR must also be claimed in the ST if any of FCS_CKM_EXT.7, FCS_COP.1/KeyEncap, or FCS_COP.1/SigGen is claimed.<h:p/>
-					If this SFR is included in the ST, then FCS_CKM.6 and FCS_RBG.1 must also be claimed.<h:p/>
-					The intent of this requirement is to ensure that the TOE generates asymmetric cryptographic keys in accordance with the specified approved cryptographic key
-					generation algorithms and parameter sets required for PFED operations.<h:p/>
-					This SFR must be included in the ST when PFED is claimed. If this SFR is included in the ST, then FCS_CKM.6/PFED and FCS_RBG.1 must also be claimed. The TOE
-					always selects ML-KEM: ML-KEM-1024 key pairs are generated within the EU for each key encapsulation, are ephemeral, and are never exported. The TOE selects
-					ML-DSA only if “<h:i>generated by the TOE during tunnel-1 provisioning</h:i>” is selected in FTP_PRO.2.2. If the ML-DSA-87 key pair is injected or imported, the TSS
+					The intent of this requirement is to ensure that the TOE generates asymmetric cryptographic keys in accordance with the specified approved
+					cryptographic key generation algorithms and parameter sets required for PFED operations.<h:p/>
+					This SFR must be included in the ST when PFED is claimed. If this SFR is included in the ST, then FCS_CKM.6/PFED and FCS_RBG.1 must also be
+					claimed. The TOE always selects ML-KEM: ML-KEM-1024 key pairs are generated within the EU for each key encapsulation, are ephemeral, and 
+					are never exported. The TOE selects ML-DSA only if “<h:i>generated by the TOE during tunnel-1 provisioning</h:i>” is selected in
+					FTP_PRO.2.2. If the ML-DSA-87 key pair is injected or imported, the TSS
 					describes how the private key is protected from manufacture or import until use (FPT_KST_EXT.1), and import is covered by FDP_ITC_EXT.1.
 				</note>
 				<aactivity>
@@ -4148,8 +4158,10 @@
 				<note role="application">
 					All of the above algorithms with the selectable parameters are CNSA 1.0 compliant.<h:p/>
 					CNSA 2.0 compliance also needs the ML-KEM-1024 key exchange described in this note.<h:p/>
-					This SFR is claimed when IPsec or TLS is selected in FTP_ITC.1.1 or FTP_TRP.1.1. An IPsec EU may also perform an ML-KEM-1024 key exchange as an additional IKEv2 key exchange (RFC 9370) alongside the DH or ECDH exchange claimed here. If it does, "<h:i>key encapsulation</h:i>" is selected in FCS_CKM.2.1 and FCS_COP.1/KeyEncap is claimed.<h:p/> 
-					If this SFR is claimed, FCS_CKM.1/AKG must also be claimed, for the ephemeral key pairs. FCS_CKM.1/SKG and FCS_CKM.6 are mandatory for every TOE (TR-4).
+					This SFR is claimed when IPsec or TLS is selected in FTP_ITC.1.1 or FTP_TRP.1.1. An IPsec EU must perform an ML-KEM-1024 key exchange as an
+					additional IKEv2 key exchange (RFC 9370) after the DH or ECDH exchange claimed here. "<h:i>Key encapsulation</h:i>" is selected in
+					FCS_CKM.2.1 and FCS_COP.1/KeyEncap is claimed.<h:p/> 
+					If this SFR is claimed, FCS_CKM.1/AKG must also be claimed, for the ephemeral key pairs.
 				</note>
 				
 				<aactivity>
@@ -4272,19 +4284,6 @@
 							<reqtext><h:p/><h:p/>The following table provides the allowable choices for
 										completion of the selection operations of FCS_COP.1/AEAD.</reqtext>
 						</tabularize>
-						
-						<selectable id="sel-fcs-cop-aead-aes-ccm">
-						<col>AES-CCM</col>
-						<col>AES in CCM mode with unpredictable, non-repeating nonce, minimum size of 64 bits</col>
-						<col>256 bits</col>
-						<col><selectables>
-							<selectable>ISO/IEC 18033-3:2010 (Subclause 5.2)</selectable>
-							<selectable>FIPS PUB 197</selectable></selectables> [AES]<h:p/>
-							<selectables>
-							<selectable>ISO/IEC 19772:2020 (Clause 7)</selectable> 
-							<selectable>NIST SP 800-38C</selectable></selectables> [CCM]
-						</col></selectable>
-
 						<selectable id="sel-fcs-cop-aead-aes-gcm">
 						<col>AES-GCM</col>
 						<col>AES in GCM mode with non-repeating IVs using <selectables>
@@ -4310,7 +4309,8 @@
 					</selectables>
 				</title>
 				<note role="application">
-					The use of 256-bit keys for AES encryption is required by CNSA 1.0 and 2.0. MACsec uses AES-GCM. WLAN uses AES-CCM(CCMP), and if supported, AES-GCM_GCMP). MACsec uses AES-GCM. WLAN uses AES-CCM (CCMP), and if supported, AES-GCM (GCMP).
+					The use of 256-bit keys for AES encryption is required by CNSA 1.0 and 2.0. Every EU trusted channel uses AES-GCM-256: IPsec, TLS, MACsec
+					(GCM-AES-256), and PFED. A WLAN EU uses GCMP-256, as in WPA3-Enterprise 192-bit mode.
 				</note>
 				<aactivity>
 					<TSS>
@@ -4589,6 +4589,7 @@
 						<h:li>SHA-256 is permitted only for use as a PRF or MAC as part of a key derivation function,
 							or as part of LMS or XMSS.</h:li>
 					</h:ul><h:p/>
+					The ST author must select SHA-384 or SHA-512 for every other use of hashing.<h:p/>
 					The hash selection should be consistent with the overall strength of the 
 					algorithm used for signature generation. For example, the TOE should choose SHA-384 or SHA-512 for RSA with a modulus of 3072 bits or more, and for ECC with P-384.<h:p/>					
 				</note>
@@ -5272,7 +5273,11 @@
 					</selectables>
 				</title>
 				<note role="application">			
-					This SFR must be included in the ST if digital signature generation is agreement or transport is used by the TOE itself to support or implement PP-specified security functionality.<h:p/> 
+					This SFR must be included in the ST if digital signature generation is agreement or transport is used by the TOE itself to support or
+					implement PP-specified security functionality.<h:p/> 
+					Where the TOE generates a signature to authenticate itself to a peer under a claimed PP-Module, the ST author must select ML-DSA-87. RSA or
+					ECDSA may be claimed in addition, for interoperability with CNSA 1.0 peers. An IPsec EU operating in CNSA 2.0 mode authenticates with
+					ML-DSA-87 only and rejects any other IKEv2 authentication method.<h:p/>
 					If this SFR is included in the ST, then FCS_COP.1/Hash and FCS_RBG.1 must also be claimed.
 				</note>
 				<aactivity>
@@ -5773,7 +5778,8 @@
 					</selectables>
 				</title>
 				<note role="application">
-					This SFR must be included in the ST if digital signature verification is used by the TOE itself to support or implement PP-specified security functionality.<h:p/> 
+					This SFR must be included in the ST if digital signature verification is used by the TOE itself to support or implement PP-specified
+					security functionality.<h:p/> 
 					Specifically, this SFR must be included if the ST author chooses "<h:i>implement an authenticated platform
 					firmware update mechanism as described in FPT_TUD_EXT.2</h:i>" or "<h:i>implement a delayed-authentication platform
 					firmware update mechanism as described in FPT_TUD_EXT.3</h:i>" in FPT_TUD_EXT.1; or if the ST author 
@@ -5791,7 +5797,8 @@
 					may be chosen.  For signature verifications, private keys are not necessary, so there are no
 					dependencies required for generating or destroying cryptographic keys.<h:p/>
 					If LMS or XMSS is claimed, then FCS_COP.1/XOF must also be claimed.<h:p/>
-					For verification of firmware and update signatures (FPT_ROT_EXT.2, FPT_TUD_EXT.2), LMS or XMSS is preferred, as CNSA 2.0 recommends for software and firmware signing. ML-DSA-87 is also acceptable. 
+					For verification of firmware and update signatures (FPT_ROT_EXT.2, FPT_TUD_EXT.2), the ST author must select LMS, XMSS, or ML-DSA-87. RSA
+					and ECDSA must not be the only algorithms claimed for these uses. 
 				</note>
 				<aactivity>
 					<TSS>
@@ -6067,7 +6074,6 @@
 		<!-- FCS_COP.1/SKC Cryptographic Operation - Symmetric Key Cryptography -->	
 		<f-component id="sfr-fcs-cop-1-skc" cc-id="fcs_cop.1" iteration="SKC" name="Cryptographic Operation - Symmetric Key Encryption/Decryption"
 			status="feat-based">
-			<depends on-sel="sel-ipsec-peer"/>  
 			<depends on-sel="sel-fcs-rbg-ctr-drbg"/> 
 			<depends on-sel="encryption-as-spec"/>
 			<depends><optional/></depends>    		<!-- May be also included optionally -->
@@ -6924,12 +6930,19 @@
 					</selectables> against reference data protected as specified in FPT_KST_EXT.1, and shall apply the failure handling specified in FIA_AFL_EXT.1 to failed PIN or CIK attempts.</title>
 				
 				<note role="application">
-						The intent of this requirement is to ensure that the TOE remains traffic-silent during initial bring-up until both the required activation credentials have been provided and the TOE has completed the security establishment needed to enter an operational state. For this requirement, “prevent any traffic flow” means the TOE does not permit protected or operational traffic to pass until both listed conditions have been satisfied.<h:p/>
-					In this requirement, protected traffic is EUD or trusted-network traffic carried over the PFED channel, and operational traffic is any other traffic the TOE forwards in its operational state. Before the gate is released, the TOE permits only the tunnel-0 and tunnel-1 provisioning exchanges and the session-setup and authentication messages on IC3 and IC2. No EUD traffic passes through the EU in either direction: traffic from the EUD on IC1 is not sent on IC3, and traffic received on IC3 is not delivered to the EUD on IC1.<h:p/>
-						The first condition requires that PIN or CIK credentials are supplied. The ST author should describe which activation factor or factors are supported by the TOE and how the TOE determines that the required bring-up credential has been provided.<h:p/>
-						The second condition requires that session setup and authentication to complete before traffic is permitted. The TSS should identify what constitutes completion of session setup, what authentication steps are required, and how the TOE ensures traffic remains blocked until those steps are complete. This should be written consistently with the PFED requirement that the TOE enforce mutual authentication prior to permitting EUD traffic.
-					
-						
+					The intent of this requirement is to ensure that the TOE remains traffic-silent during initial bring-up until both the required
+					activation credentials have been provided and the TOE has completed the security establishment needed to enter an operational state.
+					For this requirement, “prevent any traffic flow” means the TOE does not permit protected or operational traffic to pass until both
+					listed conditions have been satisfied.<h:p/>
+					In this requirement, protected traffic is EUD or trusted-network traffic carried over the PFED channel, and operational traffic is any
+					other traffic the TOE forwards in its operational state. Before the gate is released, the TOE permits only the tunnel-0 and tunnel-1
+					provisioning exchanges and the session-setup and authentication messages on IC3 and IC2. No EUD traffic passes through the EU in either
+					direction: traffic from the EUD on IC1 is not sent on IC3, and traffic received on IC3 is not delivered to the EUD on IC1.<h:p/>
+					The first condition requires that the activation credential specified in FDP_BRINGUP_EXT.1.2 is verified.<h:p/>
+					The second condition requires that session setup and authentication to complete before traffic is permitted. The TSS should identify what
+					constitutes completion of session setup, what authentication steps are required, and how the TOE ensures traffic remains blocked until
+					those steps are complete. This should be written consistently with the PFED requirement that the TOE enforce mutual authentication prior to
+					permitting EUD traffic.
 					</note>
 					<aactivity>
 						<TSS>
@@ -7682,7 +7695,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 			</f-element>
 			<f-element id="fia-psk-ext-1e2">
 				<title>The TSF shall be able to <selectables>
-					<selectable id="ext-gen-psk">accept externally generated pre-shared keys</selectable>
+					<selectable>accept externally generated pre-shared keys</selectable>
 					<selectable>generate 256 bit-based pre-shared keys via FCS_RBG.1</selectable>
 				</selectables>.
 				</title>
@@ -7698,7 +7711,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 				</f-element>
 					<f-element id="fia-psk-pfed-ext-1e2">
 						<title>The TSF shall be able to <selectables>
-							<selectable>accept externally generated pre-shared keys</selectable>
+							<selectable id="ext-gen-psk">accept externally generated pre-shared keys</selectable>
 							<selectable>generate 256 bit-based pre-shared keys via FCS_RBG.1</selectable>
 						</selectables>.
 						</title>
@@ -8185,25 +8198,27 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 			<f-component name="Management of Security Attributes" cc-id="fmt_msa.1">
 				<f-element>
 					<title>
-						The TSF shall enforce the [<h:i>RD Information Flow Control SFP</h:i>] to restrict the ability to [<h:i>modify, delete,</h:i> <assignable>other
-							operations</assignable>] the security attributes [<h:i>packet filtering and forwarding rules, interface role assignments, the trusted channel peer
-								and protocol configuration, and <assignable>other security attributes from FDP_IFF.1.1</assignable></h:i>] to [<h:i>the
-									administrator</h:i>.						
+						The TSF shall enforce the [<h:i>RD Information Flow Control SFP</h:i>] to restrict the ability to [<h:i>modify, delete,</h:i> 
+						<assignable>other operations</assignable>, or no other operations] the security attributes [<h:i>packet filtering and forwarding rules,
+							interface role assignments, the trusted channel peer and protocol configuration, <assignable>other security attributes from
+							FDP_IFF.1.1</assignable>, or no other security attributes</h:i>] to [<h:i>the administrator</h:i>].						
 					</title>
 					<note>
-						The TSF vendor may pre-install SDOs with default attributes. The ST author explains which attributes may be changed or are prohibited from changing based on the ADM-R and MFGADM-R roles (as applicable). The ST author also distinguishes between authorization values required to use pre-installed SDOs and authorization values required to change the attributes of pre-installed SDOs.
+						The security attributes are those the TSF uses to enforce the RD Information Flow Control SFP in FDP_IFF.1. The ST author completes the
+						first assignment with any other operations the administrator can perform on them (for example, enabling, disabling, or reordering a
+						rule) or "<h:i>no other operations</h:i>", and the second with any other attributes from FDP_IFF.1.1, or "<h:i>no other security
+						attributes</h:i>." Only the administrator role defined in FMT_SMR.1 can change these attributes, using the management functions in
+						FMT_SMF.1. An EUD, an entity on a black network, and in an HWS-ERD, the other TOE component cannot change them. For a PFED EU, the PFED
+						flow rules are fixed and cannot be changed through these attributes (see FMT_MSA.3).
 					</note>
 					<aactivity>
 						<TSS>
-							The evaluator shall confirm that the TSS describes the modification constraints for each SDO
-							security attribute. The TSS shall specify any additional constraints that are relevant but not directly
-							called out in the table.
+							The evaluator shall examine the TSS to determine that it lists the security attributes in FMT_MSA.1.1, the default value of each,
+							and the role that can change it.
 						</TSS>
 						<Guidance/>						
 						<Tests>
-							The evaluator shall confirm that the evaluation activities for FDP_ACF.1 contains tests for the
-							OP. Modify operation on objects OB.P_SDO, OB.T_SDO.
-							
+							The evaluator shall attempt to modify each listed security attribute as a non-administrator and confirm that the attempt fails.
 						</Tests>
 					</aactivity>
 				</f-element>
@@ -8265,7 +8280,8 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 								Administration is local if the administrator is physically present and connected through a console or
 								point-to-point management port that cannot be reached from any network. Administration over any network
 								connection, including an Ethernet or USB networking MGMT port, is remote and requires FTP_TRP.1 (HTTPS). The TSS
-								states, for each MGMT interface, whether it is local or remote.
+								states, for each MGMT interface, whether it is local or remote. If "<h:i>locally</h:i>" is selected, then function 6 is
+								mandatory. If "<h:i>remotely</h:i>" is selected, then FTP_TRP.1 must be claimed in the ST and function 5 is mandatory.
 							</app-note>
 						</management-function>
 
@@ -8416,7 +8432,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 							<O ref="A"/>
 							<X ref="U"/>
                             <app-note>
-                            	This function must be claimed if the TOE claims the <xref to="pkg-x509"/> and FIA_X509_EXT.2 allows the administrator
+                            	This function must be claimed if the TOE claims the <xref to="X509"/> and FIA_X509_EXT.2 allows the administrator
                             	to configure how the TSF treats a certificate with undetermined revocation status.
 							</app-note>
 						</management-function>
@@ -8595,8 +8611,10 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 			            to demonstrate that the function can be performed only by the roles 
 						indicated in <xref to="t-manfunc"/> and that the result of the function is demonstrated. 
 						<testlist>
-							<test> The evaluator shall attempt to administer the EU from the CU and from the black network, and the CU from the EU, and verify that each attempt is rejected.</test>
+							<test> The evaluator shall attempt to administer the EU from the CU and from the black network, and the CU from the EU, and verify
+								that each attempt is rejected.</test>
 						</testlist>
+						
 					</Tests>
 				</aactivity>			   
 			</f-element>
@@ -9342,7 +9360,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     				all-powerful administrator could directly read memory to capture a password but
     				is trusted not to do so. Passwords should be obscured during entry on the local
     				console in accordance with FIA_UAU.7.<h:p/>
-    				Although this is out of scope of this cPP, it is strongly advised to protect all
+    				Although this is out of scope of this PP, it is strongly advised to protect all
     				authentication data of the device the same way and/or with similar strength as
     				administrative passwords to reduce the risk of attacks like privilege escalation, etc.
     				
@@ -10253,12 +10271,12 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 					<title>
 						After <assignable>list of failures/service discontinuities</assignable> the TSF shall enter a maintenance mode where the ability to return to a secure 						state is provided.</title>
 					<note>
-						The failures or service discontinuities assigned in FPT_RCV.1.1 are conditions for which administrator action is required before the TOE can return to
-						the secure operational state defined in the ST. A condition that the TOE resolves without administrator action belongs under FPT_RCV.2 or another
-						automatic-recovery requirement. <h:p/>
-						Maintenance mode is not normal operation. The ST shall name the functions permitted for recovery and the traffic, trusted-channel, cryptographic, or
-						management functions that remain disabled until recovery completes.<h:p/>
-						This SFR must be included if "<h:i>manual</h:i>" is selected in Function 22 in FMT_SMF.1.
+						The failures or service discontinuities assigned in FPT_RCV.1.1 are conditions for which administrator action is required before the 
+						TOE can return to the secure operational state defined in the ST. A condition that the TOE resolves without administrator action
+						belongs under FPT_RCV.2 or another automatic-recovery requirement. <h:p/>
+						Maintenance mode is not normal operation. The ST shall name the functions permitted for recovery and the traffic, trusted-channel, 
+						cryptographic, or management functions that remain disabled until recovery completes.<h:p/>
+						This SFR must be included if "<h:i>manual</h:i>" is selected in Function 19 in FMT_SMF.1.
 					</note>
 					<aactivity>
 						<TSS>
@@ -10331,7 +10349,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 							<h:li>Other service discontinuities that prevent automatic restoration of the TOE to a secure operational condition.</h:li>
 						</h:ul>
 						“<h:i>Maintenance mode</h:i>” in this requirement is a constrained TOE state in which normal security-relevant operational services are not provided, but the TOE preserves the ability to perform the actions necessary to restore a secure state.<h:p/>
-						This SFR must be included if "<h:i>automated</h:i>" is selected in Function 22 in FMT_SMF.1.
+						This SFR must be included if "<h:i>automated</h:i>" is selected in Function 19 in FMT_SMF.1.
 					</note>
 					<aactivity>
 						<TSS>
@@ -10582,7 +10600,8 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     				previously had its integrity verified or is itself a root of trust. Verification can be performed
     				by TOE components such as management controllers or non-TOE trusted entities such as remote verifiers.<h:p/>
     				If "<h:i>computation and verification of a hash by trusted code/data</h:i>" is selected, then FCS_COP.1/Hash must be claimed.<h:p/>
-    				If "<h:i>verification of a digital signature by trusted code/data</h:i>" is selected, then FCS_COP.1/SigVer must be claimed.					
+    				If "<h:i>verification of a digital signature by trusted code/data</h:i>" is selected, the signature algorithm must be LMS, XMSS, or ML-DSA-87,
+    				as specified in FCS_COP.1/SigVer.					
     			</note>
     		</f-element>
     		<f-element id="fpt-rot-ext-2e2">
@@ -11190,7 +11209,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     			</h:ul> 
     				to demonstrate the correct operation of the TSF. </title>
     			<note role="application"> 
-    				Non-distributed TOEs may internally consist of several components that contribute
+    				The TOE may internally consist of several components that contribute
     				to enforcing SFRs. Self-testing should cover all components that contribute to
     				enforcing SFRs and verification of integrity should cover all software that
     				contributes to enforcing SFRs on all components.<h:p/> 
@@ -11212,7 +11231,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     					than one failure response is listed in FPT_TST_EXT.1.2, then the evaluator shall
     					examine the TSS to ensure it clarifies which response is associated with which
     					type of failure.<h:p/>
-    					For distributed TOEs, the evaluator shall examine the TSS to ensure that it
+    					For an HWS-ERD TOE, the evaluator shall examine the TSS to ensure that it
     					details which TOE component performs which self-tests and when these self-tests are run. The evaluator shall also examine the TSS to ensure it describes
     					how the TOE reacts if one or more TOE components fail self-testing (e.g., halting
     					and displaying an error message; failover behaviour).</TSS>
@@ -11221,7 +11240,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     					the possible errors that may result from such tests, and actions the
     					administrator should take in response; these possible errors shall correspond to
     					those described in the TSS.<h:p/>
-    					For distributed TOEs, the evaluator shall ensure that the guidance
+    					For an HWS-ERD TOE, the evaluator shall ensure that the guidance
     					documentation describes how to determine from an error message returned
     					which TOE component has failed the self-test.    					
     				</Guidance>
@@ -11257,7 +11276,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     					</h:ul>
     					The evaluator shall verify that the self-tests described above are carried out
     					according to the SFR and in agreement with the descriptions in the TSS.<h:p/>
-    					For distributed TOEs, the evaluator shall perform testing of self-tests on all
+    					For an HWS-ERD TOE, the evaluator shall perform testing of self-tests on all
     					TOE components according to the description in the TSS about which self-tests
     					are performed by which component.
     				</Tests>
@@ -11306,7 +11325,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     						FPT_TUD_EXT.3</selectable>					
     					<selectable id="sel-tud1-local-update">a secure local firmware update mechanism
     						described in FPT_TUD_EXT.4</selectable>
-    					<selectable id="sel-local-means">by local means, retrieved from an update server over a trusted channel as specified in FYTP_ITC.1</selectable>
+    					<selectable id="sel-local-means">by local means, retrieved from an update server over a trusted channel as specified in FTP_ITC.1</selectable>
     				</selectables>.
     			</title>
     			<ext-comp-def-title>
@@ -11385,7 +11404,8 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 					</selectables>.
 				</title>
 				</ext-comp-def-title>
-				
+				<note role="application">The digital signature algorithm used to authenticate TOE firmware updates must be LMS, XMSS, or ML-DSA-87, as 
+					specified in FCS_COP.1/SigVer.</note>
 			</f-element>
 			<f-element id="fpt-tud-ext-2e2">
 				<title>
@@ -11977,7 +11997,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
       	<depends on="uc-ded-eu-ret-dev-eu-only"/>
       	<f-element id="ftp-itc-1e1">
       		<title> 
-      			The TSF shall provide a communication channel between itself and <h:b><selectables linebreak="yes">
+      			The TSF shall provide a communication channel between itself and <selectables linebreak="yes">
       				<selectable id="macsec-peer">a MACsec peer</selectable>
       				<selectable id="pfed-peer">a PFED peer</selectable>
       				<selectable id="sel-ipsec-peer">an IPsec peer</selectable>
@@ -11988,19 +12008,15 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
       				<selectable><assignable>other trusted IT entities</assignable></selectable>
       			</selectables> using <selectables linebreak="yes">
       				<selectable id="macsec-in-accord">MACsec in accordance with the PP-Module for MACsec Ethernet Encryption </selectable>
-      				<selectable id="mutually-auth-tls">mutually authenticated TLS in accordance with the Functional Package for Transport Layer Security (TLS), version
-      					2.1</selectable>
+      				<selectable id="mutually-auth-tls">mutually authenticated TLS in accordance with the Functional Package for Transport Layer Security (TLS),
+      					version 	2.1</selectable>
       				<selectable>PFED in accordance with FTP_PRO.1, FTP_PRO.2, and FTP_PRO.3.</selectable>
       				<selectable>IPsec in accordance with PP-Module for VPN Client</selectable>
-      				<selectable>WLAN as implemented by:<h:ul>
-      					<h:li>802.11 revision named in accordance with the [PP-Module for Wireless LAN Clients, version 2.0]</h:li>
-      					<h:li>802.1X in accordance with the [PP-Module for Wireless LAN Clients, version 2.0]</h:li>
-      					<h:li>EAP-TLS in accordance with the [PP-Module for Wireless LAN Clients, version 2.0]</h:li>
-      					<h:li id="mut-auth-tls">Mutually authenticated TLS in accordance with [Functional Package for Transport Layer Security (TLS), version 2.1]</h:li>
-      				</h:ul></selectable>
+      				<selectable>WLAN as implemented by 802.11, 802.1X, and EAP-TLS in accordance with the [PP-Module for Wireless LAN Clients, version
+      					2.0]</selectable>
       				<selectable><assignable>other protocol</assignable></selectable>
-      			</selectables></h:b> that is logically distinct from other communication channels and provides assured identification of its endpoints and protection of channel
-      			data from modification or disclosure.      			
+      			</selectables> that is logically distinct from other communication channels and provides assured identification of its endpoints and protection
+      			of channel data from modification or disclosure.      			
       		</title>
       	</f-element>
       	<f-element id="ftp-itc-1e2">
@@ -12023,6 +12039,8 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
       				<selectable>PFED rekey</selectable>
       				<selectable>PFED recovery</selectable>
       				<selectable>MACsec-protected data-in-transit communications</selectable>
+      				<selectable>IPsec-protected data-in-transit communications</selectable>
+      				<selectable>WLAN-protected data-in-transit communications</selectable>
       				<selectable>audit export</selectable>
       				<selectable>remote administration</selectable>
       				<selectable>firmware update retrieval</selectable>
@@ -12030,13 +12048,12 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
       			</selectables>      			
       		</title>
       		<note role="application">
-      			For PFED, the “assured identification of its endpoints” property in FTP_ITC.1.1 is satisfied by successful PFED peer mutual authentication using the PFED
-      			credential and signature mechanisms selected in the ST. The TOE shall not permit PFED-protected EUD traffic until the PFED peer association, key establishment,
-      			and transaction prerequisites required by the selected PFED SFRs have completed. This requirement addresses PFED peer authentication; it does not define
-      			administrator, operator, or end-user authentication under the FIA user-authentication model.<h:p/>
-      			
-      			This SFR must be claimed in the ST if "<h:i>a PFED peer</h:i>" is selected in FTP_ITC.1.1. 
-      			
+      			For PFED, the “assured identification of its endpoints” property in FTP_ITC.1.1 is satisfied by successful PFED peer mutual authentication 
+      			using the PFED credential and signature mechanisms selected in the ST. The TOE shall not permit PFED-protected EUD traffic until the PFED peer
+      			association, key establishment, and transaction prerequisites required by the selected PFED SFRs have completed. This requirement addresses
+      			PFED peer authentication; it does not define 	administrator, operator, or end-user authentication under the FIA user-authentication model.<h:p/>
+      			For each trusted channel protocol selected in FTP_ITC.1.1, the ST author must make the CNSA 2.0 selections that the corresponding PP-Module
+      			provides: ML-KEM-1024 for key establishment and ML-DSA-87 for peer authentication.      			
       		</note>
       		<aactivity>
       			<TSS>
@@ -12442,19 +12459,21 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 			<f-component name="Trusted Channel Data Protection" cc-id="ftp_pro.3" status="sel-based">
 				<depends on-sel="pfed-peer"/>
 				<f-element id="ftp-pro-3e1">
-					<title>The TSF shall protect data in transit from unauthorized disclosure using one of the following mechanisms: [<h:i>AES-GCM-256 with a 256-bit key as specified in FCS_COP.1/AEAD</h:i>].</title>
+					<title>The TSF shall protect data in transit from unauthorized disclosure using one of the following mechanisms: [<h:i>AES-GCM with a
+						256-bit key as specified in FCS_COP.1/AEAD</h:i>].</title>
 				</f-element>
 				<f-element id="ftp-pro-3e2">
-					<title>The TSF shall protect data in transit from [<h:i>modification, insertion, replay,</h:i> <selectables>
+					<title>The TSF shall protect data in transit from [<h:b><h:i>modification, insertion, replay,</h:i> <selectables>
 						<selectable>deletion</selectable>
 						<selectable><assignable>other</assignable></selectable>
 						<selectable>no other</selectable>
-					</selectables>]
-					using one of the following mechanisms: [<h:i>AES-GCM-256 authenticated encryption, including authentication of any channel label and of the per-direction sequence number</h:i>].
+					</selectables></h:b>] 
+						using one of the following mechanisms: [<h:i>AES-GCM-256 authenticated encryption, including authentication of any channel label and of
+						the 	per-direction sequence number</h:i>].
 					</title>
 					<note role="application">
-						If the TOE cannot distinguish a suppressed or deliberately withheld packet from ordinary transport loss, "<h:i>deletion</h:i> shall not be selected in
-						FTP_PRO.3.2.
+						If the TOE cannot distinguish a suppressed or deliberately withheld packet from ordinary transport loss, "<h:i>deletion</h:i> shall not
+						be selected in FTP_PRO.3.2.
 					</note>
 					<aactivity>
 						<TSS>
