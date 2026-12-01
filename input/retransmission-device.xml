@@ -998,7 +998,7 @@
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
-					<h:td>Ipsec or mutually authenticated TLS selected in FTP_ITC.1.1 or TLS-protected HTTPS selected in FTP_TRP.1.1.</h:td>
+					<h:td>IPsec or mutually authenticated TLS selected in FTP_ITC.1.1 or TLS-protected HTTPS selected in FTP_TRP.1.1.</h:td>
 				</h:tr>
 				
 				<h:tr style="text-align: center">
@@ -3741,12 +3741,20 @@
         	<f-element id="fel-key-est">
 				<title>
 					The TSF shall distribute cryptographic keys in accordance with a specified cryptographic 
-					key distribution method [<h:i>key encapsulation</h:i>] that meets the following: [<h:i>none</h:i>].
+					key distribution method <selectables>
+						<selectable id="key-encap">key encapsulation</selectable>
+						<selectable id="key-wrapping">key wrapping</selectable>
+						<selectable>encrypted channels</selectable>
+					</selectables> that meets the following: [<h:i>none</h:i>].
 				</title>
 				<note role="application">					
-						An IPsec EU that uses ML-KEM-1024 claims this component with "<h:i>key encapsulation</h:i>" selected (see FCS_CKM_EXT.7). The PP-Module for WLAN Clients relies on
-						this PP for key establishment, so a WLAN EU claims this component. A MACsec EU does not need it, because the PP-Module for MACsec Ethernet Encryption
-						defines its own key distribution.<h:p/>
+						An IPsec EU that uses ML-KEM-1024 claims this component with "<h:i>key encapsulation</h:i>" selected (see FCS_CKM_EXT.7). The PP-Module for WLAN Clients
+						relies on this PP for key establishment, so a WLAN EU claims this component. A MACsec EU does not need it, because the PP-Module for MACsec Ethernet
+						Encryption defines its own key distribution.<h:p/>
+					
+						An EU that claims the PP-Module for VPN Client or the PP-Module for MACsec Ethernet Encryption must select the ML-KEM-1024 key establishment option that
+						the module provides. An IPsec EU must also select "<h:i>key encapsulation</h:i>" in this component, and claims FCS_CKM_EXT.7 for the classical exchange
+						that precedes ML-KEM-1024 in IKEv2. A TOE that claims TLS must select "<h:i>key encapsulation</h:i>" where the TLS Functional Package offers ML-KEM-1024;							a CNSA 2.0 TLS connection uses ML-KEM-1024 alone, with no classical or hybrid group.<h:p/>
 					
 						If "<h:i>key encapsulation</h:i>" is selected, FCS_COP.1/KeyEncap must be claimed, which specifies the
 						relevant list of standards.<h:p/>
@@ -4831,6 +4839,7 @@
 		<f-component id="sfr-fcs-cop-1-keyencap" cc-id="fcs_cop.1" iteration="KeyEncap" 
 			name="Cryptographic Operation - Key Encapsulation" status="sel-based">
 			<depends on-sel="pfed-peer"/>
+			<depends on-sel="key-encap"/>
 			<f-element id="fcs-cop-1e1-keyencap">
 				<title> The TSF shall perform [<h:i>key encapsulation</h:i>] in accordance with a specified cryptographic algorithm 
 					<selectables>
@@ -4945,6 +4954,7 @@
 			<depends on="ipsec"/>
 			<depends on-sel="sel-ckm-2-wrap"/>
 			<depends on-sel="key-wrap"/>
+			<depends on-sel="key-wrapping"/>
 			<depends on-sel="key-wrap-in"></depends>
 			<depends on-sel=""/>
 			<f-element id="fcs-cop-1e1-kw">
@@ -8717,7 +8727,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     				The TSF shall perform packet filtering on network packets processed by the TOE.
     			</title>
     			<note role="application">
-    				Rules may be preconfigured by the developer, provided they are documented in the guidance and can be changed only through the managemnet functions in FMT_SFM.1.
+    				Rules may be preconfigured by the developer, provided they are documented in the guidance and can be changed only through the management functions in FMT_SFM.1.
     			</note>
     			<aactivity level="element">
     				<TSS>
