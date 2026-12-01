@@ -492,7 +492,9 @@
 	<sec:TOE_Logical_Boundary>
 		The logical boundary of the TOE includes the security functionality implemented by hardware, firmware, and software components within the evaluated 
 		configuration.<h:p/>
-		Depending on the configuration, the TOE logical boundary includes the following security functions.
+		Depending on the configuration, the TOE logical boundary includes the following security functions.<h:p/>
+		CSfC tunnel placement and EUD egress controls are deployment and composition matters outside the TOE unless the ST claims them. Neither removal of EUD radios nor an exclusive-EUD-egress configuration is a prerequisite for evaluating a TOE that protects traffic presented to its declared interfaces. EUD radio removal is an optional deployment measure, not a TOE capability or a conformance criterion.
+		
 		
 		<sec:Security_Isolation>
 			For all configurations, the TOE does the following.<h:ul>
@@ -2081,7 +2083,7 @@
 				<addressed-by>FCS_COP.1/SigVer (sel-based)</addressed-by><rationale>Mitigates the threat by ensuring that secure digital signature algorithms are used for trusted
 					communications.</rationale>
 				<addressed-by>FCS_HTTPS_EXT.1 (sel-based)</addressed-by><rationale>Mitigates the threat by implementing a secure protocol (HTTPS) for trusted communications.</rationale>
-				<addressed-by>FTP_ITC.1 (sel-based)</addressed-by><rationale>Mitigates the threat by protecting the TOE's management, audit and update traffic, and its data-plane traffic where applicable, in a trusted channel.</rationale>
+				<addressed-by>FTP_ITC.1 (sel-based for a CU)</addressed-by><rationale>Mitigates the threat by protecting the TOE's management, audit and update traffic, and its data-plane traffic where applicable, in a trusted channel.</rationale>
 				<addressed-by>FTP_PRO.1 (sel-based)</addressed-by><rationale>Mitigates the threat by enforcing a defined PFED trusted channel protocol with mutually authenticated endpoints.</rationale>
 				<addressed-by>FTP_PRO.2 (sel-based)</addressed-by><rationale>Mitigates this threat by establishing a shared secret with the PFED peer, authenticating the required endpoint or endpoints according to the defined PFED rules, and deriving the trusted-channel cryptographic keys from the shared secret using the assigned KDF. This prevents establishment with an unauthenticated peer and supplies the keying material required for channel confidentiality and integrity. 
 				</rationale>
@@ -2666,7 +2668,7 @@
 	 		
 	 		<consistency-rationale/>
 	 		<f-element id="fau-stg-1e1">
-	 			<title>The TSF shall be able to store generated audit data on the [<h:i><h:b>TOE itself and</h:b></h:i><selectables>
+	 			<title>The TSF shall be able to store generated audit data on the [<h:i><h:b>TOE itself and </h:b></h:i><selectables>
 	 				<selectable id="transmit-external">transmit the generated audit data to an external IT entity using a trusted 
 	 					channel according to FTP_ITC.1</selectable>
 	 				<selectable>no other location</selectable>
@@ -2675,7 +2677,7 @@
 	 			<note role="application">
 	 				The ST author selects "<h:i>transmit the generated audit data to an external...</h:i>" and selects "<h:i>an audit server</h:i>" in
 	 				FTP_ITC.1.1 in the ST if the TOE offloads audit data to external IT entity over a network connection. Protocols used
-	 				for implementing the trusted channel must be selected in FTP_TRP.1.	 				
+	 				for implementing the trusted channel must be selected in FTP_ITC.1.1.	 				
 	 			</note>
 	 			<aactivity level="element">
 	 				<TSS>
@@ -2689,19 +2691,21 @@
 	 							PFED audit records.</h:li> 
 	 					</h:ul>
 	 					The evaluator shall examine the TSS to ensure it states the amount of audit data the TOE can store locally and the action the TOE takes
-	 					when local audit storage is full.<h:p/>
-	 					
+	 					when local audit storage is full. For PFED, the evaluator shall examine the TSS to determine that it identifies the storage location or
+	 					locations used for PFED audit records. If "<h:i>transmit the generated audit data to an external...</h:i>" is selected, the evaluator
+	 					shall examine the TSS to ensure it describes the means by which the audit data are transferred to the external audit server, and the
+	 					action the TOE takes when the external audit server is unreachable.<h:p/>	 					
 	 				</TSS>
 	 				<Guidance>
-	 					If "trusted channel" is selected above, the evaluator shall examine the AGD to ensure it describes how to establish the 
-	 					trusted channel to the audit server, as well as describe any requirements 
+	 					If "<h:i>transmit the generated audit data to an external...</h:i>" is selected above, the evaluator shall examine the AGD to ensure it describes how to
+	 					establish the trusted channel to the audit server, as well as describe any requirements 
 	 					on the audit server (particular audit server protocol, version of the protocol required, etc.), as well 
 	 					as configuration of the TOE needed to communicate with the audit server. Furthermore, it must describe whether the 
 	 					transfer mechanism is periodic or continuous, and what happens in the event of a loss of connectivity. 
 	 				</Guidance>
 	 				<Tests>
 	 					If "trusted channel" is selected above, testing of the trusted channel mechanism itself is to be performed as specified in the 
-	 					evaluation activities for FTP_TRP.1. In addition, the evaluator must perform the
+	 					evaluation activities for FTP_ITC.1. In addition, the evaluator must perform the
 	 					following tests
 	 					
 	 					<testlist>
@@ -2710,16 +2714,8 @@
 	 					evaluator’s choice designed to generate audit data to be transferred to the audit server. The evaluator shall observe that these
 	 					data are not able to be viewed in the clear during this transfer, and that they are successfully received by the audit server. 
 	 					The evaluator shall record the particular software (name, version) used on the audit server during testing.</test>
-	 						<test>[Conditional on PFED] Stored audit record generation and persistence: The evaluator shall cause one or more PFED auditable events to occur and verify 								that corresponding audit records are stored in the PFED audit storage described in the TSS and guidance.</test>
-	 						
-	 						<test>[Conditional on PFED] Protection against unauthorized modification: Using available interfaces and roles, the evaluator shall attempt to modify
-	 							stored PFED audit records in a manner not authorized by the TOE. The evaluator shall verify that the TOE prevents the
-	 							unauthorized modification.</test>
-	 						
-	 						<test>[Conditional on PFED] Protection against unauthorized deletion: Using available interfaces and roles, the evaluator shall attempt to delete stored
-	 							PFED audit records in a manner not authorized by the TOE. The evaluator shall verify that the TOE prevents the unauthorized
-	 							deletion.</test>	 						
-	 					</testlist>
+	 					<test>[Conditional on PFED] Stored audit record generation and persistence: The evaluator shall cause one or more PFED auditable events
+	 						to occur and verify that corresponding audit records are stored in the PFED audit storage described in  the TSS and guidance.</test>						</testlist>
 	 				</Tests>
 	 			</aactivity>
 	 		</f-element>
@@ -3564,7 +3560,7 @@
 						<h:br/><h:i><h:b>XMSS Key Generation Test</h:b></h:i><h:br/>
 						For each supported combination of hash algorithm and tree height, the evaluator 
 						shall generate one public key for each test case. The number of test cases
-						depends on the tree height as specified in <xref to="xmss-test-cases"/>.<h:p/>
+						depends on the tree height as specified in <xref to="xmss-akg-test-cases"/>.<h:p/>
 
 						The evaluator shall verify the correctness of the TSF’s implementation by comparing 
 						values generated by the TSF with those generated by a known good implementation using 
@@ -8206,7 +8202,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 					<note>
 						The security attributes are those the TSF uses to enforce the RD Information Flow Control SFP in FDP_IFF.1. The ST author completes the
 						first assignment with any other operations the administrator can perform on them (for example, enabling, disabling, or reordering a
-						rule) or "<h:i>no other operations</h:i>", and the second with any other attributes from FDP_IFF.1.1, or "<h:i>no other security
+						rule) or "<h:i>no other operations</h:i>," and the second with any other attributes from FDP_IFF.1.1, or "<h:i>no other security
 						attributes</h:i>." Only the administrator role defined in FMT_SMR.1 can change these attributes, using the management functions in
 						FMT_SMF.1. An EUD, an entity on a black network, and in an HWS-ERD, the other TOE component cannot change them. For a PFED EU, the PFED
 						flow rules are fixed and cannot be changed through these attributes (see FMT_MSA.3).
@@ -8243,8 +8239,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 						<TSS>The evaluator shall examine the TSS to determine that it lists the security attributes in FMT_MSA.1.1, the default value of each, and the role that
 							can change it.<h:p/>
 							The evaluator shall confirm that the TSS describes the allowed values for each of the attributes.</TSS>
-						<Guidance>When applicable, the evaluator shall confirm that the user guidance describes all attributes
-							assigned by the TOE to any parsed SDOs.</Guidance>
+						<Guidance>The evaluator shall examine the guidance documentation to confirm that it describes the default value of each security attribute and how the administrator specifies alternative initial values, as required by FMT_MSA.3.2</Guidance>
 						<Tests>The evaluator shall attempt to modify each listed security attribute as a non-administrator and confirm that the attempt fails. The evaluator shall then confirm that on a TOE with no administrator-defined rules, no traffic is forwarded.</Tests>
 					</aactivity>
 				</f-element>
@@ -8611,7 +8606,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 			            to demonstrate that the function can be performed only by the roles 
 						indicated in <xref to="t-manfunc"/> and that the result of the function is demonstrated. 
 						<testlist>
-							<test> The evaluator shall attempt to administer the EU from the CU and from the black network, and the CU from the EU, and verify
+							<test>[conditional on the TOE being HWS-ERD] The evaluator shall attempt to administer the EU from the CU and from the black network, and the CU from the EU, and verify
 								that each attempt is rejected.</test>
 						</testlist>
 						
