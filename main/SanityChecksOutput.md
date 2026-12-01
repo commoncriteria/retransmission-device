@@ -169,6 +169,7 @@
 * Warning: Detected an empty _p_ element./PP[1]""/sec:Introduction[1]""/section[1]""/sec:TOE_Configurations[1]"Component"/sec:PFED_Configuration[1]"PFED is u"/h:p[2]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:Introduction[1]""/section[1]""/sec:TOE_Configurations[1]"Component"/sec:PFED_Configuration[1]"PFED is u"/h:p[6]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:Introduction[1]""/section[1]""/sec:TOE_Logical_Boundary[1]"The logic"/h:p[1]""
+* Warning: Detected an empty _p_ element./PP[1]""/sec:Introduction[1]""/section[1]""/sec:TOE_Logical_Boundary[1]"The logic"/h:p[2]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:Introduction[1]""/section[1]""/sec:TOE_Physical_Boundary[1]"The TOE p"/sec:HWS-ERD_Physical_Boundary[1]"The TOE i"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:Introduction[1]""/section[1]""/sec:TOE_Physical_Boundary[1]"The TOE p"/sec:HWS-ERD_Physical_Boundary[1]"The TOE i"/h:p[2]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:Introduction[1]""/sec:Use_Cases[1]""/h:p[1]""
@@ -1066,6 +1067,5 @@
  Failed to find a reference to bibCEM.
  Failed to find a reference to bibCEM.
  Failed to find a reference to bibCEM.
- Failed to find a reference to xmss-test-cases.
 * Warning: Since FDP_BRINGUP_EXT.1.2 has an 'id' attribute in a descendant node in the title, you probably need to define an alternative 'ext-comp-def-title'.
                        
