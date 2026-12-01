@@ -126,7 +126,6 @@ output/retransmission-device-release-linkable.html: IPLT
 output/retransmission-device-release-linkable.html: IPX
 output/retransmission-device-release-linkable.html: Internetworking
 output/retransmission-device-release-linkable.html: Internodal
-output/retransmission-device-release-linkable.html: Ipsec
 output/retransmission-device-release-linkable.html: Ipsilon
 output/retransmission-device-release-linkable.html: JTAG
 output/retransmission-device-release-linkable.html: KDF
@@ -233,7 +232,6 @@ output/retransmission-device-release-linkable.html: lifecycle
 output/retransmission-device-release-linkable.html: liveness
 output/retransmission-device-release-linkable.html: lockscreen
 output/retransmission-device-release-linkable.html: log2
-output/retransmission-device-release-linkable.html: managemnet
 output/retransmission-device-release-linkable.html: misconfiguration
 output/retransmission-device-release-linkable.html: pluggable
 output/retransmission-device-release-linkable.html: preconfigured
@@ -353,7 +351,6 @@ output/retransmission-device-release.html: IPX
 output/retransmission-device-release.html: Interface’
 output/retransmission-device-release.html: Internetworking
 output/retransmission-device-release.html: Internodal
-output/retransmission-device-release.html: Ipsec
 output/retransmission-device-release.html: Ipsilon
 output/retransmission-device-release.html: JTAG
 output/retransmission-device-release.html: KDF
@@ -462,7 +459,6 @@ output/retransmission-device-release.html: lifecycle
 output/retransmission-device-release.html: liveness
 output/retransmission-device-release.html: lockscreen
 output/retransmission-device-release.html: log2
-output/retransmission-device-release.html: managemnet
 output/retransmission-device-release.html: misconfiguration
 output/retransmission-device-release.html: open’
 output/retransmission-device-release.html: pairs’
@@ -585,7 +581,6 @@ output/retransmission-device.html: IPX
 output/retransmission-device.html: Interface’
 output/retransmission-device.html: Internetworking
 output/retransmission-device.html: Internodal
-output/retransmission-device.html: Ipsec
 output/retransmission-device.html: Ipsilon
 output/retransmission-device.html: JTAG
 output/retransmission-device.html: KDF
@@ -693,7 +688,6 @@ output/retransmission-device.html: lifecycle
 output/retransmission-device.html: liveness
 output/retransmission-device.html: lockscreen
 output/retransmission-device.html: log2
-output/retransmission-device.html: managemnet
 output/retransmission-device.html: misconfiguration
 output/retransmission-device.html: open’
 output/retransmission-device.html: pairs’

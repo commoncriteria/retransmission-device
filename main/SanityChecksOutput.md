@@ -17,7 +17,7 @@
 * Error: Detected dangling id-reference to sel-ckm-2-wrap from attribute
         on-sel/PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[14]""/depends[2]""/on-sel[1]""
 * Error: Detected dangling id-reference to  from attribute
-        on-sel/PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[14]""/depends[5]""/on-sel[1]""
+        on-sel/PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[14]""/depends[6]""/on-sel[1]""
 * Error: Detected dangling id-reference to mut-auth-tls from attribute
         on-sel/PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[15]""/depends[3]""/on-sel[1]""
 * Error: Detected dangling id-reference to mut-auth-tls from attribute
@@ -311,6 +311,7 @@
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[4]""/f-element[1]""/note[1]"An IPsec "/h:p[2]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[4]""/f-element[1]""/note[1]"An IPsec "/h:p[3]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[4]""/f-element[1]""/note[1]"An IPsec "/h:p[4]""
+* Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[4]""/f-element[1]""/note[1]"An IPsec "/h:p[5]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[4]""/f-element[1]""/aactivity[1]""/TSS[1]"The evalu"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[5]""/f-element[1]""/note[1]"The inten"/h:p[1]""
 * Warning: Detected an empty _p_ element./PP[1]""/sec:req[1]""/sec:SFRs[1]""/section[4]"All crypt"/f-component[5]""/f-element[1]""/note[1]"The inten"/h:p[2]""
