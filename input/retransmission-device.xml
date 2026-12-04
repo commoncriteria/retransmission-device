@@ -2403,6 +2403,18 @@
 			<audit-table id="t-audit-mandatory" table="mandatory"/>
 		</section>
 		
+		<!--
+      <section id="opt-audit-table" title="Auditable Events for Optional SFRs">
+        <audit-table id="at-optional" table="atref-optional" title="Auditable Events for Optional SFRs"></audit-table>
+      </section>
+      <section id="obj-audit-table" title="Auditable Events for Objective SFRs">
+        <audit-table id="at-objective" table="atref-objective" title="Auditable Events for Objective SFRs"></audit-table>
+      </section>
+      <section id="sb-audit-table" title="Auditable Events for Selection-Based SFRs">
+        <audit-table id="at-sel-based" table="atref-sel-based" title="Auditable Events for Selection-Based SFRs"></audit-table>
+      </section>
+      -->
+		
 	<!-- 5.1.1 Security Audit (FAU) -->
 		<section title="Class FAU: Security Audit" id="fau">
 	 	<f-component id="sfr-fau-gen-1" cc-id="fau_gen.1" name="Audit Data Generation">
@@ -2589,12 +2601,13 @@
 	 	</f-component>
 	 			
 	 	<f-component name="User Identity Association" cc-id="fau_gen.2" iteration="PFED" status="feat-based">
-	 		<depends on="pfed"/>
+	 		<depends on="ftp-pro-1e1"/>
 	 		<f-element id="fau-gen-2e1">
 	 			<title>
 	 				For audit events resulting from actions of identified users <h:b>and of the peer EU</h:b>, the TSF shall be able to associate each auditable event with the identity of the user <h:b>or of the peer EU + CU</h:b> that caused the event.
 	 			</title>
 	 			<note role="application">
+	 				This SFR must be included if FTP_PRO.1.1 is claimed.<h:p/>
 	 				The intent of this requirement is to ensure that PFED audit records can be tied to the EU+CU identity that initiated the audited action or session, so that the audit trail reflects which EU was responsible for the event.<h:p/>
 	 				For this requirement, “initiating EU+CU identity” is the identity of the peer or local EU+CU instance on whose behalf the auditable PFED event was initiated, as represented by the TOE’s PFED identity model. The ST author should describe the form of that identity in TOE-specific terms.	 <h:p/>
 	 				This refinement extends 'user' to include the peer EU + CU, because most PFED events (session setup, rekey, recovery, dead peer) are caused by the peer device rather than by a human user.
@@ -2973,13 +2986,11 @@
 		<!-- FCS_CKM.1/AKG -->
         <f-component cc-id="fcs_ckm.1" id="fcom_asym_key_gen" iteration="AKG" name="Cryptographic
         	Key Generation - Asymmetric Key" status="sel-based">
-        	<depends on-sel="sel-ipsec-peer"/>	
-        	<depends on-sel="mut-auth-tls"/>
+        	<depends on-sel="sel-ipsec-peer"/>
         	<depends on-sel="tls-prot-https"/>
         	<depends on-incl="sfr-fcs-ckm-ext-7"/>
         	<depends on-incl="sfr-fcs-cop-1-keyencap"/>
         	<depends on-incl="fcs_sign_gen"/>
-        	<depends on="ipsec"/>
         	<depends><optional/></depends>
         	<f-element id="fel-asym-key-gen-impl">
 				<title>            
@@ -3575,7 +3586,7 @@
         </f-component>
 		
 		<f-component name="Cryptographic Key Generation - Asymmetric Key" cc-id="fcs_ckm.1" iteration="PFEDAKG" status="feat-based">
-			<depends on="pfed"/>
+			<depends on="ftp-pro-1e1"/>
 			<f-element >
 				<title>
 					The TSF shall generate <h:b>asymmetric</h:b> cryptographic keys in accordance with a specified cryptographic key generation algorithm: 
@@ -3686,7 +3697,7 @@
 							<col>Direct Generation from a Random Bit Generator as specified in FCS_RBG.1</col>
 							<col><selectables>
 								<selectable id="sel-exp-skg-256">256</selectable>
-								<selectable id="sel-exp-skg-256">384</selectable>
+								<selectable id="sel-exp-skg-384">384</selectable>
 								<selectable id="sel-exp-skg-512">512</selectable></selectables> bits
 							</col>
 							<col>NIST SP 800-133 Revision 2 (Section 6.1) [Direct generation of symmetric keys]</col>
@@ -3789,7 +3800,7 @@
         </f-component>
 		
 		<f-component name="Cryptographic Key Derivation" cc-id="fcs_ckm.5" iteration="PFED" status="feat-based">
-			<depends on="pfed"/>
+			<depends on="ftp-pro-1e1"/>
 			<f-element >
 				<title>
 					The TSF shall derive [<h:i>all session and recovery keys</h:i>] from [<h:i>existing key store material, newly derived shared
@@ -3805,6 +3816,7 @@
 						selected algorithm</h:i>].
 				</title>
 				<note role="application">
+					This SFR must be included if FTP_PRO.1.1 is claimed.<h:p/>
 					The intent of this requirement is to ensure that the TOE derives PFED keying material only from the claimed sources of keying material and entropy, and only
 					by means of the claimed key derivation method. If the TOE derives different PFED keys in different phases, such as session setup, rekey, or recovery, the 
 					TSS should describe the derivation inputs and outputs for each phase separately.<h:p/>
@@ -3812,8 +3824,7 @@
 					The security strengths of the pseudorandom functions for the key derivation methods must be sufficient for the security strength of the keys derived through
 					those methods. Since CNSA permits keys no smaller than 256 bits, no 128- or 192-bit PRFs are permitted.<h:p/>
 					If this SFR is included in the ST, then FCS_CKM.6/PFED and FCS_COP./Hash must also be claimed. If the one-step KDF with HMAC
-					or KDF is selected, FCS_COP.1/KeyedHash must also be claimed.
-					
+					or KDF is selected, FCS_COP.1/KeyedHash must also be claimed.					
 				</note>
 				<aactivity>
 					<TSS>The evaluator shall examine the TSS to determine that it:<h:ul>
@@ -3850,7 +3861,7 @@
 			
 		</f-component>
 		
-		<f-component cc-id="fcs_ckm.6" name="Timing and Event of Cryptographic Key Destruction">	
+		<f-component cc-id="fcs_ckm.6" name="Timing and Event of Cryptographic Key Destruction" id="sfr-fcs-ckm-6">	
 			<f-element id="fel-key-kill-when">
 				<title>The TSF shall destroy [<h:i>all plaintext keying material and critical security
 					parameters (CSPs)</h:i>] when 
@@ -4009,7 +4020,7 @@
 		</f-component>
 		
 		<f-component name="Timing and Event of Cryptographic Key Destruction" cc-id="fcs_ckm.6" iteration="PFED" status="feat-based">
-			<depends on="pfed"/>
+			<depends on="ftp-pro-1e1"/>
 			<f-element >
 				<title>
 					The TSF shall destroy [<h:i><h:ul>
@@ -4019,11 +4030,14 @@
 					</h:ul></h:i>].
 				</title>
 				<note role="application">
+					This SFR must be included if FTP_PRO.1.1 is claimed.<h:p/>
+					
 					The intent of this requirement is to ensure that PFED keying material is destroyed promptly when it is no longer needed for its intended security function, so that superseded or transitional keys cannot continue to be used or recovered after the TOE has moved to the next protected state. For PFED, this includes destruction of the temporary provisioning PSK, destruction of superseded session keys after successful rekey, and destruction of obsolete recovery keys after replacement. Destruction mechanisms typically include zeroization and prevention of key recovery.<h:p/>
 					For the first bullet, the ST author should describe the TOE behavior that causes the PSK used for tunnel-0 to be destroyed immediately after teardown of tunnel-0. This should be written consistently with the PFED Configuration section, which states that tunnel-0 is terminated and the PSK is cryptographically destroyed following successful completion of the ML-KEM-1024 transaction and transition to tunnel-1. <h:p/>
 					For the second bullet, “<h:i>any replaced session key immediately after a successful rekey</h:i>” means that once the TOE has successfully established and activated the replacement session key, the previously active session key is destroyed without unnecessary delay. The TSS should make clear what the TOE considers a successful rekey, when the new session key becomes active, and at what point the replaced key is destroyed. <h:p/>
 					For the third bullet, “<h:i>any obsolete recovery key immediately after replacement</h:i>” means that once the TOE has established the replacement recovery key material, the prior recovery key that is no longer needed for recovery operations is destroyed without unnecessary delay.<h:p/>
 					The session key in the active keystore is not destroyed when the EU returns to session setup after a dead peer or when a session ends because of a recovery failure or power loss. It is retained, protected as specified in FPT_KST_EXT.1, so that the next session setup can begin under it. It is destroyed only once a successful rekey has replaced it, as required by the second bullet.
+					
 				</note>
 				<aactivity>
 					<TSS>
@@ -4719,7 +4733,6 @@
 		<f-component id="sfr-fcs-cop-1-keyedhash" cc-id="fcs_cop.1" iteration="KeyedHash" name="Cryptographic Operation - Keyed Hash" status="sel-based">
 			<depends on-sel="hash"/>	
 			<depends on-sel="sel-ipsec-peer"/>
-			<depends on-sel="mut-auth-tls"/>
 			<depends on-sel="sel-one-step"/>
 			<depends on-sel="sel-kdf"/>
 			<depends><optional/></depends>    		<!-- May be also included optionally -->
@@ -4951,8 +4964,6 @@
 		
 		<!-- FCS_COP.1/KeyWrap Cryptographic Operation - Key Wrapping -->
 		<f-component id="sfr-fcs-cop-1-kw" cc-id="fcs_cop.1" iteration="KeyWrap" name="Cryptographic Operation - Key Wrapping" status="sel-based">
-			<depends on="ipsec"/>
-			<depends on-sel="sel-ckm-2-wrap"/>
 			<depends on-sel="key-wrap"/>
 			<depends on-sel="key-wrapping"/>
 			<depends on-sel="key-wrap-in"></depends>
@@ -5136,8 +5147,7 @@
 	    <!-- FCS_COP.1/SigGen (formerly FCS_COP.1/3) -->
         <f-component cc-id="fcs_cop.1" id="fcs_sign_gen" iteration="SigGen" name="Cryptographic Operation - Signing Generation" status="sel-based">
         	<depends on-sel="pfed-peer"/>
-        	<depends on-sel="sel-ipsec-peer"/>	
-        	<depends on-sel="mut-auth-tls"/>
+        	<depends on-sel="sel-ipsec-peer"/>
         	<depends><optional/></depends>
         	<f-element id="fel-sign-gen">
 				<title> The TSF shall perform [<h:i>digital signature generation</h:i>] in accordance with a specified 
@@ -5645,8 +5655,7 @@
 			<depends on-sel="sel-tud1-auth-update"/>  <!-- FPT_TUD_EXT.1 (covers TUD2, which requires SigVer) -->
 			<depends on-sel="sel-tud1-unauth-update"/> <!-- FPT_TUD_EXT.1 -->		
 			<depends on-sel="pfed-peer"/>
-			<depends on-sel="sel-ipsec-peer"/>	
-			<depends on-sel="mut-auth-tls"/>
+			<depends on-sel="sel-ipsec-peer"/>
 			<depends><optional/></depends>    		<!-- May be also included optionally -->
 			<f-element id="fcs-cop-1e1-sigver">
 				<title> 
@@ -6834,7 +6843,7 @@
 		</f-component>
 		
 			<f-component name="PFED Session Rekey and Key Recovery" cc-id="fcs_rec_ext.1" iteration="PFED" status="feat-based">
-			<depends on="pfed"/>			
+				<depends on="ftp-pro-1e1"/>			
 			<f-element>
 				<title>
 					The TSF shall support session key recovery such that: <h:ul>
@@ -6848,6 +6857,7 @@
 				</h:ul></title>			
 				
 				<note role="application">
+					This SFR must be included if FTP_PRO.1.1 is claimed.<h:p/>
 					The intent of this requirement is to ensure that the TOE supports a controlled session key recovery process for PFED when session state diverges, while preventing use of potentially inconsistent or stale keying material during that recovery.<h:p/>
 					The TSS should describe the PFED recovery process in TOE-specific terms and should align that description with the PFED Configuration section, which says that during key recovery EUD traffic is suppressed, recovery keys are periodically refreshed using the KDF specified in FCS_CKM.5/PFED, recovery keys are not static values, and after successful resynchronization the TOE performs a new session setup transaction and replaces the prior recovery key before resuming EUD traffic.<h:p/>
 					“Recovery keys are refreshed at the same rate as session keys” means the TOE does not allow recovery keys to age more slowly than the active session keys they support. “There must be at least two recovery keys” means the TOE maintains a sufficient recovery-key state to support the claimed recovery design without relying on a single static fallback value. “Only one recovery key can be derived at a time” means the TOE serializes recovery-key derivation so that concurrent derivation does not produce an ambiguous or conflicting recovery state.<h:p/>
@@ -6900,7 +6910,7 @@
 			</ext-comp-def>
 			
 			<f-component name="Secure Bring-Up" cc-id="fdp_bringup_ext.1" status="feat-based">
-				<depends on="pfed"/>
+				<depends on="ftp-pro-1e1"/>
 				
 				<consistency-rationale/>
 				<comp-lev> requires the TSF to prevent traffic flow until authentication and credentials are met.</comp-lev>
@@ -7709,7 +7719,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 			</f-component>
 			
 			<f-component name="PSK Bootstrap Authentication" cc-id="fia_psk_ext.1" iteration="PFED" status="feat-based">
-				<depends on="pfed"/>
+				<depends on="ftp-pro-1e1"/>
 				<f-element id="fia-psk-pfed-ext-1e1">
 					<title>
 						The TSF shall be able to use pre-shared keys of at least 256 bits for [<h:i>tunnel-0 bootstrap only</h:i>] that meet the following: [<h:i>used only to key tunnel-0, never used for session or operational traffic, and destroyed upon tunnel-0 teardown in accordance with FCS_CKM.6/PFED</h:i>].				
@@ -7722,6 +7732,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 						</selectables>.
 						</title>
 					<note role="application">
+						This SFR must be included if FTP_PRO.1.1 is claimed.<h:p/>
 						The intent of this requirement is to ensure that any pre-shared key used by the TOE in the PFED design is constrained to the temporary bootstrap phase only and is not used as a general-purpose or long-lived session authentication mechanism.<h:p/>
 						For this requirement, the TOE shall support a PSK exclusively for tunnel-0 bootstrap. This is consistent with the PFED Configuration section, which states that initial bonding is performed during provisioning using a temporary secure tunnel, tunnel-0, established using a PSK, and with the PFED Configuration section, which states that after successful ML-KEM-1024 completion, tunnel-0 is terminated and the PSK is cryptographically destroyed. <h:p/>
 						This PSK can be referred to as PSK0. It is required simply to allow communication to exist between the EUs. As described elsewhere in the document, once the EU pair completes provisioning it is destroyed. It is only needed to complete the authenticated key exchange that occurs inside tunnel-0. <h:p/>
@@ -7776,7 +7787,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 			<fam-behavior>This family defines requirements for managing the number of authentication attempts.</fam-behavior>
 		</ext-comp-def>
 			
-		<f-component name="Authentication Throttling" cc-id="fia_trt_ext.1">
+		<f-component name="Authentication Throttling" cc-id="fia_trt_ext.1" id="sfr-fia-trt-ext-1">
 			<consistency-rationale/>
 			<comp-lev>requires the TSF to limit user authentication attempts.</comp-lev>
 			<management>The following actions could be considered for the management functions in FMT:
@@ -7816,7 +7827,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 			
 			
 			
-			<f-component name="Multiple Authentication Mechanisms" cc-id="fia_uau.5">
+			<f-component name="Multiple Authentication Mechanisms" cc-id="fia_uau.5" id="sfr-fia-uau-5">
 				<f-element id="fia-uau-5e1">
 					<title>The TSF shall provide [<h:i>password and <selectables>
 						<selectable>certificate-based authentication</selectable>
@@ -8331,7 +8342,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 
 						<!-- 5 -->
 						<management-function id="mf-support-channel">	
-							<depends on-sfr="sfr-ftp-trp-1"/>
+							<depends on-sfr="ftp-trp-1"/>
 							<text>Ability to initiate a trusted channel or accept an incoming channel 
 								for remote administration.
 							</text>
@@ -8415,7 +8426,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 
 						<!-- 11 -->
 						<management-function id="mf-config-revocation-checking">	
-							<depends on-sfr="sfr-fia-x509-ext-1"/>
+							<depends on-sfr="usage-x509-revocation-methods"/>
 							<text>
 								Ability to configure certificate revocation checking methods.
 							</text>
@@ -8430,7 +8441,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 
 						<!-- 12 -->
 						<management-function id="mf-config-revocation-actions">	
-							<depends on-sel="sel-x509-adminset"/>
+							<depends on="usage-cert-revoc"/>
 							<text>
 								Configure TSF behavior when revocation status cannot be determined.
 							</text>
@@ -8444,7 +8455,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 
 						<!-- 13 -->
 						<management-function id="mf-config-ipsec-refid">	
-							<depends on-sel="sfr-fcs-ipsec-ext-1"/>
+							<depends on-sel="ipsec-vpn-client"/>
 							<text>
 								Manage the IPsec reference identifier.
 							</text>
@@ -8458,7 +8469,6 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 						<!-- 14 -->
 						<management-function id="mf-config-boot-integrity-failure-actions">
 							<depends on-sel="sel-rot2-admin-config"/>
-							<depends on-sel="sel-rot3-admin-config"/>
 							<text>
 								Configure default action on boot integrity failure.
 							</text>
@@ -8567,7 +8577,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 						</management-function>
 						
 						<!-- 21 -->
-						<management-function id="mf-manage-clock">
+						<management-function id="mf-zeroize-all">
 							<depends on-sfr="sfr-fcs-ckm-6"/>
 							<text>
 								Ability to zeroize all secret keys, credentials, certificates, and provisioning artifacts.
@@ -8580,7 +8590,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 						</management-function>
 						
 						<!-- 22 -->
-						<management-function id="mf-manage-clock">
+						<management-function id="mf-access-banner">
 							<depends on-sfr="sfr-fta-tab-1"/>
 							<text>
 								Ability to configure the access banner.
@@ -8630,7 +8640,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
         </f-component>
       	
       	<f-component name="Specification of Management Functions" cc-id="fmt_smf.1" iteration="PFED" status="feat-based">
-      		<depends on="pfed"/>
+      		<depends on="ftp-pro-1e1"/>
       		<f-element id="fmt-smf-1e1">
       			<title>
       				The TSF shall be capable of performing the following management functions: [<h:i><h:ul>
@@ -8641,6 +8651,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
       				</h:ul></h:i>].				
       			</title>
       			<note role="application">
+      				This SFR must be included if FTP_PRO.1.1 is claimed.<h:p/>
       				The intent of this requirement is to ensure that the TOE provides the management capabilities necessary to control the PFED operational lifecycle.<h:p/>
       				These functions are the minimum. Rekey configuration can be a pre-configured periodicity, or a user entered periodicity at time of provisioning. Log management for EU consists of simply logging to a system log. Retrieving logs from the EU is not intended to occur with an active EU. The EU log serves mainly as a forensic audit tool. Logs from the CU can be extracted while the PFED is active.<h:p/>
       				A management utility used only for preparative setup or provisioning may be outside the TOE. The TOE interface it uses is a TSFI and is evaluated, including acceptance, authorization, and failure behavior. The utility itself is not evaluated unless the ST claims it as part of the TSF.
@@ -9422,7 +9433,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     	</ext-comp-def>
     	
     	<f-component name="Dead Peer Detection" cc-id="fpt_dpd_ext.1" status="feat-based">
-    		<depends on="pfed"/>
+    		<depends on="ftp-pro-1e1"/>
     		
     		<comp-lev> requires the TSF to detect peer failure under specified conditions. </comp-lev>
     		<management>Configuration of the idle interval, keep-alive interval, and response timeout, if configurable.</management>
@@ -10270,7 +10281,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     		<audit-event/>
     	</f-component>
 			
-			<f-component name="Manual Recovery" cc-id="fpt_rcv.1" status="sel-based">
+			<f-component name="Manual Recovery" cc-id="fpt_rcv.1" id="sfr-fpt-rcv-1" status="sel-based">
 				<depends on-sel="sel-fpt-rcv-1-manual"/>
 				<f-element id="fpt-rcv-1e1">
 					<title>
@@ -10444,7 +10455,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 			</ext-comp-def>
     	
     	<f-component name="Recovery Behavior" cc-id="fpt_rcv_ext.1" iteration="PFED" status="feat-based">
-    		<depends on="pfed"/>
+    		<depends on="ftp-pro-1e1"/>
     		
     		<f-element id="fpt-rcv-ext-1e1">
     			<title>
@@ -10460,6 +10471,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     				During recovery, the TOE shall suppress all EUD traffic.
     			</title>
     			<note role="application">
+    				This SFR must be included if FTP_PRO.1.1 is claimed.<h:p/>
     				The intent of this requirement is to ensure that, when specific PFED failures occur, the TOE transitions into a secure recovery state rather than continuing protected operation with a stale, divergent, incomplete, or uncertain session state. During recovery, the TOE shall suppress all EUD traffic.<h:p/>
     				For this requirement, “secure recovery state” should be described in TOE-specific terms. At a minimum, the TSS should make clear that in the secure recovery state the TOE no longer treats the affected PFED session as valid for ordinary protected traffic use, and instead limits behavior to recovery, reconnection, re-establishment, or other TOE-defined secure restoration actions. <h:p/>
     				A dead peer is not a recovery condition. It is handled by FPT_DPD_EXT.1.3.<h:p/>
@@ -10961,7 +10973,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     	</f-component>
     	
     	<f-component name="Transaction Control" cc-id="fpt_tran_ext.1" iteration="PFED" status="feat-based">
-    		<depends on="pfed"/>    		    		
+    		<depends on="ftp-pro-1e1"/>    		    		
     		<f-element id="fdp-tran-ext-1e1">
     			<title>
     				The TSF shall treat the following PFED operations as PFED transactions: <selectables>
@@ -11013,6 +11025,9 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     				The TSF shall permit a subsequent PFED transaction only after cryptographic state, protocol state, and transaction state from the completed, 
     				aborted, failed, or reaped transaction have been cleaned up in accordance with the applicable PFED SFRs.
     			</title> 
+    			<note role="application">
+    				This SFR must be included if FTP_PRO.1.1 is claimed.<h:p/>
+    			</note>
     			<aactivity>
     				<TSS>
     					The evaluator shall verify that the TSS defines the start event, terminal events, active-state indicator, maximum simultaneous transaction limit, reaper
@@ -11118,7 +11133,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     	</f-component>
     	
     	<f-component name="TSF Self-Test" cc-id="fpt_tst.1" iteration="PFED" status="feat-based">
-    		<depends on="pfed"/>
+    		<depends on="ftp-pro-1e1"/>
     		<f-element id="fpt-tst-1e1">
     			<title>
     				The TSF shall <h:b>perform pre-operational self-tests and cryptographic algorithm self-tests of cryptographic functions, and
@@ -11138,6 +11153,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     			</selectables></title>
     		
     		<note role="application">
+    			This SFR must be included if FTP_PRO.1.1 is claimed.<h:p/>
     				The intent of this requirement is to ensure that, before the TOE enters operational PFED use, it verifies the availability and correct initialization of the security-relevant cryptographic functions on which PFED depends and verifies the hardware root of trust that anchors those functions.
     			</note>
     			<aactivity>
@@ -11959,7 +11975,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 	    		<audit-event/>
 	    	</f-component>
 	    	
-	    	<f-component id="fc-banner" cc-id="fta_tab.1" name="Default TOE Access Banners">
+	    	<f-component id="sfr-fta-tab-1" cc-id="fta_tab.1" name="Default TOE Access Banners">
 	    		<f-element id="fel-banner">
 	    			<title>Before establishing a user session, the [<h:i>TSF</h:i>] shall display a
 	    				[<h:i>security administrator-specified advisory notice and consent warning regarding use of the TOE</h:i>] message.</title>
@@ -11967,7 +11983,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 	    				text or an image containing the text of the desired message. The TSF must minimally
 	    				display this information at startup but may also display the information at every
 	    				unlock. The banner is configured according to FMT_SMF.1 function 22.<xref
-	    					to="mf-unlockBanner"/>.<h:p/>
+	    					to="mf-access-banner"/>.<h:p/>
 	    				This requirement is intended to apply to interactive sessions between a human
 	    				administrator and a TOE. IT entities establishing connections or programmatic
 	    				connections (e.g., remote procedure calls over a network) are not required to be
@@ -12016,7 +12032,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
       				<selectable id="mutually-auth-tls">mutually authenticated TLS in accordance with the Functional Package for Transport Layer Security (TLS),
       					version 	2.1</selectable>
       				<selectable>PFED in accordance with FTP_PRO.1, FTP_PRO.2, and FTP_PRO.3.</selectable>
-      				<selectable>IPsec in accordance with PP-Module for VPN Client</selectable>
+      				<selectable id="ipsec-vpn-client">IPsec in accordance with PP-Module for VPN Client</selectable>
       				<selectable>WLAN as implemented by 802.11, 802.1X, and EAP-TLS in accordance with the [PP-Module for Wireless LAN Clients, version
       					2.0]</selectable>
       				<selectable><assignable>other protocol</assignable></selectable>
@@ -12545,7 +12561,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 				</audit-event>
 			</f-component>
 			
-    	<f-component name="Trusted Path" cc-id="ftp_trp.1" status="sel-based">
+    	<f-component name="Trusted Path" cc-id="ftp_trp.1" id="ftp-trp-1" status="sel-based">
     		<depends on-sel="sel-smf-remote-admin"/>    		
     		<f-element id="ftp-trp-1e1">
     			<title>
