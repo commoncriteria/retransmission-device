@@ -2440,6 +2440,8 @@ The following sections list Common Criteria and technology terms used in this do
   </td></tr><tr data-sortkey="FTA_SSL_EXT.1"><td rowspan="2"><a href="#FTA_SSL_EXT.1">FTA_SSL_EXT.1</a></td><td style="display:none"></td></tr><tr style="display:none;" data-sortkey="FTA_SSL_EXT.1#"><td></td></tr><tr data-sortkey="FTA_SSL_EXT.1.1"><td>No events specified</td><td>N/A</td></tr><tr data-sortkey="FTA_TAB.1"><td rowspan="2"><a href="#FTA_TAB.1">FTA_TAB.1</a></td><td style="display:none"></td></tr><tr style="display:none;" data-sortkey="FTA_TAB.1#"><td></td></tr><tr data-sortkey="FTA_TAB.1.1"><td>No events specified</td><td>N/A</td></tr></table>
 		
 		
+		
+		
 	
 		<h3 id="fau" class="indexable" data-level="3">5.1.2 Class FAU: Security Audit</h3>
 	 	<div class="comp" id="FAU_GEN.1"><h4>FAU_GEN.1 Audit Data Generation</h4>
@@ -2602,7 +2604,7 @@ The following sections list Common Criteria and technology terms used in this do
 	 			
 	 	<div class="comp" id="FAU_GEN.2/PFED"><h4>FAU_GEN.2/PFED User Identity Association</h4><div class="statustag"><i><b>This is an implementation-based component.
                 Its inclusion in depends on whether the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> implements one or more of the following features:
-                <ul><li><a href="#pfed"></a></li></ul>
+                <ul><li><a href="#ftp-pro-1e1"></a></li></ul>
                 as described in Appendix A.3: Implementation-based Requirements.
                </b></i></div>
 	 		
@@ -2611,6 +2613,7 @@ The following sections list Common Criteria and technology terms used in this do
 	 			<div class="appnote"><span class="note-header">Application
       Note:
     </span><span class="note">
+	 				This <abbr class="dyn-abbr"><a href="#abbr_SFR">SFR</a></abbr> must be included if <a href="#FTP_PRO.1.1">FTP_PRO.1.1</a> is claimed.<p></p>
 	 				The intent of this requirement is to ensure that <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> audit records can be tied to the <abbr class="dyn-abbr"><a href="#abbr_EU">EU</a></abbr>+<abbr class="dyn-abbr"><a href="#abbr_CU">CU</a></abbr> identity that initiated the audited action or session, so that the audit trail reflects which <abbr class="dyn-abbr"><a href="#abbr_EU">EU</a></abbr> was responsible for the event.<p></p>
 	 				For this requirement, “initiating <abbr class="dyn-abbr"><a href="#abbr_EU">EU</a></abbr>+<abbr class="dyn-abbr"><a href="#abbr_CU">CU</a></abbr> identity” is the identity of the peer or local <abbr class="dyn-abbr"><a href="#abbr_EU">EU</a></abbr>+<abbr class="dyn-abbr"><a href="#abbr_CU">CU</a></abbr> instance on whose behalf the auditable <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> event was initiated, as represented by the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr>’s <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> identity model. The <abbr class="dyn-abbr"><a href="#abbr_ST">ST</a></abbr> author should describe the form of that identity in <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr>-specific terms.	 <p></p>
 	 				This refinement extends 'user' to include the peer <abbr class="dyn-abbr"><a href="#abbr_EU">EU</a></abbr> + <abbr class="dyn-abbr"><a href="#abbr_CU">CU</a></abbr>, because most <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> events (session setup, rekey, recovery, dead peer) are caused by the peer device rather than by a human user.
@@ -2924,8 +2927,6 @@ The following sections list Common Criteria and technology terms used in this do
         <div class="comp" id="FCS_CKM.1/AKG"><h4>FCS_CKM.1/AKG Cryptographic          Key Generation - Asymmetric Key</h4><div class="statustag"><b><i>This is a selection-based component. Its inclusion depends upon selection from
 	  <a href="#FTP_ITC.1.1">FTP_ITC.1.1</a>, <a href="#FTP_TRP.1.1">FTP_TRP.1.1</a>.
       <p>This component may also be included in the <abbr class="dyn-abbr"><a href="#abbr_ST">ST</a></abbr> as if optional.</p></i></b></div>
-        		
-        	
         	
         	
         	
@@ -3440,7 +3441,7 @@ The following sections list Common Criteria and technology terms used in this do
 		
 		<div class="comp" id="FCS_CKM.1/PFEDAKG"><h4>FCS_CKM.1/PFEDAKG Cryptographic Key Generation - Asymmetric Key</h4><div class="statustag"><i><b>This is an implementation-based component.
                 Its inclusion in depends on whether the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> implements one or more of the following features:
-                <ul><li><a href="#pfed"></a></li></ul>
+                <ul><li><a href="#ftp-pro-1e1"></a></li></ul>
                 as described in Appendix A.3: Implementation-based Requirements.
                </b></i></div>
 			
@@ -3558,7 +3559,7 @@ The following sections list Common Criteria and technology terms used in this do
 
 						
 						
-						<tr><td>RSK</td><td>Direct Generation from a Random Bit Generator as specified in <a href="#FCS_RBG.1">FCS_RBG.1</a></td><td>[<b>selection</b>: <span class="selectable-content" id="sel-exp-skg-256">256</span>, <span class="selectable-content" id="sel-exp-skg-256">384</span>, <span class="selectable-content" id="sel-exp-skg-512">512</span>] bits
+						<tr><td>RSK</td><td>Direct Generation from a Random Bit Generator as specified in <a href="#FCS_RBG.1">FCS_RBG.1</a></td><td>[<b>selection</b>: <span class="selectable-content" id="sel-exp-skg-256">256</span>, <span class="selectable-content" id="sel-exp-skg-384">384</span>, <span class="selectable-content" id="sel-exp-skg-512">512</span>] bits
 							</td><td><abbr class="dyn-abbr"><a href="#abbr_NIST">NIST</a></abbr> <abbr class="dyn-abbr"><a href="#abbr_SP">SP</a></abbr> 800-133 Revision 2 (Section 6.1) [Direct generation of symmetric keys]</td></tr>
 
 					</table></div></div>
@@ -3651,7 +3652,7 @@ The following sections list Common Criteria and technology terms used in this do
 		
 		<div class="comp" id="FCS_CKM.5/PFED"><h4>FCS_CKM.5/PFED Cryptographic Key Derivation</h4><div class="statustag"><i><b>This is an implementation-based component.
                 Its inclusion in depends on whether the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> implements one or more of the following features:
-                <ul><li><a href="#pfed"></a></li></ul>
+                <ul><li><a href="#ftp-pro-1e1"></a></li></ul>
                 as described in Appendix A.3: Implementation-based Requirements.
                </b></i></div>
 			
@@ -3666,6 +3667,7 @@ The following sections list Common Criteria and technology terms used in this do
 				<div class="appnote"><span class="note-header">Application
       Note:
     </span><span class="note">
+					This <abbr class="dyn-abbr"><a href="#abbr_SFR">SFR</a></abbr> must be included if <a href="#FTP_PRO.1.1">FTP_PRO.1.1</a> is claimed.<p></p>
 					The intent of this requirement is to ensure that the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> derives <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> keying material only from the claimed sources of keying material and entropy, and only
 					by means of the claimed key derivation method. If the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> derives different <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> keys in different phases, such as session setup, rekey, or recovery, the 
 					<abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> should describe the derivation inputs and outputs for each phase separately.<p></p>
@@ -3673,8 +3675,7 @@ The following sections list Common Criteria and technology terms used in this do
 					The security strengths of the pseudorandom functions for the key derivation methods must be sufficient for the security strength of the keys derived through
 					those methods. Since CNSA permits keys no smaller than 256 bits, no 128- or 192-bit PRFs are permitted.<p></p>
 					If this <abbr class="dyn-abbr"><a href="#abbr_SFR">SFR</a></abbr> is included in the <abbr class="dyn-abbr"><a href="#abbr_ST">ST</a></abbr>, then <a href="#FCS_CKM.6/PFED">FCS_CKM.6/PFED</a> and FCS_COP./Hash must also be claimed. If the one-step KDF with <abbr class="dyn-abbr"><a href="#abbr_HMAC">HMAC</a></abbr>
-					or KDF is selected, <a href="#FCS_COP.1/KeyedHash">FCS_COP.1/KeyedHash</a> must also be claimed.
-					
+					or KDF is selected, <a href="#FCS_COP.1/KeyedHash">FCS_COP.1/KeyedHash</a> must also be claimed.					
 				</span></div></div></div>
 			
 			
@@ -3849,7 +3850,7 @@ The following sections list Common Criteria and technology terms used in this do
 		
 		<div class="comp" id="FCS_CKM.6/PFED"><h4>FCS_CKM.6/PFED Timing and Event of Cryptographic Key Destruction</h4><div class="statustag"><i><b>This is an implementation-based component.
                 Its inclusion in depends on whether the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> implements one or more of the following features:
-                <ul><li><a href="#pfed"></a></li></ul>
+                <ul><li><a href="#ftp-pro-1e1"></a></li></ul>
                 as described in Appendix A.3: Implementation-based Requirements.
                </b></i></div>
 			
@@ -3862,11 +3863,14 @@ The following sections list Common Criteria and technology terms used in this do
 				<div class="appnote"><span class="note-header">Application
       Note:
     </span><span class="note">
+					This <abbr class="dyn-abbr"><a href="#abbr_SFR">SFR</a></abbr> must be included if <a href="#FTP_PRO.1.1">FTP_PRO.1.1</a> is claimed.<p></p>
+					
 					The intent of this requirement is to ensure that <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> keying material is destroyed promptly when it is no longer needed for its intended security function, so that superseded or transitional keys cannot continue to be used or recovered after the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> has moved to the next protected state. For <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr>, this includes destruction of the temporary provisioning PSK, destruction of superseded session keys after successful rekey, and destruction of obsolete recovery keys after replacement. Destruction mechanisms typically include zeroization and prevention of key recovery.<p></p>
 					For the first bullet, the <abbr class="dyn-abbr"><a href="#abbr_ST">ST</a></abbr> author should describe the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> behavior that causes the PSK used for tunnel-0 to be destroyed immediately after teardown of tunnel-0. This should be written consistently with the <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> Configuration section, which states that tunnel-0 is terminated and the PSK is cryptographically destroyed following successful completion of the ML-KEM-1024 transaction and transition to tunnel-1. <p></p>
 					For the second bullet, “<i>any replaced session key immediately after a successful rekey</i>” means that once the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> has successfully established and activated the replacement session key, the previously active session key is destroyed without unnecessary delay. The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> should make clear what the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> considers a successful rekey, when the new session key becomes active, and at what point the replaced key is destroyed. <p></p>
 					For the third bullet, “<i>any obsolete recovery key immediately after replacement</i>” means that once the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> has established the replacement recovery key material, the prior recovery key that is no longer needed for recovery operations is destroyed without unnecessary delay.<p></p>
 					The session key in the active keystore is not destroyed when the <abbr class="dyn-abbr"><a href="#abbr_EU">EU</a></abbr> returns to session setup after a dead peer or when a session ends because of a recovery failure or power loss. It is retained, protected as specified in <a href="#FPT_KST_EXT.1">FPT_KST_EXT.1</a>, so that the next session setup can begin under it. It is destroyed only once a successful rekey has replaced it, as required by the second bullet.
+					
 				</span></div></div></div>
 			
 			
@@ -4532,7 +4536,6 @@ The following sections list Common Criteria and technology terms used in this do
 			
 			
 			
-			
 			    		
 			<div class="element"><div class="reqid" id="FCS_COP.1.1/KeyedHash"><a href="#FCS_COP.1.1/KeyedHash" class="abbr">FCS_COP.1.1/KeyedHash</a></div><div class="reqdesc">The <abbr class="dyn-abbr"><a href="#abbr_TSF">TSF</a></abbr> shall perform [<i>keyed hash message authentication</i>] in accordance
 					with a specified cryptographic algorithm 
@@ -4778,8 +4781,6 @@ The following sections list Common Criteria and technology terms used in this do
 			
 			
 			
-			
-			
 			<div class="element"><div class="reqid" id="FCS_COP.1.1/KeyWrap"><a href="#FCS_COP.1.1/KeyWrap" class="abbr">FCS_COP.1.1/KeyWrap</a></div><div class="reqdesc">
 					The <abbr class="dyn-abbr"><a href="#abbr_TSF">TSF</a></abbr> shall perform [<i>key wrapping</i>] in accordance with a specified cryptographic algorithm 
 					
@@ -4939,7 +4940,6 @@ The following sections list Common Criteria and technology terms used in this do
 	  <a href="#FTP_ITC.1.1">FTP_ITC.1.1</a>.
       <p>This component may also be included in the <abbr class="dyn-abbr"><a href="#abbr_ST">ST</a></abbr> as if optional.</p></i></b></div>
         	
-        		
         	
         	
         	<div class="element"><div class="reqid" id="FCS_COP.1.1/SigGen"><a href="#FCS_COP.1.1/SigGen" class="abbr">FCS_COP.1.1/SigGen</a></div><div class="reqdesc"> The <abbr class="dyn-abbr"><a href="#abbr_TSF">TSF</a></abbr> shall perform [<i>digital signature generation</i>] in accordance with a specified 
@@ -5385,7 +5385,6 @@ The following sections list Common Criteria and technology terms used in this do
 			  
 			 		
 			
-				
 			
 			    		
 			<div class="element"><div class="reqid" id="FCS_COP.1.1/SigVer"><a href="#FCS_COP.1.1/SigVer" class="abbr">FCS_COP.1.1/SigVer</a></div><div class="reqdesc"> 
@@ -6468,10 +6467,10 @@ The following sections list Common Criteria and technology terms used in this do
 		
 			<div class="comp" id="FCS_REC_EXT.1/PFED"><h4>FCS_REC_EXT.1/PFED PFED Session Rekey and Key Recovery</h4><div class="statustag"><i><b>This is an implementation-based component.
                 Its inclusion in depends on whether the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> implements one or more of the following features:
-                <ul><li><a href="#pfed"></a></li></ul>
+                <ul><li><a href="#ftp-pro-1e1"></a></li></ul>
                 as described in Appendix A.3: Implementation-based Requirements.
                </b></i></div>
-						
+							
 			<div class="element"><div class="reqid" id="FCS_REC_EXT.1.1/PFED"><a href="#FCS_REC_EXT.1.1/PFED" class="abbr">FCS_REC_EXT.1.1/PFED</a></div><div class="reqdesc">
 					The <abbr class="dyn-abbr"><a href="#abbr_TSF">TSF</a></abbr> shall support session key recovery such that: <ul>
 					<li><abbr class="dyn-abbr"><a href="#abbr_EUD">EUD</a></abbr> traffic is suppressed during recovery</li>
@@ -6484,6 +6483,7 @@ The following sections list Common Criteria and technology terms used in this do
 				</ul><div class="appnote"><span class="note-header">Application
       Note:
     </span><span class="note">
+					This <abbr class="dyn-abbr"><a href="#abbr_SFR">SFR</a></abbr> must be included if <a href="#FTP_PRO.1.1">FTP_PRO.1.1</a> is claimed.<p></p>
 					The intent of this requirement is to ensure that the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> supports a controlled session key recovery process for <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> when session state diverges, while preventing use of potentially inconsistent or stale keying material during that recovery.<p></p>
 					The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> should describe the <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> recovery process in <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr>-specific terms and should align that description with the <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> Configuration section, which says that during key recovery <abbr class="dyn-abbr"><a href="#abbr_EUD">EUD</a></abbr> traffic is suppressed, recovery keys are periodically refreshed using the KDF specified in <a href="#FCS_CKM.5/PFED">FCS_CKM.5/PFED</a>, recovery keys are not static values, and after successful resynchronization the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> performs a new session setup transaction and replaces the prior recovery key before resuming <abbr class="dyn-abbr"><a href="#abbr_EUD">EUD</a></abbr> traffic.<p></p>
 					“Recovery keys are refreshed at the same rate as session keys” means the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> does not allow recovery keys to age more slowly than the active session keys they support. “There must be at least two recovery keys” means the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> maintains a sufficient recovery-key state to support the claimed recovery design without relying on a single static fallback value. “Only one recovery key can be derived at a time” means the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> serializes recovery-key derivation so that concurrent derivation does not produce an ambiguous or conflicting recovery state.<p></p>
@@ -6526,7 +6526,7 @@ The following sections list Common Criteria and technology terms used in this do
 			
 			<div class="comp" id="FDP_BRINGUP_EXT.1"><h4>FDP_BRINGUP_EXT.1 Secure Bring-Up</h4><div class="statustag"><i><b>This is an implementation-based component.
                 Its inclusion in depends on whether the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> implements one or more of the following features:
-                <ul><li><a href="#pfed"></a></li></ul>
+                <ul><li><a href="#ftp-pro-1e1"></a></li></ul>
                 as described in Appendix A.3: Implementation-based Requirements.
                </b></i></div>
 				
@@ -7104,7 +7104,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
 			
 			<div class="comp" id="FIA_PSK_EXT.1/PFED"><h4>FIA_PSK_EXT.1/PFED PSK Bootstrap Authentication</h4><div class="statustag"><i><b>This is an implementation-based component.
                 Its inclusion in depends on whether the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> implements one or more of the following features:
-                <ul><li><a href="#pfed"></a></li></ul>
+                <ul><li><a href="#ftp-pro-1e1"></a></li></ul>
                 as described in Appendix A.3: Implementation-based Requirements.
                </b></i></div>
 				
@@ -7115,6 +7115,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
 						<div class="appnote"><span class="note-header">Application
       Note:
     </span><span class="note">
+						This <abbr class="dyn-abbr"><a href="#abbr_SFR">SFR</a></abbr> must be included if <a href="#FTP_PRO.1.1">FTP_PRO.1.1</a> is claimed.<p></p>
 						The intent of this requirement is to ensure that any pre-shared key used by the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> in the <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> design is constrained to the temporary bootstrap phase only and is not used as a general-purpose or long-lived session authentication mechanism.<p></p>
 						For this requirement, the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> shall support a PSK exclusively for tunnel-0 bootstrap. This is consistent with the <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> Configuration section, which states that initial bonding is performed during provisioning using a temporary secure tunnel, tunnel-0, established using a PSK, and with the <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> Configuration section, which states that after successful ML-KEM-1024 completion, tunnel-0 is terminated and the PSK is cryptographically destroyed. <p></p>
 						This PSK can be referred to as PSK0. It is required simply to allow communication to exist between the EUs. As described elsewhere in the document, once the <abbr class="dyn-abbr"><a href="#abbr_EU">EU</a></abbr> pair completes provisioning it is destroyed. It is only needed to complete the authenticated key exchange that occurs inside tunnel-0. <p></p>
@@ -7681,12 +7682,12 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
 							</td><td><div class="tooltipped">O<span class="tooltiptext">Optional/Conditional</span></div></td><td><div class="tooltipped">X<span class="tooltiptext">Not permitted</span></div></td><td style="text-align:left"><p>
 								This function must be claimed if the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> clock can be set by an administrator.
 							</p></td></tr>
-<tr id="mf-manage-clock"><td>21</td><td style="text-align:left">
+<tr id="mf-zeroize-all"><td>21</td><td style="text-align:left">
 								Ability to zeroize all secret keys, credentials, certificates, and provisioning artifacts.
 							</td><td><div class="tooltipped">O<span class="tooltiptext">Optional/Conditional</span></div></td><td><div class="tooltipped">X<span class="tooltiptext">Not permitted</span></div></td><td style="text-align:left"><p>
 								This function must be claimed if <a href="#FCS_CKM.6">FCS_CKM.6</a> is claimed in the <abbr class="dyn-abbr"><a href="#abbr_ST">ST</a></abbr>.
 							</p></td></tr>
-<tr id="mf-manage-clock"><td>22</td><td style="text-align:left">
+<tr id="mf-access-banner"><td>22</td><td style="text-align:left">
 								Ability to configure the access banner.
 							</td><td><div class="tooltipped">M<span class="tooltiptext">Mandatory</span></div></td><td><div class="tooltipped">X<span class="tooltiptext">Not permitted</span></div></td><td style="text-align:left"><p>
 								Mandatory because <a href="#FTA_TAB.1">FTA_TAB.1</a> is mandatory.
@@ -7724,7 +7725,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
       	
       	<div class="comp" id="FMT_SMF.1/PFED"><h4>FMT_SMF.1/PFED Specification of Management Functions</h4><div class="statustag"><i><b>This is an implementation-based component.
                 Its inclusion in depends on whether the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> implements one or more of the following features:
-                <ul><li><a href="#pfed"></a></li></ul>
+                <ul><li><a href="#ftp-pro-1e1"></a></li></ul>
                 as described in Appendix A.3: Implementation-based Requirements.
                </b></i></div>
       		
@@ -7738,6 +7739,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
       			<div class="appnote"><span class="note-header">Application
       Note:
     </span><span class="note">
+      				This <abbr class="dyn-abbr"><a href="#abbr_SFR">SFR</a></abbr> must be included if <a href="#FTP_PRO.1.1">FTP_PRO.1.1</a> is claimed.<p></p>
       				The intent of this requirement is to ensure that the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> provides the management capabilities necessary to control the <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> operational lifecycle.<p></p>
       				These functions are the minimum. Rekey configuration can be a pre-configured periodicity, or a user entered periodicity at time of provisioning. Log management for <abbr class="dyn-abbr"><a href="#abbr_EU">EU</a></abbr> consists of simply logging to a system log. Retrieving logs from the <abbr class="dyn-abbr"><a href="#abbr_EU">EU</a></abbr> is not intended to occur with an active <abbr class="dyn-abbr"><a href="#abbr_EU">EU</a></abbr>. The <abbr class="dyn-abbr"><a href="#abbr_EU">EU</a></abbr> log serves mainly as a forensic audit tool. Logs from the <abbr class="dyn-abbr"><a href="#abbr_CU">CU</a></abbr> can be extracted while the <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> is active.<p></p>
       				A management utility used only for preparative setup or provisioning may be outside the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr>. The <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> interface it uses is a <abbr class="dyn-abbr"><a href="#abbr_TSFI">TSFI</a></abbr> and is evaluated, including acceptance, authorization, and failure behavior. The utility itself is not evaluated unless the <abbr class="dyn-abbr"><a href="#abbr_ST">ST</a></abbr> claims it as part of the <abbr class="dyn-abbr"><a href="#abbr_TSF">TSF</a></abbr>.
@@ -8457,7 +8459,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
     	
     	<div class="comp" id="FPT_DPD_EXT.1"><h4>FPT_DPD_EXT.1 Dead Peer Detection</h4><div class="statustag"><i><b>This is an implementation-based component.
                 Its inclusion in depends on whether the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> implements one or more of the following features:
-                <ul><li><a href="#pfed"></a></li></ul>
+                <ul><li><a href="#ftp-pro-1e1"></a></li></ul>
                 as described in Appendix A.3: Implementation-based Requirements.
                </b></i></div>
     		
@@ -9249,7 +9251,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
     	
     	<div class="comp" id="FPT_RCV_EXT.1/PFED"><h4>FPT_RCV_EXT.1/PFED Recovery Behavior</h4><div class="statustag"><i><b>This is an implementation-based component.
                 Its inclusion in depends on whether the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> implements one or more of the following features:
-                <ul><li><a href="#pfed"></a></li></ul>
+                <ul><li><a href="#ftp-pro-1e1"></a></li></ul>
                 as described in Appendix A.3: Implementation-based Requirements.
                </b></i></div>
     		
@@ -9263,6 +9265,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
     			<div class="appnote"><span class="note-header">Application
       Note:
     </span><span class="note">
+    				This <abbr class="dyn-abbr"><a href="#abbr_SFR">SFR</a></abbr> must be included if <a href="#FTP_PRO.1.1">FTP_PRO.1.1</a> is claimed.<p></p>
     				The intent of this requirement is to ensure that, when specific <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> failures occur, the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> transitions into a secure recovery state rather than continuing protected operation with a stale, divergent, incomplete, or uncertain session state. During recovery, the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> shall suppress all <abbr class="dyn-abbr"><a href="#abbr_EUD">EUD</a></abbr> traffic.<p></p>
     				For this requirement, “secure recovery state” should be described in <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr>-specific terms. At a minimum, the <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> should make clear that in the secure recovery state the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> no longer treats the affected <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> session as valid for ordinary protected traffic use, and instead limits behavior to recovery, reconnection, re-establishment, or other <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr>-defined secure restoration actions. <p></p>
     				A dead peer is not a recovery condition. It is handled by <a href="#FPT_DPD_EXT.1.3">FPT_DPD_EXT.1.3</a>.<p></p>
@@ -9556,7 +9559,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
     				Reliable time stamps are expected to be used with other <abbr class="dyn-abbr"><a href="#abbr_TSF">TSF</a></abbr>, e.g., for the generation of audit data that enables the security administrator to investigate incidents by checking the order of events and determining the actual local time when events occurred. The required level of accuracy is determined by the administrator.  The <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> depends on time and date information that may be provided by a local real-time clock managed by the security administrator
     				
     				The term “reliable time stamps” refers to the strict use of the provided time and date information and to the logging of all discontinuous changes to the time settings, including information about the old and new time values. With this information, the real time for all audit data can be determined. All discontinuous time changes, whether initiated by an administrator or an automated process, are expected to be audited. No audit is needed when time is changed through kernel or system facilities—such as daytime—that do not introduce discontinuities.<p></p>
-    				This <abbr class="dyn-abbr"><a href="#abbr_SFR">SFR</a></abbr> must be claimed if <a href="#mf-manage-clock">20</a><a href="#mf-manage-clock">21</a><a href="#mf-manage-clock">22</a> is selected in <a href="#FMT_SMF.1">FMT_SMF.1</a>.
+    				This <abbr class="dyn-abbr"><a href="#abbr_SFR">SFR</a></abbr> must be claimed if <a href="#mf-manage-clock">20</a> is selected in <a href="#FMT_SMF.1">FMT_SMF.1</a>.
     			</span></div></div></div>
     		
     	<div class="activity_pane hide"><div class="activity_pane_header"><a onclick="toggle(this);return false;" href="#"><span class="activity_pane_label"> Evaluation Activities </span><span class="toggler"></span></a></div><div class="activity_pane_body"><div class="component-activity-header"><a href="#FPT_STM.1">FPT_STM.1</a></div>
@@ -9604,7 +9607,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
     	
     	<div class="comp" id="FPT_TRAN_EXT.1/PFED"><h4>FPT_TRAN_EXT.1/PFED Transaction Control</h4><div class="statustag"><i><b>This is an implementation-based component.
                 Its inclusion in depends on whether the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> implements one or more of the following features:
-                <ul><li><a href="#pfed"></a></li></ul>
+                <ul><li><a href="#ftp-pro-1e1"></a></li></ul>
                 as described in Appendix A.3: Implementation-based Requirements.
                </b></i></div>
     		    		    		
@@ -9628,7 +9631,11 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
     		<div class="element"><div class="reqid" id="FPT_TRAN_EXT.1.6/PFED"><a href="#FPT_TRAN_EXT.1.6/PFED" class="abbr">FPT_TRAN_EXT.1.6/PFED</a></div><div class="reqdesc">
     				The <abbr class="dyn-abbr"><a href="#abbr_TSF">TSF</a></abbr> shall permit a subsequent <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> transaction only after cryptographic state, protocol state, and transaction state from the completed, 
     				aborted, failed, or reaped transaction have been cleaned up in accordance with the applicable <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> <abbr class="dyn-abbr"><a href="#abbr_SFR">SFRs</a></abbr>.
-    			</div></div>
+    			<div class="appnote"><span class="note-header">Application
+      Note:
+    </span><span class="note">
+    				This <abbr class="dyn-abbr"><a href="#abbr_SFR">SFR</a></abbr> must be included if <a href="#FTP_PRO.1.1">FTP_PRO.1.1</a> is claimed.<p></p>
+    			</span></div></div></div>
     		
     	<div class="activity_pane hide"><div class="activity_pane_header"><a onclick="toggle(this);return false;" href="#"><span class="activity_pane_label"> Evaluation Activities </span><span class="toggler"></span></a></div><div class="activity_pane_body"><div class="component-activity-header"><a href="#FPT_TRAN_EXT.1/PFED">FPT_TRAN_EXT.1/PFED</a></div>
     				
@@ -9709,7 +9716,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
     	
     	<div class="comp" id="FPT_TST.1/PFED"><h4>FPT_TST.1/PFED TSF Self-Test</h4><div class="statustag"><i><b>This is an implementation-based component.
                 Its inclusion in depends on whether the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> implements one or more of the following features:
-                <ul><li><a href="#pfed"></a></li></ul>
+                <ul><li><a href="#ftp-pro-1e1"></a></li></ul>
                 as described in Appendix A.3: Implementation-based Requirements.
                </b></i></div>
     		
@@ -9723,6 +9730,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
      <span class="assignable-content">parts of <abbr class="dyn-abbr"><a href="#abbr_TSF">TSF</a></abbr></span>]</span>, <span class="selectable-content" id="_s_484"><abbr class="dyn-abbr"><a href="#abbr_TSF">TSF</a></abbr></span>]<div class="appnote"><span class="note-header">Application
       Note:
     </span><span class="note">
+    			This <abbr class="dyn-abbr"><a href="#abbr_SFR">SFR</a></abbr> must be included if <a href="#FTP_PRO.1.1">FTP_PRO.1.1</a> is claimed.<p></p>
     				The intent of this requirement is to ensure that, before the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> enters operational <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> use, it verifies the availability and correct initialization of the security-relevant cryptographic functions on which <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> depends and verifies the hardware root of trust that anchors those functions.
     			</span></div></div></div>
     		
@@ -10302,7 +10310,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
     </span><span class="note">This requirement may be met with the configuration of either
 	    				text or an image containing the text of the desired message. The <abbr class="dyn-abbr"><a href="#abbr_TSF">TSF</a></abbr> must minimally
 	    				display this information at startup but may also display the information at every
-	    				unlock. The banner is configured according to <a href="#FMT_SMF.1">FMT_SMF.1</a> function 22.<a href="#mf-unlockBanner" class="dynref" data-format=""></a>.<p></p>
+	    				unlock. The banner is configured according to <a href="#FMT_SMF.1">FMT_SMF.1</a> function 22.<a href="#mf-access-banner">22</a>.<p></p>
 	    				This requirement is intended to apply to interactive sessions between a human
 	    				administrator and a <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr>. <abbr class="dyn-abbr"><a href="#abbr_IT">IT</a></abbr> entities establishing connections or programmatic
 	    				connections (e.g., remote procedure calls over a network) are not required to be
@@ -10337,7 +10345,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
       	<div class="element"><div class="reqid" id="FTP_ITC.1.1"><a href="#FTP_ITC.1.1" class="abbr">FTP_ITC.1.1</a></div><div class="reqdesc"> 
       			The <abbr class="dyn-abbr"><a href="#abbr_TSF">TSF</a></abbr> shall provide a communication channel between itself and [<b>selection</b>: <ul><li style=""><span class="selectable-content" id="macsec-peer">a MACsec peer</span></li><li style=""><span class="selectable-content" id="pfed-peer">a <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> peer</span></li><li style=""><span class="selectable-content" id="sel-ipsec-peer">an IPsec peer</span></li><li style=""><span class="selectable-content" id="wlan-peer">a WLAN peer</span></li><li style=""><span class="selectable-content" id="audit-svr">an audit server</span></li><li style=""><span class="selectable-content" id="update-svr">an update server</span></li><li style=""><span class="selectable-content" id="remote-mgmt-station">a remote management station</span></li><li style=""><span class="selectable-content" id="_s_546">[<b>assignment</b>: 
      <span class="assignable-content">other trusted <abbr class="dyn-abbr"><a href="#abbr_IT">IT</a></abbr> entities</span>]</span></li></ul>] using [<b>selection</b>: <ul><li style=""><span class="selectable-content" id="macsec-in-accord">MACsec in accordance with the <abbr class="dyn-abbr"><a href="#abbr_PP-Module">PP-Module</a></abbr> for MACsec Ethernet Encryption </span></li><li style=""><span class="selectable-content" id="mutually-auth-tls">mutually authenticated <abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr> in accordance with the Functional Package for Transport Layer Security (<abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr>),
-      					version 	2.1</span></li><li style=""><span class="selectable-content" id="_s_549"><abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> in accordance with <a href="#FTP_PRO.1">FTP_PRO.1</a>, <a href="#FTP_PRO.2">FTP_PRO.2</a>, and <a href="#FTP_PRO.3">FTP_PRO.3</a>.</span></li><li style=""><span class="selectable-content" id="_s_550">IPsec in accordance with <abbr class="dyn-abbr"><a href="#abbr_PP-Module">PP-Module</a></abbr> for VPN Client</span></li><li style=""><span class="selectable-content" id="_s_551">WLAN as implemented by 802.11, 802.1X, and <abbr class="dyn-abbr"><a href="#abbr_EAP">EAP</a></abbr>-TLS in accordance with the [<abbr class="dyn-abbr"><a href="#abbr_PP-Module">PP-Module</a></abbr> for Wireless LAN Clients, version
+      					version 	2.1</span></li><li style=""><span class="selectable-content" id="_s_549"><abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> in accordance with <a href="#FTP_PRO.1">FTP_PRO.1</a>, <a href="#FTP_PRO.2">FTP_PRO.2</a>, and <a href="#FTP_PRO.3">FTP_PRO.3</a>.</span></li><li style=""><span class="selectable-content" id="ipsec-vpn-client">IPsec in accordance with <abbr class="dyn-abbr"><a href="#abbr_PP-Module">PP-Module</a></abbr> for VPN Client</span></li><li style=""><span class="selectable-content" id="_s_551">WLAN as implemented by 802.11, 802.1X, and <abbr class="dyn-abbr"><a href="#abbr_EAP">EAP</a></abbr>-TLS in accordance with the [<abbr class="dyn-abbr"><a href="#abbr_PP-Module">PP-Module</a></abbr> for Wireless LAN Clients, version
       					2.0]</span></li><li style=""><span class="selectable-content" id="_s_552">[<b>assignment</b>: 
      <span class="assignable-content">other protocol</span>]</span></li></ul>] that is logically distinct from other communication channels and provides assured identification of its endpoints and protection
       			of channel data from modification or disclosure.      			
