@@ -1406,7 +1406,7 @@ The following sections list Common Criteria and technology terms used in this do
 					<td style="text-align: center"></td>
 					<td style="text-align: center"></td>
 					<td style="text-align: center"></td>
-					<td>Claimed when the protocol or option that uses it is selected: IPsec or <abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr>, key import, or encrypted key storage.<a href="#FCS_COP.1/SKC">FCS_COP.1/SKC</a> is claimed only for key import, encrypted key storage, or a CTR_DRBG.</td>
+					<td>Claimed when the protocol or option that uses it is selected: IPsec or <abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr>, key import, or encrypted key storage.</td>
 				</tr>		
 				
 				<tr style="text-align: center">
@@ -1540,7 +1540,7 @@ The following sections list Common Criteria and technology terms used in this do
 					<td style="text-align: center"></td>
 					<td style="text-align: center"></td>
 					<td style="text-align: center"></td>
-					<td>Claimed when the protocol or option that uses it is selected: IPsec or <abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr>, key import, or encrypted key storage.<a href="#FCS_COP.1/SKC">FCS_COP.1/SKC</a> is claimed only for key import, encrypted key storage, or a CTR_DRBG.</td>
+					<td>Claimed when the protocol or option that uses it is selected: IPsec or <abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr>, key import, or encrypted key storage. Selection-based on "<i>key wrapping</i>" being selected in <a href="#FCS_CKM.2.1">FCS_CKM.2.1</a>.</td>
 				</tr>
 				
 				<tr style="text-align: center">
@@ -1580,7 +1580,7 @@ The following sections list Common Criteria and technology terms used in this do
 					<td style="text-align: center"></td>
 					<td style="text-align: center"></td>
 					<td style="text-align: center"></td>
-					<td>Claimed when the protocol or option that uses it is selected: IPsec or <abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr>, key import, or encrypted key storage.<a href="#FCS_COP.1/SKC">FCS_COP.1/SKC</a> is claimed only for key import, encrypted key storage, or a CTR_DRBG.</td>
+					<td>Claimed when the protocol or option that uses it is selected: IPsec or <abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr>, key import, or encrypted key storage. Selection based on "<i>LMS</i>" or "<i>XMSS</i>" being claimed in <a href="#FCS_COP.1/SigVer">FCS_COP.1/SigVer</a>.</td>
 				</tr>
 				
 				<tr style="text-align: center">
@@ -2302,7 +2302,7 @@ The following sections list Common Criteria and technology terms used in this do
 			
 			and Part 3 (extended)
 			
-				of Common Criteria <abbr class="dyn-abbr"><a href="#abbr_CC">CC</a></abbr>:2022, Revision 1 as corrected and interpreted in <a href="#bibERRv10">[ERR]</a>, Version 1.0.
+				of Common Criteria <abbr class="dyn-abbr"><a href="#abbr_CC">CC</a></abbr>:2022, Revision 1 as corrected and interpreted in <a href="#bibERRv12">[ERR]</a>, Version 1.2.
 			</dd><dt>PP Claim</dt><p></p><dd>
 					This <abbr class="dyn-abbr"><a href="#abbr_PP">PP</a></abbr> does not claim conformance to 
 					any Protection Profile.
@@ -2927,6 +2927,7 @@ The following sections list Common Criteria and technology terms used in this do
         <div class="comp" id="FCS_CKM.1/AKG"><h4>FCS_CKM.1/AKG Cryptographic          Key Generation - Asymmetric Key</h4><div class="statustag"><b><i>This is a selection-based component. Its inclusion depends upon selection from
 	  <a href="#FTP_ITC.1.1">FTP_ITC.1.1</a>, <a href="#FTP_TRP.1.1">FTP_TRP.1.1</a>.
       <p>This component may also be included in the <abbr class="dyn-abbr"><a href="#abbr_ST">ST</a></abbr> as if optional.</p></i></b></div>
+        	
         	
         	
         	
@@ -4532,6 +4533,7 @@ The following sections list Common Criteria and technology terms used in this do
 		<div class="comp" id="FCS_COP.1/KeyedHash"><h4>FCS_COP.1/KeyedHash Cryptographic Operation - Keyed Hash</h4><div class="statustag"><b><i>This is a selection-based component. Its inclusion depends upon selection from
 	  <a href="#FCS_CKM.5.1/PFED">FCS_CKM.5.1/PFED</a>, <a href="#FDP_ITC_EXT.1.2">FDP_ITC_EXT.1.2</a>, <a href="#FTP_ITC.1.1">FTP_ITC.1.1</a>.
       <p>This component may also be included in the <abbr class="dyn-abbr"><a href="#abbr_ST">ST</a></abbr> as if optional.</p></i></b></div>
+			
 				
 			
 			
@@ -4939,6 +4941,7 @@ The following sections list Common Criteria and technology terms used in this do
         <div class="comp" id="FCS_COP.1/SigGen"><h4>FCS_COP.1/SigGen Cryptographic Operation - Signing Generation</h4><div class="statustag"><b><i>This is a selection-based component. Its inclusion depends upon selection from
 	  <a href="#FTP_ITC.1.1">FTP_ITC.1.1</a>.
       <p>This component may also be included in the <abbr class="dyn-abbr"><a href="#abbr_ST">ST</a></abbr> as if optional.</p></i></b></div>
+        	
         	
         	
         	
@@ -5380,6 +5383,7 @@ The following sections list Common Criteria and technology terms used in this do
 		<div class="comp" id="FCS_COP.1/SigVer"><h4>FCS_COP.1/SigVer Cryptographic Operation - Signature Verification</h4><div class="statustag"><b><i>This is a selection-based component. Its inclusion depends upon selection from
 	  <a href="#FDP_ITC_EXT.1.2">FDP_ITC_EXT.1.2</a>, <a href="#FPT_ROT_EXT.2.1">FPT_ROT_EXT.2.1</a>, <a href="#FPT_TUD_EXT.1.1">FPT_TUD_EXT.1.1</a>, <a href="#FTP_ITC.1.1">FTP_ITC.1.1</a>.
       <p>This component may also be included in the <abbr class="dyn-abbr"><a href="#abbr_ST">ST</a></abbr> as if optional.</p></i></b></div>
+			
 			  	
 			  
 			  
@@ -12397,10 +12401,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
           </ul></span></td></tr><tr><td><span id="bibCEM">[<abbr class="dyn-abbr"><a href="#abbr_CEM">CEM</a></abbr>]</span></td><td><span class="description">Common Methodology for Information Technology Security Evaluation - <ul>
             <li><a href="http://www.commoncriteriaportal.org/files/ccfiles/CEM2022R1.pdf">
                  Evaluation methodology</a>, CCMB-2022-11-006, <abbr class="dyn-abbr"><a href="#abbr_CC">CC</a></abbr>:2022, Revision 1, November 2022.</li>
-          </ul></span></td></tr><tr><td><span id="bibERRv10">[ERR]</span></td><td><span class="description"><a href="https://www.commoncriteriaportal.org/files/ccfiles/CCMB-2024-02-001-v1_0-Final-Errata_Interpretation_CC_CEM_2022_Release%20Candidate.pdf">
-              Errata and Interpretation for CC:2022 (Release 1) and CEM:2022 (Release 1), Version 1.0</a>, 
-			  CCMB-2024-02-001, 1 February 2024.
-        </span></td></tr><tr><td><span id="bibERRv12">[ERR]</span></td><td><span class="description"><a href="https://www.commoncriteriaportal.org/files/ccfiles/CCMB-2025-001-v1_2-Errata_Interpretation_CC_CEM_2022.pdf">
+          </ul></span></td></tr><tr><td><span id="bibERRv12">[ERR]</span></td><td><span class="description"><a href="https://www.commoncriteriaportal.org/files/ccfiles/CCMB-2025-001-v1_2-Errata_Interpretation_CC_CEM_2022.pdf">
               Errata and Interpretation for CC:2022 (Release 1) and CEM:2022 (Release 1), Version 1.2</a>, 
 			  CCMB-2025-02-001, 15 October 2025.
         </span></td></tr><tr><td><span id="bibOMB">[<abbr class="dyn-abbr"><a href="#abbr_OMB">OMB</a></abbr>]</span></td><td><span class="description">
