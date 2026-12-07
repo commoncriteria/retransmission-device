@@ -927,7 +927,7 @@
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
-					<h:td>Claimed when the protocol or option that uses it is selected: IPsec or TLS, key import, or encrypted key storage.FCS_COP.1/SKC is claimed only for key import, encrypted key storage, or a CTR_DRBG.</h:td>
+					<h:td>Claimed when the protocol or option that uses it is selected: IPsec or TLS, key import, or encrypted key storage.</h:td>
 				</h:tr>		
 				
 				<h:tr style="text-align: center">
@@ -1061,7 +1061,7 @@
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
-					<h:td>Claimed when the protocol or option that uses it is selected: IPsec or TLS, key import, or encrypted key storage.FCS_COP.1/SKC is claimed only for key import, encrypted key storage, or a CTR_DRBG.</h:td>
+					<h:td>Claimed when the protocol or option that uses it is selected: IPsec or TLS, key import, or encrypted key storage. Selection-based on "<h:i>key wrapping</h:i>" being selected in FCS_CKM.2.1.</h:td>
 				</h:tr>
 				
 				<h:tr style="text-align: center">
@@ -1101,7 +1101,7 @@
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
-					<h:td>Claimed when the protocol or option that uses it is selected: IPsec or TLS, key import, or encrypted key storage.FCS_COP.1/SKC is claimed only for key import, encrypted key storage, or a CTR_DRBG.</h:td>
+					<h:td>Claimed when the protocol or option that uses it is selected: IPsec or TLS, key import, or encrypted key storage. Selection based on "<h:i>LMS</h:i>" or "<h:i>XMSS</h:i>" being claimed in FCS_COP.1/SigVer.</h:td>
 				</h:tr>
 				
 				<h:tr style="text-align: center">
@@ -1813,7 +1813,7 @@
   
 	<!-- 2.0 Conformance Claims -->
 	<sec:Conformance_Claims boilerplate="no">
-		<CClaimsInfo cc-version="cc-2022r1" cc-errata="v1.0" cc-approach="direct-rationale" display="yes">
+		<CClaimsInfo cc-version="cc-2022r1" cc-errata="v1.2" cc-approach="direct-rationale" display="yes">
 			<cc-st-conf>exact</cc-st-conf>       
 			<cc-pt2-conf>extended</cc-pt2-conf>
 			<cc-pt3-conf>extended</cc-pt3-conf>
@@ -2986,6 +2986,7 @@
 		<!-- FCS_CKM.1/AKG -->
         <f-component cc-id="fcs_ckm.1" id="fcom_asym_key_gen" iteration="AKG" name="Cryptographic
         	Key Generation - Asymmetric Key" status="sel-based">
+        	<depends on-sel="mutually-auth-tls"/>
         	<depends on-sel="sel-ipsec-peer"/>
         	<depends on-sel="tls-prot-https"/>
         	<depends on-incl="sfr-fcs-ckm-ext-7"/>
@@ -4731,6 +4732,7 @@
 	      
 		<!-- FCS_COP.1/KeyedHash Cryptographic Operation - Keyed Hash -->
 		<f-component id="sfr-fcs-cop-1-keyedhash" cc-id="fcs_cop.1" iteration="KeyedHash" name="Cryptographic Operation - Keyed Hash" status="sel-based">
+			<depends on-sel="mutually-auth-tls"/>
 			<depends on-sel="hash"/>	
 			<depends on-sel="sel-ipsec-peer"/>
 			<depends on-sel="sel-one-step"/>
@@ -5146,6 +5148,7 @@
 		
 	    <!-- FCS_COP.1/SigGen (formerly FCS_COP.1/3) -->
         <f-component cc-id="fcs_cop.1" id="fcs_sign_gen" iteration="SigGen" name="Cryptographic Operation - Signing Generation" status="sel-based">
+        	<depends on-sel="mutually-auth-tls"/>
         	<depends on-sel="pfed-peer"/>
         	<depends on-sel="sel-ipsec-peer"/>
         	<depends><optional/></depends>
@@ -5650,6 +5653,7 @@
 		
 		<!-- FCS_COP.1/SigVer Cryptographic Operation - Signature Verification --> 
 		<f-component id="sfr-fcs-cop-1-sigver" cc-id="fcs_cop.1" iteration="SigVer" name="Cryptographic Operation - Signature Verification" status="sel-based">
+			<depends on-sel="mutually-auth-tls"/>
 			<depends on-sel="sigver"/>  <!-- from FDP_ITC_EXT.1 -->	
 			<depends on-sel="sel-rot2-digsig"/>  <!-- FPT_ROT_EXT.2 -->
 			<depends on-sel="sel-tud1-auth-update"/>  <!-- FPT_TUD_EXT.1 (covers TUD2, which requires SigVer) -->
