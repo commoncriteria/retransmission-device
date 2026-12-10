@@ -663,7 +663,7 @@
 				
 				<package-usage ref="tls">
 					<usage id="usage-tls-protocols" title="TLS Protocol Claims required in FCS_TLS_EXT.1">
-						<description>If mutually authenticated TLS is selected in FTP_ITC.1.1, the ST author shall claim support for TLS as a client. If TLS-protected HTTPS is selected in FTP_TRP.1.1, the ST author shall claim support for TLS as a server. A TOE that implements no TLS function does not claim the TLS Functional Package.</description>
+						<description>If "<h:i>mutually authenticated TLS...</h:i>" is selected in FTP_ITC.1.1, the ST author shall claim support for TLS as a client. If TLS-protected HTTPS is selected in FTP_TRP.1.1, the ST author shall claim support for TLS as a server. A TOE that implements no TLS function does not claim the TLS Functional Package.</description>
 						<config>
 							<ref-id>dummy-ref-id</ref-id>
 						</config>
@@ -1829,7 +1829,7 @@
 						<url>https://www.niap-ccevs.org/protectionprofiles/522</url>
 					</cc-doc-ref>		
 				</Mod-cc-ref>
-				<Mod-cc-ref>PP-Module for WLAN Clients, Version 2.0</Mod-cc-ref>
+				<Mod-cc-ref>PP-Module for WLAN Clients, Version 1.0</Mod-cc-ref>
 			</cc-pp-config-with>
 			<cc-pkg-claim>
 				<FP-cc-ref conf="conformant">
@@ -2171,7 +2171,7 @@
 				<addressed-by>FPT_DPD_EXT.1 (impl-dep)</addressed-by><rationale>Mitigates this threat by detecting loss of peer liveness, triggering PFED reconnection or session re-establishment, and stopping further EUD traffic until a new valid session has been established. This prevents continued forwarding through a failed, disconnected, or uncertain protected-channel state.
 				</rationale>	
 				<addressed-by>FPT_RCV_EXT.1/PFED (impl-dep)</addressed-by><rationale>Mitigates this threat by placing the TOE in a constrained maintenance mode after assigned
-					failures, dead-peer detection, session-key divergence, failed rekey or failed recovery, and by suppressing all EUD traffic while PFED session or key state 
+					failures, dead-peer detection, session-key divergence, failed rekey, or failed recovery, and by suppressing all EUD traffic while PFED session or key state 
 					is stale, divergent, incomplete, or uncertain. TOE's are permitted to return to normal operation only after the documented manual recovery procedure 
 					restores the defined secure state.
 				</rationale>
@@ -3168,7 +3168,7 @@
 					This SFR must be included in the ST if asymmetric key generation is used by the TOE itself to support or implement PP-specified security functionality.<h:p/>
 					This SFR must also be claimed in the ST if FCS_CKM_EXT.7, FCS_COP.1/KeyEncap, or FCS_COP.1/SigGen is claimed.<h:p/>
 					
-					This SFR must also be claimed if "<h:i>TLS-protected HTTPS...</h:i>" is selected in FTP_TRP.1, or if "<h:i>a PFED peer</h:i>," "<h:i>an IPsec peer</h:i>," or						"<h:i>mutually authenticated TLS in acordance...</h:i> is selected in FTP_ITC.1.1.<h:p/>
+					This SFR must also be claimed if "<h:i>TLS-protected HTTPS...</h:i>" is selected in FTP_TRP.1, or if "<h:i>a PFED peer</h:i>," "<h:i>an IPsec peer</h:i>," or						"<h:i>mutually authenticated TLS in acordance...</h:i>" is selected in FTP_ITC.1.1.<h:p/>
 					
 					For RSA the choice of the modulus implies the resulting key sizes of the public and private keys generated using the specified
 					standard methods. RSA key generation with modulus size 2048 bits is no longer permitted by CNSA.<h:p/>					
@@ -12244,11 +12244,11 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 					</aactivity>
 				</f-element>
 				<audit-event table="sel-based">
-					<audit-event-descr>Failure of the trusted channel establishment</audit-event-descr>
+					<audit-event-descr>Failure of the trusted channel establishment.</audit-event-descr>
 					<audit-event-info>Identification of the initiator and target of failed trusted channel establishment</audit-event-info>
 				</audit-event>
 				<audit-event table="sel-based">
-					<audit-event-descr>All attempted uses of the trusted channel</audit-event-descr>
+					<audit-event-descr>All attempted uses of the trusted channel.</audit-event-descr>
 					<audit-event-info>Identification of the initiator and target of all trusted channel attempts</audit-event-info>
 				</audit-event>
 				<audit-event table="sel-based">
