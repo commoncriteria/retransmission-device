@@ -11887,7 +11887,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 	    			<note role="application">This requirement may be met with the configuration of either
 	    				text or an image containing the text of the desired message. The TSF must minimally
 	    				display this information at startup but may also display the information at every
-	    				unlock. The banner is configured according to FMT_SMF.1, <xref
+	    				unlock. The banner is configured according to FMT_SMF.1, Function <xref
 	    					to="mf-access-banner"/>.<h:p/>
 	    				This requirement is intended to apply to interactive sessions between a human
 	    				administrator and a TOE. IT entities establishing connections or programmatic
