@@ -3013,6 +3013,7 @@ The following sections list Common Criteria and technology terms used in this do
 					tunnel-1 provisioning</i>" is selected in <a href="#FTP_PRO.2.2">FTP_PRO.2.2</a>. <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> key generation uses no other algorithm. ML-KEM-1024 key pairs for <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> are generated within 
 					the <abbr class="dyn-abbr"><a href="#abbr_EU">EU</a></abbr> for each key encapsulation, are ephemeral, and are never exported. If the ML-DSA-87 key pair is injected or imported, the <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> describes how the
 					private key is protected from manufacture or import until use (<a href="#FPT_KST_EXT.1">FPT_KST_EXT.1</a>), and import is covered by <a href="#FDP_ITC_EXT.1">FDP_ITC_EXT.1</a>. <a href="#FCS_CKM.6/PFED">FCS_CKM.6/PFED</a> must also be claimed.
+					<p></p>
 					
 					For RSA the choice of the modulus implies the resulting key sizes of the public and private keys generated using the specified
 					standard methods. RSA key generation with modulus size 2048 bits is no longer permitted by CNSA.<p></p>					
@@ -10210,7 +10211,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
     </span><span class="note">This requirement may be met with the configuration of either
 	    				text or an image containing the text of the desired message. The <abbr class="dyn-abbr"><a href="#abbr_TSF">TSF</a></abbr> must minimally
 	    				display this information at startup but may also display the information at every
-	    				unlock. The banner is configured according to <a href="#FMT_SMF.1">FMT_SMF.1</a><a href="#mf-access-banner">22</a>.<p></p>
+	    				unlock. The banner is configured according to <a href="#FMT_SMF.1">FMT_SMF.1</a>, <a href="#mf-access-banner">22</a>.<p></p>
 	    				This requirement is intended to apply to interactive sessions between a human
 	    				administrator and a <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr>. <abbr class="dyn-abbr"><a href="#abbr_IT">IT</a></abbr> entities establishing connections or programmatic
 	    				connections (e.g., remote procedure calls over a network) are not required to be
