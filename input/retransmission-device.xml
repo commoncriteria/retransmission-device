@@ -927,7 +927,8 @@
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
-					<h:td>Claimed when the protocol or option that uses it is selected: IPsec or TLS, key import, or encrypted key storage.</h:td>
+					<h:td>Claimed when the protocol or option that uses it is selected: IPsec, TLS, PFED ("a PFED peer" selected in FTP_ITC.1.1), key import, or encrypted key
+						storage.</h:td>
 				</h:tr>		
 				
 				<h:tr style="text-align: center">
@@ -1091,7 +1092,7 @@
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
-					<h:td>Claimed when the protocol or option that uses it is selected: IPsec or TLS, key import, or encrypted key storage. Selection based on "<h:i>LMS</h:i>" or "<h:i>XMSS</h:i>" being claimed in FCS_COP.1/SigVer.</h:td>
+					<h:td>Selection-based on "<h:i>LMS</h:i>" or "<h:i>XMSS</h:i>" being claimed in FCS_COP.1/SigVer.</h:td>
 				</h:tr>
 				
 				<h:tr style="text-align: center">
@@ -2318,7 +2319,7 @@
     		<assumption name="A.REGULAR_UPDATES">
     			<description>It is assumed that the manufacturer provides updates to TOE firmware in a timely manner in response to known vulnerabilities, and that
     				administrators apply these updates when they are received.</description>
-    			<objective-refer ref="OE.TRUSTED_ADMIN">
+    			<objective-refer ref="OE.UPDATES">
     				<rationale>OE.UPDATES upholds A.REGULAR_UPDATES by requiring the manufacturer to provide timely firmware updates and administrators to apply
     					them.</rationale>
     			</objective-refer>
@@ -2335,7 +2336,7 @@
     		
     		<assumption name="A.TRUSTED_ADMIN">
     			<description>TOE security administrators are assumed to be trusted and to act in the best interest of security for the organization. The TOE is not expected to
-    				be capable of defending against a malicious administrator that actively works to bypass or compromise the security of the platform.</description>
+    				be capable of defending against a malicious administrator that actively works to bypass or compromise the security of the TOE.</description>
     			<objective-refer ref="OE.TRUSTED_ADMIN">
     				<rationale>OE.TRUSTED_ADMIN upholds A.TRUSTED_ADMIN by requiring the administrator to administer the TOE in compliance with enterprise security
     					policy.</rationale>
@@ -2378,7 +2379,7 @@
 			</SOE>
 			
 			<SOE name="OE.TRUSTED_ADMIN">
-				<description>The administrator of the TOE administers the platform in compliance with enterprise security
+				<description>The administrator of the TOE administers the TOE in compliance with enterprise security
 					policy.</description>
 			</SOE>
 			
@@ -2687,9 +2688,7 @@
 	 				for implementing the trusted channel must be selected in FTP_ITC.1.1.	 				
 	 			</note>
 	 			<aactivity level="element">
-	 				<TSS>
-	 					The evaluator shall examine the TSS to ensure it describes the means by which the audit data are transferred to the external audit
-	 					server.<h:p/>
+	 				<TSS>	 					
 	 					For PFED, the evaluator shall examine the TSS to determine that it:<h:ul>
 	 						<h:li>Identifies the storage location or locations used for PFED audit records.</h:li> 
 	 						<h:li>Describes how stored PFED audit records are protected from unauthorized modification.</h:li> 
@@ -2711,10 +2710,8 @@
 	 					transfer mechanism is periodic or continuous, and what happens in the event of a loss of connectivity. 
 	 				</Guidance>
 	 				<Tests>
-	 					If "trusted channel" is selected above, testing of the trusted channel mechanism itself is to be performed as specified in the 
-	 					evaluation activities for FTP_ITC.1. In addition, the evaluator must perform the
-	 					following tests
-	 					
+	 					If "transmit the generated audit data to an external..." is selected above, testing of the trusted channel mechanism itself is to be performed as
+	 					specified in the evaluation activities for FTP_ITC.1. In addition, the evaluator must perform the following tests.	 					
 	 					<testlist>
 	 						<test>The evaluator shall establish a session between the TOE and the audit server according to the configuration guidance provided. 
 	 					The evaluator shall then examine the traffic that passes between the audit server and the TOE during several activities of the 
@@ -3168,7 +3165,12 @@
 					This SFR must be included in the ST if asymmetric key generation is used by the TOE itself to support or implement PP-specified security functionality.<h:p/>
 					This SFR must also be claimed in the ST if FCS_CKM_EXT.7, FCS_COP.1/KeyEncap, or FCS_COP.1/SigGen is claimed.<h:p/>
 					
-					This SFR must also be claimed if "<h:i>TLS-protected HTTPS...</h:i>" is selected in FTP_TRP.1, or if "<h:i>a PFED peer</h:i>," "<h:i>an IPsec peer</h:i>," or						"<h:i>mutually authenticated TLS in acordance...</h:i>" is selected in FTP_ITC.1.1.<h:p/>
+					This SFR must also be claimed if "<h:i>TLS-protected HTTPS...</h:i>" is selected in FTP_TRP.1, or if "<h:i>a PFED peer</h:i>," "<h:i>an IPsec peer</h:i>," or						"<h:i>mutually authenticated TLS in accordance...</h:i>" is selected in FTP_ITC.1.1.<h:p/>
+					
+					If "<h:i>a PFED peer</h:i>" is selected in FTP_ITC.1.1, the ST author must select ML-KEM, and must also select ML-DSA if "<h:i>generated by the TOE during
+					tunnel-1 provisioning</h:i>" is selected in FTP_PRO.2.2. PFED key generation uses no other algorithm. ML-KEM-1024 key pairs for PFED are generated within 
+					the EU for each key encapsulation, are ephemeral, and are never exported. If the ML-DSA-87 key pair is injected or imported, the TSS describes how the
+					private key is protected from manufacture or import until use (FPT_KST_EXT.1), and import is covered by FDP_ITC_EXT.1. FCS_CKM.6/PFED must also be claimed.
 					
 					For RSA the choice of the modulus implies the resulting key sizes of the public and private keys generated using the specified
 					standard methods. RSA key generation with modulus size 2048 bits is no longer permitted by CNSA.<h:p/>					
@@ -8171,7 +8173,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 						<TSS>The evaluator shall examine the TSS to determine that it lists the security attributes in FMT_MSA.1.1, the default value of each, and the role that
 							can change it.<h:p/>
 							The evaluator shall confirm that the TSS describes the allowed values for each of the attributes.</TSS>
-						<Guidance>The evaluator shall examine the guidance documentation to confirm that it describes the default value of each security attribute and how the administrator specifies alternative initial values, as required by FMT_MSA.3.2</Guidance>
+						<Guidance>The evaluator shall examine the guidance documentation to confirm that it describes the default value of each security attribute and how the administrator specifies alternative initial values, as required by FMT_MSA.3.2.</Guidance>
 						<Tests>The evaluator shall attempt to modify each listed security attribute as a non-administrator and confirm that the attempt fails. The evaluator shall then confirm that on a TOE with no administrator-defined rules, no traffic is forwarded.</Tests>
 					</aactivity>
 				</f-element>
@@ -8649,7 +8651,8 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     				The TSF shall perform packet filtering on network packets processed by the TOE.
     			</title>
     			<note role="application">
-    				Rules may be preconfigured by the developer, provided they are documented in the guidance and can be changed only through the management functions in FMT_SFM.1.
+    				Rules may be preconfigured by the developer, provided they are documented in the guidance and can be changed only through the management functions in
+    				FMT_SMF.1.
     			</note>
     			<aactivity level="element">
     				<TSS>
@@ -11883,7 +11886,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 	    			<note role="application">This requirement may be met with the configuration of either
 	    				text or an image containing the text of the desired message. The TSF must minimally
 	    				display this information at startup but may also display the information at every
-	    				unlock. The banner is configured according to FMT_SMF.1 function 22.<xref
+	    				unlock. The banner is configured according to FMT_SMF.1<xref
 	    					to="mf-access-banner"/>.<h:p/>
 	    				This requirement is intended to apply to interactive sessions between a human
 	    				administrator and a TOE. IT entities establishing connections or programmatic
@@ -11935,7 +11938,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
       				<selectable>PFED in accordance with FTP_PRO.1, FTP_PRO.2, and FTP_PRO.3.</selectable>
       				<selectable id="ipsec-vpn-client">IPsec in accordance with PP-Module for VPN Client</selectable>
       				<selectable>WLAN as implemented by 802.11, 802.1X, and EAP-TLS in accordance with the [PP-Module for Wireless LAN Clients, version
-      					2.0]</selectable>
+      					1.0]</selectable>
       				<selectable><assignable>other protocol</assignable></selectable>
       			</selectables> that is logically distinct from other communication channels and provides assured identification of its endpoints and protection
       			of channel data from modification or disclosure.      			
@@ -11977,8 +11980,8 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
       			For each trusted channel protocol selected in FTP_ITC.1.1, the ST author must make the CNSA 2.0 selections that the corresponding PP-Module
       			provides: ML-KEM-1024 for key establishment and ML-DSA-87 for peer authentication.<h:p/>
       			
-      			If "<h:i>an IPsec peer</h:i>," "<h:i>a PFED peer</h:i>," or "<h:i>mutually authenticated TLS in accordance...</h:i>" is selected, FCS_CKM.1/AKG should be
-      			claimed"
+      			If "<h:i>an IPsec peer</h:i>," "<h:i>a PFED peer</h:i>," or "<h:i>mutually authenticated TLS in accordance...</h:i>" is selected, FCS_CKM.1/AKG must be
+      			claimed.
       		</note>
       		<aactivity>
       			<TSS>
@@ -12511,7 +12514,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     				communications with the TOE by remote administrators is performed over this path. The data passed in this trusted communication channel are
     				encrypted as defined by the protocol chosen in the first selection in FTP_TRP.1.<h:p/>  
     				
-    				If "<h:i>TLS-protecgted HTTPS</h:i>" is selected, FCS_CKM.1/AKG should be claimed"
+    				If "<h:i>TLS-protected HTTPS</h:i>" is selected, FCS_CKM.1/AKG must be claimed.
     			</note>
     			<aactivity>
     				<TSS>
