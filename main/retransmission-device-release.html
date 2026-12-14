@@ -1418,7 +1418,8 @@ The following sections list Common Criteria and technology terms used in this do
 					<td style="text-align: center"></td>
 					<td style="text-align: center"></td>
 					<td style="text-align: center"></td>
-					<td>Claimed when the protocol or option that uses it is selected: IPsec or <abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr>, key import, or encrypted key storage.</td>
+					<td>Claimed when the protocol or option that uses it is selected: IPsec, <abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr>, <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> ("a <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> peer" selected in <a href="#FTP_ITC.1.1">FTP_ITC.1.1</a>), key import, or encrypted key
+						storage.</td>
 				</tr>		
 				
 				<tr style="text-align: center">
@@ -1582,7 +1583,7 @@ The following sections list Common Criteria and technology terms used in this do
 					<td style="text-align: center"></td>
 					<td style="text-align: center"></td>
 					<td style="text-align: center"></td>
-					<td>Claimed when the protocol or option that uses it is selected: IPsec or <abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr>, key import, or encrypted key storage. Selection based on "<i>LMS</i>" or "<i>XMSS</i>" being claimed in <a href="#FCS_COP.1/SigVer">FCS_COP.1/SigVer</a>.</td>
+					<td>Selection-based on "<i>LMS</i>" or "<i>XMSS</i>" being claimed in <a href="#FCS_COP.1/SigVer">FCS_COP.1/SigVer</a>.</td>
 				</tr>
 				
 				<tr style="text-align: center">
@@ -2352,7 +2353,7 @@ The following sections list Common Criteria and technology terms used in this do
 					all applicable network traffic flowing among the attached networks.</span></dd><dt class="assumption defined" id="A.NOTIFY">A.NOTIFY</dt><dd><span class="description">It is assumed that the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> user will immediately notify the administrator if the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> is lost or stolen.</span></dd><dt class="assumption defined" id="A.PRECAUTION">A.PRECAUTION</dt><dd><span class="description">It is assumed that the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> user exercises precautions to reduce the risk of loss or theft of the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr>.</span></dd><dt class="assumption defined" id="A.PROPER_USER">A.PROPER_USER</dt><dd><span class="description"><abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> users are not willfully negligent or hostile and use the device in compliance with a reasonable enterprise security policy.</span></dd><dt class="assumption defined" id="A.REGULAR_UPDATES">A.REGULAR_UPDATES</dt><dd><span class="description">It is assumed that the manufacturer provides updates to <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> firmware in a timely manner in response to known vulnerabilities, and that
     				administrators apply these updates when they are received.</span></dd><dt class="assumption defined" id="A.SUPPLY_CHAIN_SECURITY">A.SUPPLY_CHAIN_SECURITY</dt><dd><span class="description">The hardware components that comprise the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> are assumed to be non-hostile and not compromised at the time of <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> construction. Likewise, the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr>
     				is assumed to retain its integrity throughout transportation until delivery to its operational site.</span></dd><dt class="assumption defined" id="A.TRUSTED_ADMIN">A.TRUSTED_ADMIN</dt><dd><span class="description"><abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> security administrators are assumed to be trusted and to act in the best interest of security for the organization. The <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> is not expected to
-    				be capable of defending against a malicious administrator that actively works to bypass or compromise the security of the platform.</span></dd></dl>
+    				be capable of defending against a malicious administrator that actively works to bypass or compromise the security of the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr>.</span></dd></dl>
     
 	
 	<h1 class="indexable" data-level="1" id="Security_Objectives">4 Security Objectives</h1>
@@ -2364,7 +2365,7 @@ The following sections list Common Criteria and technology terms used in this do
 		functionality. These track with the assumptions about the environment. 
 		<dl><dt class="SOE defined" id="OE.CONFIG">OE.CONFIG</dt><dd><span class="description"><abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> administrators will configure the retransmission device security functions correctly to create the intended security policy.</span></dd><dt class="SOE defined" id="OE.NOTIFY">OE.NOTIFY</dt><dd><span class="description">The <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> user will immediately notify the administrator if the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> is lost or stolen.</span></dd><dt class="SOE defined" id="OE.PRECAUTION">OE.PRECAUTION</dt><dd><span class="description">The <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> user exercises precautions to reduce the risk of loss or theft of the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr>.</span></dd><dt class="SOE defined" id="OE.PROPER_USER">OE.PROPER_USER</dt><dd><span class="description">Administrators take measures to ensure that <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> users are adequately vetted against malicious intent and are made aware of the expectations for
 					appropriate use of the device.</span></dd><dt class="SOE defined" id="OE.SUPPLY_CHAIN">OE.SUPPLY_CHAIN</dt><dd><span class="description">The manufacturer is expected to implement processes to ensure the hardware components of the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> are not hostile or compromised when the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> is
-					constructed, and the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> hardware and firmware are not compromised between manufacture and delivery to the operational site.</span></dd><dt class="SOE defined" id="OE.TRUSTED_ADMIN">OE.TRUSTED_ADMIN</dt><dd><span class="description">The administrator of the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> administers the platform in compliance with enterprise security
+					constructed, and the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> hardware and firmware are not compromised between manufacture and delivery to the operational site.</span></dd><dt class="SOE defined" id="OE.TRUSTED_ADMIN">OE.TRUSTED_ADMIN</dt><dd><span class="description">The administrator of the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> administers the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> in compliance with enterprise security
 					policy.</span></dd><dt class="SOE defined" id="OE.UPDATES">OE.UPDATES</dt><dd><span class="description">The manufacturer provides updates to <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> firmware in a timely manner in response to known vulnerabilities, and administrators apply these updates
 					when they are received.</span></dd></dl>
     
@@ -2375,7 +2376,7 @@ The following sections list Common Criteria and technology terms used in this do
 		security policies map to operational environment security objectives.
 	<table><caption><span class="ctr" data-myid="t-sec-obj-rat" data-counter-type="ct-Table" id="t-sec-obj-rat">Table <span class="counter">1</span></span>: Security Objectives Rationale</caption><tr class="header"><td>Assumption or OSP</td><td>Security Objectives</td><td>Rationale</td></tr><tr class="major-row"><td rowspan="1"><a href="#A.CONFIG">A.CONFIG</a></td><td><a href="#OE.CONFIG">OE.CONFIG</a></td><td><a href="#OE.CONFIG">OE.CONFIG</a> upholds <a href="#A.CONFIG">A.CONFIG</a> by requiring administrators to configure the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr>'s security functions correctly to create the intended security 
 						policy.</td></tr><tr class="major-row"><td rowspan="1"><a href="#A.NOTIFY">A.NOTIFY</a></td><td><a href="#OE.NOTIFY">OE.NOTIFY</a></td><td><a href="#OE.NOTIFY">OE.NOTIFY</a> upholds <a href="#A.NOTIFY">A.NOTIFY</a> by requiring the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> user to report a lost or stolen <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> to the administrator immediately.</td></tr><tr class="major-row"><td rowspan="1"><a href="#A.PRECAUTION">A.PRECAUTION</a></td><td><a href="#OE.PRECAUTION">OE.PRECAUTION</a></td><td><a href="#OE.PRECAUTION">OE.PRECAUTION</a> upholds <a href="#A.PRECAUTION">A.PRECAUTION</a> by requiring the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> user to take precautions against loss or theft of the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr>.</td></tr><tr class="major-row"><td rowspan="1"><a href="#A.PROPER_USER">A.PROPER_​USER</a></td><td><a href="#OE.PROPER_USER">OE.PROPER_​USER</a></td><td><a href="#OE.PROPER_USER">OE.PROPER_USER</a> upholds <a href="#A.PROPER_USER">A.PROPER_USER</a> by requiring administrators to vet <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> users and make them aware of the expectations for appropriate
-    					use.</td></tr><tr class="major-row"><td rowspan="1"><a href="#A.REGULAR_UPDATES">A.REGULAR_​UPDATES</a></td><td><a href="#OE.TRUSTED_ADMIN">OE.TRUSTED_​ADMIN</a></td><td><a href="#OE.UPDATES">OE.UPDATES</a> upholds <a href="#A.REGULAR_UPDATES">A.REGULAR_UPDATES</a> by requiring the manufacturer to provide timely firmware updates and administrators to apply
+    					use.</td></tr><tr class="major-row"><td rowspan="1"><a href="#A.REGULAR_UPDATES">A.REGULAR_​UPDATES</a></td><td><a href="#OE.UPDATES">OE.UPDATES</a></td><td><a href="#OE.UPDATES">OE.UPDATES</a> upholds <a href="#A.REGULAR_UPDATES">A.REGULAR_UPDATES</a> by requiring the manufacturer to provide timely firmware updates and administrators to apply
     					them.</td></tr><tr class="major-row"><td rowspan="1"><a href="#A.SUPPLY_CHAIN_SECURITY">A.SUPPLY_​CHAIN_​SECURITY</a></td><td><a href="#OE.SUPPLY_CHAIN">OE.SUPPLY_​CHAIN</a></td><td><a href="#OE.SUPPLY_CHAIN">OE.SUPPLY_CHAIN</a> upholds <a href="#A.SUPPLY_CHAIN_SECURITY">A.SUPPLY_CHAIN_SECURITY</a> by requiring the manufacturer to ensure that <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> components are not compromised at construction
     					and that the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> is not compromised before delivery.</td></tr><tr class="major-row"><td rowspan="1"><a href="#A.TRUSTED_ADMIN">A.TRUSTED_​ADMIN</a></td><td><a href="#OE.TRUSTED_ADMIN">OE.TRUSTED_​ADMIN</a></td><td><a href="#OE.TRUSTED_ADMIN">OE.TRUSTED_ADMIN</a> upholds <a href="#A.TRUSTED_ADMIN">A.TRUSTED_ADMIN</a> by requiring the administrator to administer the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> in compliance with enterprise security
     					policy.</td></tr></table>
@@ -2631,9 +2632,7 @@ The following sections list Common Criteria and technology terms used in this do
 	 			</span></div></div></div>
 	 		
 	 	<div class="activity_pane hide"><div class="activity_pane_header"><a onclick="toggle(this);return false;" href="#"><span class="activity_pane_label"> Evaluation Activities </span><span class="toggler"></span></a></div><div class="activity_pane_body"><div class="element-activity-header"><a href="#FAU_STG.1.1">FAU_STG.1.1</a></div>
-	 				<div class="eacategory"><abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr></div><div class="ea">
-	 					The evaluator shall examine the <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> to ensure it describes the means by which the audit data are transferred to the external audit
-	 					server.<p></p>
+	 				<div class="eacategory"><abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr></div><div class="ea">	 					
 	 					For <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr>, the evaluator shall examine the <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> to determine that it:<ul>
 	 						<li>Identifies the storage location or locations used for <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> audit records.</li> 
 	 						<li>Describes how stored <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> audit records are protected from unauthorized modification.</li> 
@@ -2655,10 +2654,8 @@ The following sections list Common Criteria and technology terms used in this do
 	 					transfer mechanism is periodic or continuous, and what happens in the event of a loss of connectivity. 
 	 				</div>
 	 				<div class="eacategory">Tests</div><div class="ea">
-	 					If "trusted channel" is selected above, testing of the trusted channel mechanism itself is to be performed as specified in the 
-	 					evaluation activities for <a href="#FTP_ITC.1">FTP_ITC.1</a>. In addition, the evaluator must perform the
-	 					following tests
-	 					
+	 					If "transmit the generated audit data to an external..." is selected above, testing of the trusted channel mechanism itself is to be performed as
+	 					specified in the evaluation activities for <a href="#FTP_ITC.1">FTP_ITC.1</a>. In addition, the evaluator must perform the following tests.	 					
 	 					<span class="testlist-"><ul><li class="test-"><a id="_t_11" class="defined" href="#_t_11">Test FAU_STG.1.1:1</a>:<br/>The evaluator shall establish a session between the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> and the audit server according to the configuration guidance provided. 
 	 					The evaluator shall then examine the traffic that passes between the audit server and the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> during several activities of the 
 	 					evaluator’s choice designed to generate audit data to be transferred to the audit server. The evaluator shall observe that these
@@ -4124,7 +4121,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
 						
 					<div class="eacategory"><abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr></div><div class="ea"><div class="ea">The evaluator shall examine the <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> to determine that it lists the security attributes in <a href="#FMT_MSA.1.1">FMT_MSA.1.1</a>, the default value of each, and the role that
 							can change it.<p></p>
-							The evaluator shall confirm that the <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> describes the allowed values for each of the attributes.</div></div><div class="eacategory">Guidance</div><div class="ea"><div class="ea">The evaluator shall examine the guidance documentation to confirm that it describes the default value of each security attribute and how the administrator specifies alternative initial values, as required by <a href="#FMT_MSA.3.2">FMT_MSA.3.2</a></div></div><div class="eacategory">Tests</div><div class="ea"><div class="ea">The evaluator shall attempt to modify each listed security attribute as a non-administrator and confirm that the attempt fails. The evaluator shall then confirm that on a <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> with no administrator-defined rules, no traffic is forwarded.</div></div></div></div></div>
+							The evaluator shall confirm that the <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> describes the allowed values for each of the attributes.</div></div><div class="eacategory">Guidance</div><div class="ea"><div class="ea">The evaluator shall examine the guidance documentation to confirm that it describes the default value of each security attribute and how the administrator specifies alternative initial values, as required by <a href="#FMT_MSA.3.2">FMT_MSA.3.2</a>.</div></div><div class="eacategory">Tests</div><div class="ea"><div class="ea">The evaluator shall attempt to modify each listed security attribute as a non-administrator and confirm that the attempt fails. The evaluator shall then confirm that on a <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> with no administrator-defined rules, no traffic is forwarded.</div></div></div></div></div>
       	
 		<div class="comp" id="FMT_SMF.1"><h4>FMT_SMF.1 Specification of Management Functions</h4>
 			<div class="element"><div class="reqid" id="FMT_SMF.1.1"><a href="#FMT_SMF.1.1" class="abbr">FMT_SMF.1.1</a></div><div class="reqdesc">The <abbr class="dyn-abbr"><a href="#abbr_TSF">TSF</a></abbr> shall be capable of performing the following management functions: [<p></p>
@@ -5358,7 +5355,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
     </span><span class="note">This requirement may be met with the configuration of either
 	    				text or an image containing the text of the desired message. The <abbr class="dyn-abbr"><a href="#abbr_TSF">TSF</a></abbr> must minimally
 	    				display this information at startup but may also display the information at every
-	    				unlock. The banner is configured according to <a href="#FMT_SMF.1">FMT_SMF.1</a> function 22.<a href="#mf-access-banner">22</a>.<p></p>
+	    				unlock. The banner is configured according to <a href="#FMT_SMF.1">FMT_SMF.1</a><a href="#mf-access-banner">22</a>.<p></p>
 	    				This requirement is intended to apply to interactive sessions between a human
 	    				administrator and a <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr>. <abbr class="dyn-abbr"><a href="#abbr_IT">IT</a></abbr> entities establishing connections or programmatic
 	    				connections (e.g., remote procedure calls over a network) are not required to be
@@ -7277,7 +7274,8 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
     			<div class="appnote"><span class="note-header">Application
       Note:
     </span><span class="note">
-    				Rules may be preconfigured by the developer, provided they are documented in the guidance and can be changed only through the management functions in FMT_SFM.1.
+    				Rules may be preconfigured by the developer, provided they are documented in the guidance and can be changed only through the management functions in
+    				<a href="#FMT_SMF.1">FMT_SMF.1</a>.
     			</span></div></div></div>
     		<div class="element"><div class="reqid" id="FPF_RUL_EXT.1.2"><a href="#FPF_RUL_EXT.1.2" class="abbr">FPF_RUL_EXT.1.2</a></div><div class="reqdesc">
     				The <abbr class="dyn-abbr"><a href="#abbr_TSF">TSF</a></abbr> shall allow the definition of packet filtering rules using the following network protocols and protocol fields: [<i>
@@ -8286,7 +8284,12 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
 					This <abbr class="dyn-abbr"><a href="#abbr_SFR">SFR</a></abbr> must be included in the <abbr class="dyn-abbr"><a href="#abbr_ST">ST</a></abbr> if asymmetric key generation is used by the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> itself to support or implement <abbr class="dyn-abbr"><a href="#abbr_PP">PP</a></abbr>-specified security functionality.<p></p>
 					This <abbr class="dyn-abbr"><a href="#abbr_SFR">SFR</a></abbr> must also be claimed in the <abbr class="dyn-abbr"><a href="#abbr_ST">ST</a></abbr> if <a href="#FCS_CKM_EXT.7">FCS_CKM_EXT.7</a>, <a href="#FCS_COP.1/KeyEncap">FCS_COP.1/KeyEncap</a>, or <a href="#FCS_COP.1/SigGen">FCS_COP.1/SigGen</a> is claimed.<p></p>
 					
-					This <abbr class="dyn-abbr"><a href="#abbr_SFR">SFR</a></abbr> must also be claimed if "<i><abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr>-protected <abbr class="dyn-abbr"><a href="#abbr_HTTPS">HTTPS</a></abbr>...</i>" is selected in <a href="#FTP_TRP.1">FTP_TRP.1</a>, or if "<i>a <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> peer</i>," "<i>an IPsec peer</i>," or						"<i>mutually authenticated <abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr> in acordance...</i>" is selected in <a href="#FTP_ITC.1.1">FTP_ITC.1.1</a>.<p></p>
+					This <abbr class="dyn-abbr"><a href="#abbr_SFR">SFR</a></abbr> must also be claimed if "<i><abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr>-protected <abbr class="dyn-abbr"><a href="#abbr_HTTPS">HTTPS</a></abbr>...</i>" is selected in <a href="#FTP_TRP.1">FTP_TRP.1</a>, or if "<i>a <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> peer</i>," "<i>an IPsec peer</i>," or						"<i>mutually authenticated <abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr> in accordance...</i>" is selected in <a href="#FTP_ITC.1.1">FTP_ITC.1.1</a>.<p></p>
+					
+					If "<i>a <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> peer</i>" is selected in <a href="#FTP_ITC.1.1">FTP_ITC.1.1</a>, the <abbr class="dyn-abbr"><a href="#abbr_ST">ST</a></abbr> author must select ML-KEM, and must also select ML-DSA if "<i>generated by the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> during
+					tunnel-1 provisioning</i>" is selected in <a href="#FTP_PRO.2.2">FTP_PRO.2.2</a>. <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> key generation uses no other algorithm. ML-KEM-1024 key pairs for <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> are generated within 
+					the <abbr class="dyn-abbr"><a href="#abbr_EU">EU</a></abbr> for each key encapsulation, are ephemeral, and are never exported. If the ML-DSA-87 key pair is injected or imported, the <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> describes how the
+					private key is protected from manufacture or import until use (<a href="#FPT_KST_EXT.1">FPT_KST_EXT.1</a>), and import is covered by <a href="#FDP_ITC_EXT.1">FDP_ITC_EXT.1</a>. <a href="#FCS_CKM.6/PFED">FCS_CKM.6/PFED</a> must also be claimed.
 					
 					For RSA the choice of the modulus implies the resulting key sizes of the public and private keys generated using the specified
 					standard methods. RSA key generation with modulus size 2048 bits is no longer permitted by CNSA.<p></p>					
@@ -11197,7 +11200,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
       			The <abbr class="dyn-abbr"><a href="#abbr_TSF">TSF</a></abbr> shall provide a communication channel between itself and [<b>selection</b>: <ul><li style=""><span class="selectable-content" id="macsec-peer">a MACsec peer</span></li><li style=""><span class="selectable-content" id="pfed-peer">a <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> peer</span></li><li style=""><span class="selectable-content" id="sel-ipsec-peer">an IPsec peer</span></li><li style=""><span class="selectable-content" id="wlan-peer">a WLAN peer</span></li><li style=""><span class="selectable-content" id="audit-svr">an audit server</span></li><li style=""><span class="selectable-content" id="update-svr">an update server</span></li><li style=""><span class="selectable-content" id="remote-mgmt-station">a remote management station</span></li><li style=""><span class="selectable-content" id="_s_544">[<b>assignment</b>: 
      <span class="assignable-content">other trusted <abbr class="dyn-abbr"><a href="#abbr_IT">IT</a></abbr> entities</span>]</span></li></ul>] using [<b>selection</b>: <ul><li style=""><span class="selectable-content" id="macsec-in-accord">MACsec in accordance with the <abbr class="dyn-abbr"><a href="#abbr_PP-Module">PP-Module</a></abbr> for MACsec Ethernet Encryption </span></li><li style=""><span class="selectable-content" id="mutually-auth-tls">mutually authenticated <abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr> in accordance with the Functional Package for Transport Layer Security (<abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr>),
       					version 	2.1</span></li><li style=""><span class="selectable-content" id="_s_547"><abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> in accordance with <a href="#FTP_PRO.1">FTP_PRO.1</a>, <a href="#FTP_PRO.2">FTP_PRO.2</a>, and <a href="#FTP_PRO.3">FTP_PRO.3</a>.</span></li><li style=""><span class="selectable-content" id="ipsec-vpn-client">IPsec in accordance with <abbr class="dyn-abbr"><a href="#abbr_PP-Module">PP-Module</a></abbr> for VPN Client</span></li><li style=""><span class="selectable-content" id="_s_549">WLAN as implemented by 802.11, 802.1X, and <abbr class="dyn-abbr"><a href="#abbr_EAP">EAP</a></abbr>-TLS in accordance with the [<abbr class="dyn-abbr"><a href="#abbr_PP-Module">PP-Module</a></abbr> for Wireless LAN Clients, version
-      					2.0]</span></li><li style=""><span class="selectable-content" id="_s_550">[<b>assignment</b>: 
+      					1.0]</span></li><li style=""><span class="selectable-content" id="_s_550">[<b>assignment</b>: 
      <span class="assignable-content">other protocol</span>]</span></li></ul>] that is logically distinct from other communication channels and provides assured identification of its endpoints and protection
       			of channel data from modification or disclosure.      			
       		</div></div>
@@ -11217,8 +11220,8 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
       			For each trusted channel protocol selected in <a href="#FTP_ITC.1.1">FTP_ITC.1.1</a>, the <abbr class="dyn-abbr"><a href="#abbr_ST">ST</a></abbr> author must make the CNSA 2.0 selections that the corresponding <abbr class="dyn-abbr"><a href="#abbr_PP-Module">PP-Module</a></abbr>
       			provides: ML-KEM-1024 for key establishment and ML-DSA-87 for peer authentication.<p></p>
       			
-      			If "<i>an IPsec peer</i>," "<i>a <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> peer</i>," or "<i>mutually authenticated <abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr> in accordance...</i>" is selected, <a href="#FCS_CKM.1/AKG">FCS_CKM.1/AKG</a> should be
-      			claimed"
+      			If "<i>an IPsec peer</i>," "<i>a <abbr class="dyn-abbr"><a href="#abbr_PFED">PFED</a></abbr> peer</i>," or "<i>mutually authenticated <abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr> in accordance...</i>" is selected, <a href="#FCS_CKM.1/AKG">FCS_CKM.1/AKG</a> must be
+      			claimed.
       		</span></div></div></div>
       	
       	 
@@ -11605,7 +11608,7 @@ The <abbr class="dyn-abbr"><a href="#abbr_TSS">TSS</a></abbr> states where filte
     				communications with the <abbr class="dyn-abbr"><a href="#abbr_TOE">TOE</a></abbr> by remote administrators is performed over this path. The data passed in this trusted communication channel are
     				encrypted as defined by the protocol chosen in the first selection in <a href="#FTP_TRP.1">FTP_TRP.1</a>.<p></p>  
     				
-    				If "<i><abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr>-protecgted <abbr class="dyn-abbr"><a href="#abbr_HTTPS">HTTPS</a></abbr></i>" is selected, <a href="#FCS_CKM.1/AKG">FCS_CKM.1/AKG</a> should be claimed"
+    				If "<i><abbr class="dyn-abbr"><a href="#abbr_TLS">TLS</a></abbr>-protected <abbr class="dyn-abbr"><a href="#abbr_HTTPS">HTTPS</a></abbr></i>" is selected, <a href="#FCS_CKM.1/AKG">FCS_CKM.1/AKG</a> must be claimed.
     			</span></div></div></div>
     		
     		
