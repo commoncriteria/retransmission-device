@@ -3171,6 +3171,7 @@
 					tunnel-1 provisioning</h:i>" is selected in FTP_PRO.2.2. PFED key generation uses no other algorithm. ML-KEM-1024 key pairs for PFED are generated within 
 					the EU for each key encapsulation, are ephemeral, and are never exported. If the ML-DSA-87 key pair is injected or imported, the TSS describes how the
 					private key is protected from manufacture or import until use (FPT_KST_EXT.1), and import is covered by FDP_ITC_EXT.1. FCS_CKM.6/PFED must also be claimed.
+					<h:p/>
 					
 					For RSA the choice of the modulus implies the resulting key sizes of the public and private keys generated using the specified
 					standard methods. RSA key generation with modulus size 2048 bits is no longer permitted by CNSA.<h:p/>					
@@ -11886,7 +11887,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 	    			<note role="application">This requirement may be met with the configuration of either
 	    				text or an image containing the text of the desired message. The TSF must minimally
 	    				display this information at startup but may also display the information at every
-	    				unlock. The banner is configured according to FMT_SMF.1<xref
+	    				unlock. The banner is configured according to FMT_SMF.1, <xref
 	    					to="mf-access-banner"/>.<h:p/>
 	    				This requirement is intended to apply to interactive sessions between a human
 	    				administrator and a TOE. IT entities establishing connections or programmatic
