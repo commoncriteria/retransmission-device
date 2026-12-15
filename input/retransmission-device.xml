@@ -3641,7 +3641,7 @@
 					</Tests>				
 				</aactivity>
 			</f-element>
-			<audit-event table="sel-based"/>
+			<audit-event/>
 		</f-component>
 
 		<!-- FCS_CKM.2 -->
@@ -3919,7 +3919,7 @@
 					</Tests>
 				</aactivity>
 			</f-element>
-			<audit-event table="sel-based"/>
+			<audit-event/>
 		</f-component>
 		
 		<f-component name="Timing and Event of Cryptographic Key Destruction" cc-id="fcs_ckm.6" iteration="PFED" status="feat-based">
@@ -4179,7 +4179,7 @@
 					</Tests>
 				</aactivity>
 			</f-element>
-			<audit-event/>
+			<audit-event table="sel-based"/>
 		</f-component>
 		
 		<!-- FCS_COP.1/AEAD Cryptographic Operation – Authenticated Encryption with Associated Data -->	
@@ -4628,7 +4628,7 @@
 					</Tests>
 				</aactivity>
 			</f-element>
-        	<audit-event table="sel-based"/>
+        	<audit-event/>
         </f-component> 
 	      
 	      
@@ -6255,7 +6255,7 @@
 					</Tests>
 				</aactivity>
 			</f-element>
-			<audit-event/>
+			<audit-event table="feat-based"/>
 		</f-component> 
 		
 		
@@ -7288,7 +7288,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 						</Tests>
 					</aactivity>
 				</f-element>
-				<audit-event/>								
+				<audit-event table="feat-based"/>								
 			</f-component>			
 		</section>
 		
@@ -7756,7 +7756,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 						If "<h:i>support for cryptographic mutual authentication using ML-DSA-87...</h:i>" is selected, the intent is to ensure that the TOE supports a
 						PFED authentication model consisting of both a cryptographic peer-authentication mechanism and, where claimed, an additional
 						user-activation mechanism. <h:p/>
-						If "<h:i>support for cryptographic mutual authentication using ML-DSA-87 and activation using password, PIN, or CIK</h:i>," is selected, the TSS
+						If "<h:i>support for cryptographic mutual authentication using ML-DSA-87 and activation using...</h:i>," is selected, the TSS
 						identifies which activation credential (PIN, CIK, or hardware-bound credential) the TOE supports. The TSS should also describe when that mechanism is
 						used in the PFED lifecycle and how it relates to session bring-up or protected operation.<h:p/>
 						Mutual authentication using the ML-DSA key pair only authenticates an EU-to-EU association. This does not authenticate the user in
@@ -7832,7 +7832,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 									claimed PFED mutual-authentication function and verify that the TOE supports cryptographic mutual authentication using
 									ML-DSA-87, consistent with the TSS and guidance.</test> 
 								<test>[Conditional on PFED] Additional user-activation mechanism supported: If the TOE claims an additional user-activation mechanism, the
-									evaluator shall verify that the TOE supports the selected mechanism, namely a PIN, a CIK, or a hardware-bound credential consistent with the\										TSS and guidance.</test>
+									evaluator shall verify that the TOE supports the selected mechanism, namely a PIN, a CIK, or a hardware-bound credential consistent with the										TSS and guidance.</test>
 								<test>[Conditional on PFED] No unclaimed additional mechanism relied upon: If the ST selects no other mechanism, the evaluator shall verify that the
 									TOE does not rely on an additional claimed user-activation mechanism to satisfy this SFR.</test>
 								<test>[Conditional on PFED] Claimed mechanism set consistency: If both the cryptographic mutual-authentication mechanism and a user-activation
@@ -7910,7 +7910,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 						</Tests>
 					</aactivity>
 				</f-element>
-				<audit-event table="sel-based"/>
+				<audit-event/>
 			</f-component>
 		
 			<ext-comp-def fam-id="FIA_UAU_EXT" title="User Authentication">
@@ -9562,7 +9562,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     				</Tests>
     			</aactivity>
     		</f-element>
-    		<audit-event/>   		
+				<audit-event table="sel-based"/>   		
     		
     	</f-component>
     
@@ -10873,7 +10873,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     		
     		<f-element>
     			<title>The TSF shall start a reaper timer when a transaction begins and shall stop or disable the reaper timer only when the transaction
-    				completes, aborts, fails, or transitions to the recovery or fail-secure state selected in FPT_TRAN_EXT.1.5/PFED.</title>
+    				completes, aborts, fails, or transitions to the state selected in FPT_TRAN_EXT.1.5/PFED.</title>
     		</f-element>
     		
     		<f-element>
@@ -10883,7 +10883,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     		
     		<f-element>
     			<title>The TSF shall permit a subsequent transaction only after cryptographic state, protocol state, and transaction state from the completed, 
-    				aborted, failed, or reaped transaction have been cleaned up in accordance with the applicable PFED SFRs.</title>
+    				aborted, failed, or reaped transaction have been cleaned up.</title>
     		</f-element>
     		
     	</f-component>
@@ -10922,7 +10922,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     		<f-element id="fdp-tran-ext-1e4">
     			<title>
     				The TSF shall start a reaper timer when a <h:b>PFED</h:b> transaction begins and shall stop or disable the reaper timer only when the transaction
-    				completes, aborts, fails, or transitions to the recovery or fail-secure state selected in FPT_TRAN_EXT.1.5/PFED.
+    				completes, aborts, fails, or transitions to the <h:b>recovery or fail-secure</h:b> state selected in FPT_TRAN_EXT.1.5/PFED.
     			</title>
     		</f-element>
     		<f-element id="fdp-tran-ext-1e5">
@@ -10939,7 +10939,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     		<f-element id="fdp-tran-ext-1e6">
     			<title>
     				The TSF shall permit a subsequent <h:b>PFED</h:b> transaction only after cryptographic state, protocol state, and transaction state from the completed, 
-    				aborted, failed, or reaped transaction have been cleaned up in accordance with the applicable PFED SFRs.
+    				aborted, failed, or reaped transaction have been cleaned up <h:b>in accordance with the applicable PFED SFRs</h:b>.
     			</title> 
     			<note role="application">
     				This SFR must be included if FTP_PRO.1.1 is claimed.<h:p/>
@@ -11259,7 +11259,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     					<selectable id="sel-tud1-auth-update">an authenticated firmware update mechanism as described in FPT_TUD_EXT.2</selectable>
     					<selectable id="sel-tud1-unauth-update">a delayed-authentication firmware update mechanism as described in FPT_TUD_EXT.3</selectable>					
     					<selectable id="sel-tud1-local-update">a secure local firmware update mechanism described in FPT_TUD_EXT.4</selectable>
-    				</selectables> and shall obtain updates <selectables>
+    				</selectables> and shall obtain updates <selectables linebreak="yes">
     					<selectable>by local means</selectable>
     					<selectable>from an update server over a trusted channel as specified in FTP_ITC.1</selectable>
     				</selectables>.
