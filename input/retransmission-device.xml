@@ -470,7 +470,7 @@
 			<sec:Platform_and_Operational_Environment_Enforcement>
 			The TOE enforces platform separation such that the following is true:<h:ul>
 			<h:li>The EU and CU do not share computation infrastructure.</h:li>
-			<h:li>The EU and CU are connected only by the dedicated intercomponent link specified in FPT_SKP_EXT.1.4.</h:li>
+			<h:li>The EU and CU are connected only by the dedicated intercomponent link specified in FPT_SEP_EXT.1.4.</h:li>
 			<h:li>The link is stateless and connectionless, carries framed messages only, and gives the CU no access to EU memory.</h:li>
 			<h:li>Only the EU acts as bus master on the link.</h:li>
 			</h:ul>
@@ -582,8 +582,8 @@
 			</h:ul>
 			
 			Each device is a separate TOE, providing inner and outer layers of encryption.<h:ol type="a">
-			<h:li>The other device is an EU-only TOE.</h:li> 
-			<h:li>The outer device is an HWS-ERD, as seen in Figure 5.</h:li>
+			<h:li>The inner device is an EU-only TOE.</h:li> 
+			<h:li>The outer device is an  EU-only TOE or an HWS-ERD, as seen in Figure 5.</h:li>
 			</h:ol>			
 			<figure entity="images/Optional deployment two EUs in series.png" title="Optional deployment: Two EUs in Series (Outer Device an EU-only TOE or an HWS-ERD" id="optdepltwoeu"/>
 		</sec:EU-Only_Physical_Boundary>
@@ -1421,7 +1421,7 @@
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
 					<h:td style="text-align: center"></h:td>
-					<h:td style="text-align: center">SB</h:td>
+					<h:td style="text-align: center">M</h:td>
 					<h:td>Mandatory for PFED ("a PFED peer" selected in FTP_ITC.1.1).</h:td>
 				</h:tr>
 				
@@ -2474,39 +2474,38 @@
 	 					<h:li>Subject <h:b>and object</h:b> identity (if applicable)</h:li>
 	 					<h:li>The outcome (success or failure) of the event</h:li>
 	 					<h:li>For each auditable event type, based on the auditable event definitions of the functional components included in the PP, PP-Module, functional
-	 						package or ST, [<h:i><refinement>Additional information defined in <xref to="at-mandatory"/></refinement></h:i>]</h:li>
+	 						package or ST, [<h:i><refinement>Additional information defined in <xref g="t-audit-mandatory"/></refinement></h:i>]</h:li>
 	 					<h:li><refinement><selectables linebreak="yes">
-	 						<selectable>Additional information defined in <xref to="at-objective"/> for Objective SFRs</selectable>
-	 						<selectable>Additional information defined in <xref to="at-feat-based"/> for Implementation-Dependent SFRs</selectable>	 						
-	 						<selectable>Additional information defined in <xref to="at-sel-based"/> for Selection-Based SFRs</selectable>
+	 						<selectable>Additional information defined in <xref g="t-audit-objective"/> for Objective SFRs</selectable>
+	 						<selectable>Additional information defined in <xref g="t-audit-feat-based"/> for Implementation-Dependent SFRs</selectable>	 						
+	 						<selectable>Additional information defined in <xref g="t-audit-sel-based"/> for Selection-Based SFRs</selectable>
 	 						<selectable>Additional information defined in the audit table for the <xref to="tls"/></selectable>
 	 						<selectable>Additional information defined in the audit table for the <xref to="X509"/></selectable>
 	 						<selectable exclusive="yes">no other information</selectable>
 	 					</selectables>.</refinement></h:li>	 					
 	 				</h:ol>.
 	 			</title>		
-	 			<note role="application">
-	 				
+	 			<note role="application">	 				
 	 				Additional audit events will apply to the TOE depending on the optional and
-	 				selection-based requirements adopted from Annex A, Annex B, PP-Module(s), and
-	 				functional package(s). For all SFRs included in the ST, the ST must include the
-	 				relevant additional auditable events specified in Table 10 for optional SFRs, Table
-	 				11 for selection-based SFRs, the claimed PP-Module(s), and the claimed functional
-	 				package(s). All audit events defined in Table 2 have to be included in the ST as they
-	 				are mandatory.<h:p/>
+	 				selection-based requirements adopted from Appendix A, Appendix B, PP-Modules, and
+	 				functional packages. For all SFRs included in the ST, the ST must include the
+	 				relevant additional auditable events specified in Table 7 for objective SFRs, Table 8 
+	 				for implementation-dependent SFRs, Table 10 for selection-based SFRs, the claimed 
+	 				PP-Modules, and the claimed functional packages. All audit events defined in Table 2
+	 				have to be included in the ST as they are mandatory.<h:p/>
 	 			</note>
 	 			<aactivity>
 	 				<TSS>
 	 					For the administrative task of generating/import of, changing, or deleting of
-	 					cryptographic keys as defined in FAU_GEN.1.1c, the TSS shall identify what
+	 					cryptographic keys as part of "All administrative actions" in FAU_GEN.1.1, the TSS shall identify what
 	 					information is logged to identify the relevant key.<h:p/>
 	 					
 	 					For an HWS-ERD TOE, the evaluator shall examine the TSS to ensure that it
 	 					describes which of the overall required auditable events defined in FAU_GEN.1.1
 	 					are generated and recorded by which TOE components. The evaluator shall
 	 					ensure that this mapping of audit events to TOE components accounts for, and is
-	 					consistent with, information provided in Table 1, as well as events in Tables 2,
-	 					11, and 12 (where applicable to the overall TOE). This includes that the
+	 					consistent with the mapping of SFRs to TOE components in the ST, as well as events 
+	 					in Tables 2, 7, 8, and 10 (where applicable to the overall TOE). This includes that the
 	 					evaluator shall confirm that all components defined as generating audit
 	 					information for a particular SFR should also contribute to that SFR as defined in
 	 					the mapping of SFRs to TOE components, and that the audit records generated
@@ -2538,7 +2537,7 @@
 	 					administrative commands, including subcommands, scripts, and configuration
 	 					files, are related to the configuration (including enabling or disabling) of the
 	 					mechanisms implemented in the TOE that are necessary to enforce the
-	 					requirements specified in the cPP. The evaluator shall document the
+	 					requirements specified in this PP. The evaluator shall document the
 	 					methodology or approach taken while determining which actions in the
 	 					administrative guide are related to TSF data related to configuration changes.
 	 					The evaluator may perform this activity as part of the activities associated with
@@ -2688,14 +2687,7 @@
 	 				for implementing the trusted channel must be selected in FTP_ITC.1.1.	 				
 	 			</note>
 	 			<aactivity level="element">
-	 				<TSS>	 					
-	 					For PFED, the evaluator shall examine the TSS to determine that it:<h:ul>
-	 						<h:li>Identifies the storage location or locations used for PFED audit records.</h:li> 
-	 						<h:li>Describes how stored PFED audit records are protected from unauthorized modification.</h:li> 
-	 						<h:li>Describes how stored PFED audit records are protected from unauthorized deletion.</h:li> 
-	 						<h:li>Identifies the TOE roles, services, or internal processes that are authorized to modify, rotate, archive, export, or delete
-	 							PFED audit records.</h:li> 
-	 					</h:ul>
+	 				<TSS>
 	 					The evaluator shall examine the TSS to ensure it states the amount of audit data the TOE can store locally and the action the TOE takes
 	 					when local audit storage is full. For PFED, the evaluator shall examine the TSS to determine that it identifies the storage location or
 	 					locations used for PFED audit records. If "<h:i>transmit the generated audit data to an external...</h:i>" is selected, the evaluator
@@ -2966,7 +2958,7 @@
 			All cryptographic algorithms in this PP are CNSA 1.0 or CNSA 2.0 compliant. The TOE must support CNSA 2.0 algorithms (AES-256, SHA-384 or SHA-512,
 			ML-KEM-1024, ML-DSA-87, LMS, and XMSS) for each security function for which this PP, a claimed PP-Module, or a claimed Functional Package provides
 			one. CNSA 1.0 algorithms (RSA with a modulus of 3072 bits or more, finite-field Diffie-Hellman with 3072-bit or larger groups, and ECDH or ECDSA on
-			P-384) may be claimed in addtion during the transition to CNSA 2.0.
+			P-384) may be claimed in addition during the transition to CNSA 2.0.
 		<!-- FCS_CKM_EXT.1 -->
 		<ext-comp-def fam-id="FCS_CKM_EXT" title="Cryptographic Key Management">
 			<fam-behavior>This family defines requirements for management of cryptographic keys that are not addressed by FCS_CKM in CC Part 2.
@@ -4187,7 +4179,7 @@
 					</Tests>
 				</aactivity>
 			</f-element>
-			<audit-event table="feat-based"/>
+			<audit-event/>
 		</f-component>
 		
 		<!-- FCS_COP.1/AEAD Cryptographic Operation – Authenticated Encryption with Associated Data -->	
@@ -6046,7 +6038,7 @@
 								<selectable>ISO/IEC 18033-3:2010 (Subclause 5.2)</selectable> 
 								<selectable>FIPS PUB 197</selectable></selectables> [AES]<h:p/><selectables>
 									<selectable>ISO/IEC 10116:2017 (Clause 10)</selectable> 
-									<selectable>NIST SP 800-38A</selectable></selectables> [CBC]
+									<selectable>NIST SP 800-38A</selectable></selectables> [CTR]
 							</col>
 						</selectable>
 						
@@ -6263,7 +6255,7 @@
 					</Tests>
 				</aactivity>
 			</f-element>
-			<audit-event table="sel-based"/>
+			<audit-event/>
 		</f-component> 
 		
 		
@@ -6642,7 +6634,7 @@
 					</Tests>
 				</aactivity>
 			</f-element>
-			<audit-event table="sel-based">
+			<audit-event>
 				<audit-event-descr>Failure of the randomization process</audit-event-descr>
 				<audit-event-info>None</audit-event-info>
 			</audit-event>
@@ -7296,7 +7288,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 						</Tests>
 					</aactivity>
 				</f-element>
-				<audit-event table="sel-based"/>								
+				<audit-event/>								
 			</f-component>			
 		</section>
 		
@@ -7518,7 +7510,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 						</Tests>
 					</aactivity>
 				</f-element>
-				<audit-event table="sel-based">
+				<audit-event>
 					<audit-event-descr>Failed attempt at administrator authentication</audit-event-descr>
 					<audit-event-info>None</audit-event-info>
 				</audit-event>
@@ -7764,9 +7756,9 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 						If "<h:i>support for cryptographic mutual authentication using ML-DSA-87...</h:i>" is selected, the intent is to ensure that the TOE supports a
 						PFED authentication model consisting of both a cryptographic peer-authentication mechanism and, where claimed, an additional
 						user-activation mechanism. <h:p/>
-						If the ST author selects "<h:i>user activation using password, PIN, or CIK</h:i>," the TSS should identify exactly which
-						of those activation mechanisms is supported by the TOE. The TSS should also describe when that mechanism is used in the PFED lifecycle
-						and how it relates to session bring-up or protected operation.<h:p/>
+						If "<h:i>support for cryptographic mutual authentication using ML-DSA-87 and activation using password, PIN, or CIK</h:i>," is selected, the TSS
+						identifies which activation credential (PIN, CIK, or hardware-bound credential) the TOE supports. The TSS should also describe when that mechanism is
+						used in the PFED lifecycle and how it relates to session bring-up or protected operation.<h:p/>
 						Mutual authentication using the ML-DSA key pair only authenticates an EU-to-EU association. This does not authenticate the user in
 						possession of the EU. A user supplied credential can be combined with the ML-DSA-87 mutual authentication or supplied in establishing
 						any subsequent session after an ML-DSA-87 mutual authentication has happened at least once.<h:p/>
@@ -7798,10 +7790,11 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 								<h:li>Identifies the PFED authentication mechanisms supported by the TOE under this requirement.</h:li> 
 								<h:li>States that the TOE supports cryptographic mutual authentication using ML-DSA-87. </h:li>  
 								<h:li>If an additional user-activation mechanism is claimed, identifies whether that mechanism is:<h:ul> 
-									<h:li>a password, </h:li>  
-									<h:li>PIN, </h:li>
-									<h:li>CIK, or </h:li>
-									<h:li>more than one of those, if the ST author instantiates the assignment accordingly. </h:li>  </h:ul></h:li>
+									<h:li>a PIN, </h:li>
+									<h:li>a CIK, </h:li>
+									<h:li>a hardware-bound credential, or </h:li>
+									<h:li>more than one of those</h:li>
+								</h:ul></h:li>
 								<h:li>If no other mechanism is selected, states that no additional authentication mechanism is claimed under this requirement.
 								</h:li>  
 								<h:li>Describes the PFED role or phase in which the ML-DSA-87 mutual-authentication mechanism is used. </h:li>
@@ -7837,30 +7830,23 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 							<testlist>
 								<test>[Conditional on PFED] ML-DSA-87 mutual-authentication mechanism supported: The evaluator shall invoke or otherwise cause the TOE to perform the
 									claimed PFED mutual-authentication function and verify that the TOE supports cryptographic mutual authentication using
-									ML-DSA-87, consistent with the TSS and guidance. This aligns with the posted PFED Configuration section session-setup
-									section.</test> 
+									ML-DSA-87, consistent with the TSS and guidance.</test> 
 								<test>[Conditional on PFED] Additional user-activation mechanism supported: If the TOE claims an additional user-activation mechanism, the
-									evaluator shall verify that the TOE supports the selected mechanism, namely password, PIN, or CIK, consistent with the TSS
-									and guidance. This aligns with the posted PFED bring-up and multi-factor activation section.</test>
+									evaluator shall verify that the TOE supports the selected mechanism, namely a PIN, a CIK, or a hardware-bound credential consistent with the\										TSS and guidance.</test>
 								<test>[Conditional on PFED] No unclaimed additional mechanism relied upon: If the ST selects no other mechanism, the evaluator shall verify that the
 									TOE does not rely on an additional claimed user-activation mechanism to satisfy this SFR.</test>
 								<test>[Conditional on PFED] Claimed mechanism set consistency: If both the cryptographic mutual-authentication mechanism and a user-activation
 									mechanism are claimed, the evaluator shall verify that the TOE supports both mechanisms in the PFED roles or phases
 									described in the TSS. </test>
 								<test>[Conditional on PFED] PFED Functional Test: Provision a pair of PFEDS A1 and B1. This will also create the credential needed by the user to
-									authenticate. Attempt to use the authentication method (password, PIN, CIK, etc) to complete a session. This should
-									succeed. Then attempt to use an incorrect value (password, PIN, CIK, etc). This should fail. </test>
+									authenticate. Attempt to use the activation credential (PIN, CIK, or hardware-bound credential) to complete a session. This should
+									succeed. Then attempt to use an incorrect value (PIN, CIK, or hardware-bound credential). This should fail. </test>
 							</testlist>
 							Where direct observation of low-level authentication processing is not practical, the evaluator may rely on observable TOE behavior,								supported test interfaces, traces, or developer evidence sufficient to determine that the claimed mechanism set is implemented.
 						</Tests>
 					</aactivity>
 				</f-element>
-				<audit-event table="sel-based">
-						<audit-event-descr><h:ul>
-							<h:li>Successful or failed PFED mutual authentication</h:li>
-							<h:li>Successful or failed PFED user activation, if claimed and audited</h:li>
-						</h:ul></audit-event-descr>					
-				</audit-event>
+				<audit-event/>
 			</f-component>
 		
 			<f-component id="sfr-fia-uau-7" cc-id="fia_uau.7" name="Protected Authentication Feedback">
@@ -8064,7 +8050,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 						<Tests/>
 					</aactivity>
 				</f-element>
-				<audit-event table="sel-based"> 
+				<audit-event> 
 					<audit-event-descr>All use of the authentication mechanism</audit-event-descr>
 					<audit-event-info>Provided user identity, origin of the attempt (e.g., console, remote IP address)</audit-event-info>
 				</audit-event> 
@@ -8317,9 +8303,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 							<O ref="A"/>
 							<X ref="U"/>
                             <app-note>
-								This function must be claimed if FIA_TRT_EXT.1 is claimed in the ST.<h:p/>
-								If authentication throttling policy is not configurable, then the administrator 
-								option should be denied.
+								This function must be claimed if the authentication throttling policy is configurable.
 							</app-note>
 						</management-function>
 
@@ -8453,11 +8437,8 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 								<depends on-sel="sel-rot2-user-det"/>
 							</O>
                             <app-note>
-								This function must be claimed if FPT_ROT_EXT.2 is claimed in the ST.<h:p/>
-								The administrator option must be selected if "<h:i>by express determination of an [administrator]</h:i>" is
-                            		selected in FPT_ROT_EXT.2.2<h:p/>
-								The user option must be selected if "<h:i>by express determination of an [user]</h:i>" is selected
-								in FPT_ROT_EXT.2.2.
+								This function must be claimed if "<h:i>by express determination of an [administrator]</h:i>" or "<h:i>by express determination of a 
+									[user]</h:i>" is selected in FPT_ROT_EXT.2.2.
 							</app-note>
 						</management-function>						
 						
@@ -8496,10 +8477,10 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 							<text>
 								Ability to zeroize all secret keys, credentials, certificates, and provisioning artifacts.
 							</text>
-							<O ref="A"/>
+							<M ref="A"/>
 							<X ref="U"/>
 							<app-note>
-								This function must be claimed if FCS_CKM.6 is claimed in the ST.
+								Mandatory because FCS_CKM.6 is mandatory.
 							</app-note>
 						</management-function>
 						
@@ -9581,7 +9562,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     				</Tests>
     			</aactivity>
     		</f-element>
-    		<audit-event table="feat-based"/>   		
+    		<audit-event/>   		
     		
     	</f-component>
     
@@ -9681,7 +9662,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     					hardware, the evaluator may use developer-provided test mechanisms or representative test configurations sufficient to exercise the claimed behavior.
     					The evaluator shall perform the following tests<h:p/>
     					<testlist>
-    						<test>Successful initialization to secure initial state: The evaluator shall initialize or power on the TOE in its claimed configuration and verify that the TOE completes initialization and establishes the TSF in the secure initial state described in the TSS. The evaluator shall verify that the TOE behavior is consistent with the applicable Table 2 properties claimed for the TOE.</test><h:p/>
+    						<test>Successful initialization to secure initial state: The evaluator shall initialize or power on the TOE in its claimed configuration and verify that the TOE completes initialization and establishes the TSF in the secure initial state described in the TSS. The evaluator shall verify that the TOE behavior is consistent with the applicable FPT_INI.1.2 properties claimed for the TOE.</test><h:p/>
     						<test>Initialization function integrity/authenticity protection: 
     					The evaluator shall attempt, using an appropriate developer-supported test method or representative test setup, to cause execution of a modified, substituted, or otherwise unauthentic initialization function. The evaluator shall verify that the TOE detects the condition and responds in accordance with FPT_INI.1.3 rather than establishing the TSF in a secure initial state.</test><h:p/>
     						<test>Failure of a required initialization property: 
@@ -10342,18 +10323,18 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 				
 				<f-element>
 					<title>
-						The TOE shall enter a secure recovery state upon detection of: <selectables>
-							<selectable>dead peer</selectable>
+						The TOE shall enter a secure recovery state upon detection of: <selectables>							
 							<selectable>session key divergence</selectable>
 							<selectable>failed rekey or recovery transaction</selectable>
 						</selectables>.
 					</title>
+				</f-element>	
+				<f-element>
+					<title>
+						During recovery, the TOE shall suppress all EUD traffic.
+					</title>
 				</f-element>
-				
 			</f-component>
-			
-			
-			
 			
 			<ext-comp-def title="Recovery Behavior" fam-id="FPT_RCV_EXT">
 				<fam-behavior>This family defines requirements for using a secure recovery state and suppressing traffic.</fam-behavior>				
@@ -10543,7 +10524,6 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     							<selectable>stop all execution</selectable>
     							<selectable>shut down, or</selectable>
     							<selectable id="sel-rot2-recovery">initiate a recovery process as specified in FPT_RVR_EXT.1</selectable>
-    							<selectable>skip all instructions that failed the integrity check and continue execution</selectable>
     						</selectables>
     						<selectables linebreak="yes">
     							<selectable>automatically</selectable>
@@ -10873,8 +10853,39 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     			FAU_GEN.1 Audit Data Generation (if auditable PFED transaction events are claimed)
     		</dependencies>
     	<f-element>
-    			<title>The TSF shall allow only one transaction at a time, prohibit nesting, and enforce a reaper timer.</title>
+    			<title>The TSF shall treat the following operations as transactions: <assignable>list of security-state-changing operations</assignable>.</title>
     		</f-element>
+    		
+    		<f-element>
+    			<title>The TSF shall ensure that no more than one transaction is active <selectables>
+    				<selectable>per peer association</selectable>
+    				<selectable>per session</selectable>
+    				<selectable>per TOE</selectable>
+    			</selectables>
+    			at any time.
+    			</title>
+    		</f-element>
+    		
+    		<f-element>
+    			<title>The TSF shall prevent an active transaction from initiating another transaction before the active transaction has completed, aborted, failed, or been
+    				reaped.</title>
+    		</f-element>
+    		
+    		<f-element>
+    			<title>The TSF shall start a reaper timer when a transaction begins and shall stop or disable the reaper timer only when the transaction
+    				completes, aborts, fails, or transitions to the recovery or fail-secure state selected in FPT_TRAN_EXT.1.5/PFED.</title>
+    		</f-element>
+    		
+    		<f-element>
+    			<title>Upon expiration of the reaper timer, the TSF shall <assignable>action that returns the TOE to a know secure state</assignable> and shall not permit
+    			user traffic using keying material, peer state, or control state from the incomplete transaction.</title>
+    		</f-element>
+    		
+    		<f-element>
+    			<title>The TSF shall permit a subsequent transaction only after cryptographic state, protocol state, and transaction state from the completed, 
+    				aborted, failed, or reaped transaction have been cleaned up in accordance with the applicable PFED SFRs.</title>
+    		</f-element>
+    		
     	</f-component>
     	
     	<f-component name="Transaction Control" cc-id="fpt_tran_ext.1" iteration="PFED" status="feat-based">
@@ -10910,7 +10921,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     		</f-element>
     		<f-element id="fdp-tran-ext-1e4">
     			<title>
-    				The TSF shall start a reaper timer when a PFED transaction begins and shall stop or disable the reaper timer only when the transaction
+    				The TSF shall start a reaper timer when a <h:b>PFED</h:b> transaction begins and shall stop or disable the reaper timer only when the transaction
     				completes, aborts, fails, or transitions to the recovery or fail-secure state selected in FPT_TRAN_EXT.1.5/PFED.
     			</title>
     		</f-element>
@@ -10927,7 +10938,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     		</f-element>
     		<f-element id="fdp-tran-ext-1e6">
     			<title>
-    				The TSF shall permit a subsequent PFED transaction only after cryptographic state, protocol state, and transaction state from the completed, 
+    				The TSF shall permit a subsequent <h:b>PFED</h:b> transaction only after cryptographic state, protocol state, and transaction state from the completed, 
     				aborted, failed, or reaped transaction have been cleaned up in accordance with the applicable PFED SFRs.
     			</title> 
     			<note role="application">
@@ -11245,13 +11256,12 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     		<f-element id="fpt-tud-ext-1e1">
     			<title>The TSF shall implement
     				<selectables linebreak="yes">
-    					<selectable id="sel-tud1-auth-update">an authenticated firmware update mechanism as 
-    						described in FPT_TUD_EXT.2</selectable>
-    					<selectable id="sel-tud1-unauth-update">a delayed-authentication firmware update mechanism as described in
-    						FPT_TUD_EXT.3</selectable>					
-    					<selectable id="sel-tud1-local-update">a secure local firmware update mechanism
-    						described in FPT_TUD_EXT.4</selectable>
-    					<selectable id="sel-local-means">by local means, retrieved from an update server over a trusted channel as specified in FTP_ITC.1</selectable>
+    					<selectable id="sel-tud1-auth-update">an authenticated firmware update mechanism as described in FPT_TUD_EXT.2</selectable>
+    					<selectable id="sel-tud1-unauth-update">a delayed-authentication firmware update mechanism as described in FPT_TUD_EXT.3</selectable>					
+    					<selectable id="sel-tud1-local-update">a secure local firmware update mechanism described in FPT_TUD_EXT.4</selectable>
+    				</selectables> and shall obtain updates <selectables>
+    					<selectable>by local means</selectable>
+    					<selectable>from an update server over a trusted channel as specified in FTP_ITC.1</selectable>
     				</selectables>.
     			</title>
     			<ext-comp-def-title>
@@ -11269,7 +11279,9 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     				then the ST author selects "<h:i>a delayed-authentication firmware update mechanism...</h:i>" and 
     				includes FPT_TUD_EXT.3 and FCS_COP.1/SigVer in the ST.<h:p/>
     				If TOE firmware is modifiable only through a local update requiring physical presence at the device,
-    				then the ST author must select "<h:i>a secure local firmware update mechanism...</h:i>" and include FPT_TUD_EXT.4 in the ST.
+    				then the ST author must select "<h:i>a secure local firmware update mechanism...</h:i>" and include FPT_TUD_EXT.4 in the ST.<h:p/>
+    				If "<h:i>from an update server over a trusted channel as specified in FTP_ITC.1</h:i>" is selected, then FTP_ITC.1 must be claimed with "<h:i>an update
+    					server</h:i>" selected in FTP_ITC.1.1 and "<h:i>firmware update retrieval</h:i>" selected in FTP_ITC.1.3.
     			</note>
     			<aactivity>
     				<TSS>
@@ -11280,7 +11292,8 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
     					If the ST author selects "<h:i>a delayed-authentication TOE firmware update mechanism...</h:i>," then this requirement is 
     					satisfied if FPT_TUD_EXT.3 is satisfied. <h:p/>
     					If the ST author selects "<h:i>a secure local TOE firmware update mechanism...</h:i>," then this requirement is 
-    					satisfied if FPT_TUD_EXT.4 is satisfied.
+    					satisfied if FPT_TUD_EXT.4 is satisfied.<h:p/>
+    					The evaluator shall examine the TSS to ensure that it describes how updates are obtained, consistent with the selection made for obtaining updates.
     				</TSS>
     				<Guidance/>
     				<Tests/>
@@ -12305,7 +12318,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 						</selectables>.</title>
 				</f-element>
 				<f-element id="ftp-pro-2e3">
-					<title>The TSF shall use [<h:i>the KDF specified in FCS_CKM.5/PFED as specified in FCS_CKM.5/PFED</h:i>] to derive the following
+					<title>The TSF shall use [<h:i>the KDF specified in FCS_CKM.5/PFED</h:i>] to derive the following
 						cryptographic keys from a shared secret: [<h:i>tunnel-1 session keys, transmit (TX) session key, receive (RX) session key, Recovery Key 1, and Recovery Key 2</h:i>].</title>
 					<note role="application">The tunnel-1 keys are derived from, or authenticated with, the tunnel-0 exchange so that both peers' identities and the tunnel-0 transcript are bound before any tunnel-1 credential is trusted.</note>
 					<aactivity>
@@ -13463,11 +13476,7 @@ The TSS states where filtering occurs relative to protocol parsing. The evaluato
 
 	
 	<appendix id="impsatreq" title="Implicitly Satisfied Requirements">
-		This appendix lists requirements that should be considered satisfied by products successfully evaluated against this PP. These requirements are not featured explicitly
-		as SFRs and should not be included in the ST. They are not included as standalone SFRs because it would increase the time, cost, and complexity of evaluation. This
-		approach is permitted by [CC] Part 1, 8.3 Dependencies between components.<h:p/>
-		
-		This information benefits systems engineering activities which call for inclusion of particular security controls. Evaluation against the PP provides evidence that these			controls are present and have been evaluated.		
+		No requirements in this PP are implicitly satisfied.		
 	</appendix>
 	<bibliography>
 	  <cc-entry/>
