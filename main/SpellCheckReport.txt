@@ -36,7 +36,6 @@ output/retransmission-device-release-linkable.html: 10C
 output/retransmission-device-release-linkable.html: 11C
 output/retransmission-device-release-linkable.html: 1GB
 output/retransmission-device-release-linkable.html: 1X
-output/retransmission-device-release-linkable.html: 1c
 output/retransmission-device-release-linkable.html: 2GB
 output/retransmission-device-release-linkable.html: 38A
 output/retransmission-device-release-linkable.html: 38B
@@ -178,7 +177,6 @@ output/retransmission-device-release-linkable.html: SHA3
 output/retransmission-device-release-linkable.html: SHAKE128
 output/retransmission-device-release-linkable.html: SHAKE256
 output/retransmission-device-release-linkable.html: SIPP
-output/retransmission-device-release-linkable.html: SKP
 output/retransmission-device-release-linkable.html: SP800
 output/retransmission-device-release-linkable.html: SPD
 output/retransmission-device-release-linkable.html: SRAM
@@ -206,7 +204,6 @@ output/retransmission-device-release-linkable.html: Winternitz
 output/retransmission-device-release-linkable.html: XCU
 output/retransmission-device-release-linkable.html: XMSS
 output/retransmission-device-release-linkable.html: XTP
-output/retransmission-device-release-linkable.html: addtion
 output/retransmission-device-release-linkable.html: alives
 output/retransmission-device-release-linkable.html: behaviour
 output/retransmission-device-release-linkable.html: cPPs
@@ -260,7 +257,6 @@ output/retransmission-device-release.html: 10C
 output/retransmission-device-release.html: 11C
 output/retransmission-device-release.html: 1GB
 output/retransmission-device-release.html: 1X
-output/retransmission-device-release.html: 1c
 output/retransmission-device-release.html: 2GB
 output/retransmission-device-release.html: 38A
 output/retransmission-device-release.html: 38B
@@ -404,7 +400,6 @@ output/retransmission-device-release.html: SHA3
 output/retransmission-device-release.html: SHAKE128
 output/retransmission-device-release.html: SHAKE256
 output/retransmission-device-release.html: SIPP
-output/retransmission-device-release.html: SKP
 output/retransmission-device-release.html: SP800
 output/retransmission-device-release.html: SPD
 output/retransmission-device-release.html: SRAM
@@ -432,7 +427,6 @@ output/retransmission-device-release.html: Winternitz
 output/retransmission-device-release.html: XCU
 output/retransmission-device-release.html: XMSS
 output/retransmission-device-release.html: XTP
-output/retransmission-device-release.html: addtion
 output/retransmission-device-release.html: alives
 output/retransmission-device-release.html: behaviour
 output/retransmission-device-release.html: cPPs
@@ -492,7 +486,6 @@ output/retransmission-device-release.html: ’
 output/retransmission-device.html: 0’s
 output/retransmission-device.html: 1GB
 output/retransmission-device.html: 1X
-output/retransmission-device.html: 1c
 output/retransmission-device.html: 2GB
 output/retransmission-device.html: 38A
 output/retransmission-device.html: 38B
@@ -633,7 +626,6 @@ output/retransmission-device.html: SHA3
 output/retransmission-device.html: SHAKE128
 output/retransmission-device.html: SHAKE256
 output/retransmission-device.html: SIPP
-output/retransmission-device.html: SKP
 output/retransmission-device.html: SP800
 output/retransmission-device.html: SPD
 output/retransmission-device.html: SRAM
@@ -661,7 +653,6 @@ output/retransmission-device.html: Winternitz
 output/retransmission-device.html: XCU
 output/retransmission-device.html: XMSS
 output/retransmission-device.html: XTP
-output/retransmission-device.html: addtion
 output/retransmission-device.html: alives
 output/retransmission-device.html: behaviour
 output/retransmission-device.html: cPPs
